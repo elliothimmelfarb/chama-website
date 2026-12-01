@@ -10,7 +10,7 @@ export const privacy = {
   ogAlt: "Privacy, in plain language. Chama Inteligente.",
 
   h1: "Privacy, in plain language.",
-  effective: "Effective 2026-11-16.",
+  effective: "Effective 2026-12-01.",
 
   who: {
     h2: "Who is responsible",
@@ -63,10 +63,11 @@ export const privacy = {
   hearth: {
     h2: "The Hearth, the members' room",
     paras: [
-      "If you create an account in the Hearth (the members' room at hearth.chamainteligente.com), we keep what an account needs: your email address, the name you give, a picture if the sign-in provider offers one, your role, your timezone, and the link to the Google, GitHub or Discord account you signed in with. Each sign-in is recorded with its time, the kind of device and browser, and the country, never the IP address, so you can see where you are signed in and end any session. The legal basis is the agreement with you as a member (Article 6(1)(b)) and, for the sign-in records, our legitimate interest in keeping the room secure (Article 6(1)(f)).",
-      "If you work with Elliot, the room holds the record of that work: the packs you asked for and paid, your sessions, the transcripts of those sessions and what is derived from them (a summary, key points, decisions, follow-ups), the notes you leave, and your follow-up list. Transcripts come from Google Meet when a session is held there, or Elliot attaches them. A transcript is sent to Anthropic (the Claude API) to write its record and, when you ask about your sessions in the room, to answer you. These records are yours: you can read every one, and ask for them or their deletion at any time.",
+      "If you create an account in the Hearth (the members' room at hearth.chamainteligente.com), we keep what an account needs: your email address, the name you give, a picture if the sign-in provider offers one, your role, your timezone, and, if you sign in with Google, the link to that Google account. Each sign-in is recorded with its time and the kind of device and browser, never the IP address, so you can see where you are signed in and end any session. The legal basis is the agreement with you as a member (Article 6(1)(b)) and, for the sign-in records, our legitimate interest in keeping the room secure (Article 6(1)(f)).",
+      "If you work with Elliot, the room holds the record of that work: the packs you asked for and paid, your sessions, the transcripts of those sessions and what is derived from them (a summary, key points, decisions, follow-ups), the notes you leave, and your follow-up list. Transcripts come from Google Meet when a session is held there, or Elliot attaches them. A transcript is sent to Anthropic (the Claude API) to write its record. These records are yours: you can read every one, and ask for them or their deletion at any time.",
       "You can let your own software read your room: an API key you create, or an app you connect through the consent page, sees only what you grant it, every call is logged, and you can revoke it in the room. Nothing an app sends is treated as an instruction to anyone.",
-      "The Hearth's database is hosted by Neon in the European Union (Frankfurt); the pages and functions run with Vercel in Paris; Resend delivers the room's email; Google provides Calendar and Meet when Elliot has connected his account, in which case your session is an event on his calendar with you as a guest.",
+      "If your company has a Hearth, the words of every entry you write there are sent to TypeSafe, without your name or your company's, to check them for private details before the entry is shared. What you write in the Feedback chat is sent to Anthropic (the Claude API), with your name, your title, your company's name and its focus, to write the reply.",
+      "The Hearth runs with Vercel in Frankfurt, and its database is hosted by Neon in Frankfurt, both in the European Union. Resend delivers the room's email, and Stripe handles invoices and card payments. Google provides Calendar and Meet when Elliot has connected his account, in which case your session is an event on his calendar with you as a guest.",
     ],
   },
 
