@@ -154,8 +154,13 @@
       "permanent": true
     },
     {
+      "source": "/hearth",
+      "destination": "https://hearth.chamainteligente.com/",
+      "permanent": false
+    },
+    {
       "source": "/hearth-public",
-      "destination": "/hearth",
+      "destination": "https://hearth.chamainteligente.com/",
       "permanent": false
     },
     {
@@ -374,10 +379,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/hearth",
-      "destination": "/hearth-public"
-    },
     {
       "source": "/mcp",
       "destination": "https://hearth.chamainteligente.com/mcp"

@@ -18,6 +18,7 @@ export const SITE = {
   changeCaption:
     "Median 30 minutes from request to live, across 123 requests since 2026-09-29. 88% were live within the hour, and every one the same day.",
   ogImage: "/og-2026-11-17.png",
+  hearth: "https://hearth.chamainteligente.com/",
 };
 
 // nav: the label in the header, in order. inRouter: swapped by worlds.js
@@ -25,12 +26,11 @@ export const SITE = {
 export const PAGES = [
   { id: "home", path: "/", file: "index.html", nav: null, inRouter: true, priority: "1.0", lastmod: "2026-11-27" },
   { id: "engineering-department", path: "/engineering-department", file: "engineering-department.html", nav: "Engineering", inRouter: true, priority: "0.9", lastmod: "2026-11-19", ogImage: "/og-ed-2026-11-16.png" },
-  { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-11-17" },
+  { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-12-01" },
   { id: "build", path: "/build", file: "build.html", nav: "Build", inRouter: true, priority: "0.8", lastmod: "2026-11-17" },
-  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.7", lastmod: "2026-11-17" },
+  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.7", lastmod: "2026-12-01" },
   { id: "about", path: "/about", file: "about.html", nav: "About", inRouter: true, priority: "0.6", lastmod: "2026-11-17" },
-  { id: "hearth-public", path: "/hearth", file: "hearth-public.html", nav: null, inRouter: false, priority: "0.5", lastmod: "2026-11-16", ogImage: "/og-hearth-2026-10-22.png" },
-  { id: "privacy", path: "/privacy", file: "privacy.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-11-16" },
+  { id: "privacy", path: "/privacy", file: "privacy.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-12-01" },
   { id: "brand", path: "/brand", file: "brand/index.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-11-16" },
   { id: "agent", path: "/agent", file: "agent.html", nav: null, inRouter: false, noindex: true, lastmod: "2026-11-16" },
   { id: "not-found", path: "/404", file: "404.html", nav: null, inRouter: false, noindex: true, lastmod: "2026-11-16" },

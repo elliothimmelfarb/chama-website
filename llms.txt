@@ -12,7 +12,6 @@
 - [Websites, apps and products](https://chamainteligente.com/build): Websites built to be found, apps for one business, and products built with founders. If it can be solved with something on a phone, a computer or in the cloud, we can do it. Chama Inteligente, Lisbon.
 - [Work](https://chamainteligente.com/work): Everything Chama Inteligente has built and the businesses we have worked with: software we run for one business, websites, apps, our own products, and coaching.
 - [About](https://chamainteligente.com/about): Chama Inteligente is Elliot Himmelfarb and Annie, a small, family-owned, AI-native business in Lisbon, working worldwide. Who we are, where the experience comes from, and the partners we work with.
-- [The Hearth](https://chamainteligente.com/hearth): The members' room for our coaching clients. Book time with Elliot, keep a record of every session, remember what you learned, and connect your own AI agent.
 - [Privacy](https://chamainteligente.com/privacy): How Chama Inteligente handles conversations with the chat on its website and the details you send.
 - [Media kit](https://chamainteligente.com/brand): The Chama Inteligente logo, mark, colours and fonts, for anyone linking to or writing about us.
 

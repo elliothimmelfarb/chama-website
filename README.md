@@ -14,7 +14,7 @@ The deployable source for **https://chamainteligente.com** (and `www.`), plus th
 | `site/html.js` | The `html` tag every page is written with. Copy is escaped; `inline()` allows only `*emphasis*` and `[links](/path)`. |
 | `site/machine.js` | `sitemap.xml`, `llms.txt` and `llms-full.txt`, built from the same pages and copy as the HTML, and the one-line company `SUMMARY` they open with. |
 | `scripts/build.js` | Writes the pages, sitemap and llms files from `site/`. |
-| `index.html`, `engineering-department.html`, `coaching.html`, `build.html`, `work.html`, `about.html`, `hearth-public.html`, `privacy.html`, `brand/index.html`, `agent.html`, `404.html` | The generated pages. Each starts with a comment naming its source. Never edit them by hand. |
+| `index.html`, `engineering-department.html`, `coaching.html`, `build.html`, `work.html`, `about.html`, `privacy.html`, `brand/index.html`, `agent.html`, `404.html` | The generated pages. Each starts with a comment naming its source. Never edit them by hand. |
 | `assets/tokens.css` | The design tokens: primitives, the light and dark colours, and each ground's `--ground`. No colour is written anywhere else on the public pages. |
 | `assets/base.css` | Type, buttons, the header with its menu and Display popover, the Talk to us field, the doors, the footer. |
 | `assets/worlds.css`, `assets/worlds.js`, `assets/sky.js` | The engine. Each `<section class="world">` stands on one of four grounds (`data-world`: paper, grid, tides, ember), which one WebGL sky paints in a light and a dark palette and blends softly into the next as the page scrolls. `worlds.js` pins worlds, writes `--u`, `--e` and `--p`, plays stages, and is the router that moves between the six main pages (`inRouter` in `site/site.js`) without a full load. The `chama-website-site` skill's `pages.md` has its API. |
@@ -30,13 +30,12 @@ The deployable source for **https://chamainteligente.com** (and `www.`), plus th
 | `api/intake.js`, `api/intake-cleanup.js` | The contact pipeline and its daily 12-month retention cleanup. |
 | `api/watchdog.js`, `lib/flame-health.js` | The cron that reviews conversations and can take the chat offline, and the check that the chat can reach its model. |
 | `admin.html`, `assets/admin.*`, `api/admin-auth.js`, `api/admin-data.js` | The private, read-only admin area at `/admin`. |
-| `hearth-public.html` | The public page about the Hearth at `/hearth`. The Hearth itself (the members' room, its API, `/mcp` for agents and the public feed's code) lives in its own repo, `chama-hearth`, at https://hearth.chamainteligente.com. See [The Hearth](#the-hearth). |
 | `docs/DESIGN.md` | What the site is for, what it should feel like, and what Elliot has decided and said about its design. Purpose and facts only: the values and layouts are in the code. |
 | `original/` | The old site at `/original`, frozen as it was on `main` on 2026-11-16: its pages, low motion pages, chat page and their assets, every address moved under `/original` and a note on each page saying it is the original site. Not indexed, not in the sitemap, and not built or stamped. Its chat still calls the live `/api/chat`, so it must keep the [chat event contract](#chat-event-contract). `test/original.test.js` keeps it self-contained. |
 | `vercel.json` | Headers, redirects, rewrites and cron schedules. |
 | `robots.txt` | Crawler policy. `sitemap.xml`, `llms.txt` and `llms-full.txt` are generated. |
 | `<64-hex>.txt` | The IndexNow key file. Do not rename or delete it. |
-| `og-*.png` | Sharing cards, at the root because messengers cache them at those URLs. The current ones are `og-2026-11-16.png` (every page) and `og-ed-2026-11-16.png` (`/engineering-department`), rendered from `brand/og/og-2026-11-16.html` and `og-ed-2026-11-16.html` with `sh brand/og/render.sh <out.png> <source.html>`; `/hearth` keeps `og-hearth-2026-10-22.png`. Older cards stay for links already sent. |
+| `og-*.png` | Sharing cards, at the root because messengers cache them at those URLs. The current ones are `og-2026-11-16.png` (every page) and `og-ed-2026-11-16.png` (`/engineering-department`), rendered from `brand/og/og-2026-11-16.html` and `og-ed-2026-11-16.html` with `sh brand/og/render.sh <out.png> <source.html>`. Older cards, `og-hearth-2026-10-22.png` from the retired `/hearth` page among them, stay for links already sent. |
 | `brand/kit/` | The media kit's files, linked from `/brand` and `llms.txt`. Rebuild with `sh brand/kit/build.sh` after the mark changes. |
 | `brand/` | Logo sources and exports, banners, avatars. See `brand/mark/README.md`. |
 
@@ -68,7 +67,7 @@ Copy is written in `site/content/en/`, in the approved brand language (the brain
 
 ## Redirects
 
-`/built`, `/clients` and every `/simple` address redirect to their new pages (`vercel.json`; `test/site.test.js` checks each lands on a real page in one step). They went live as temporary (307) on 2026-11-16, so a mistake could be undone without browsers remembering it. From 2026-11-23, if nothing needs undoing, make them permanent: set `"permanent": true` on every `/built*`, `/clients*` and `/simple*` entry (leave `/hearth-public`, which is temporary on purpose), merge, and check with `curl -sI https://chamainteligente.com/simple` that it answers `308`.
+`/built`, `/clients` and every `/simple` address redirect to their new pages (`vercel.json`; `test/site.test.js` checks each lands on a real page in one step). They went live as temporary (307) on 2026-11-16, so a mistake could be undone without browsers remembering it. From 2026-11-23, if nothing needs undoing, make them permanent: set `"permanent": true` on every `/built*`, `/clients*` and `/simple*` entry (leave `/hearth` and `/hearth-public`, which are temporary on purpose; see [The Hearth](#the-hearth)), merge, and check with `curl -sI https://chamainteligente.com/simple` that it answers `308`.
 
 ## The chat agent
 
@@ -180,9 +179,11 @@ Sign-in uses Google's ID token flow with no client secret. `/api/admin-auth` ver
 
 ## The Hearth
 
-The members' room is its own product, in the private repo `chama-hearth` (`../chama-hearth`), served by its own Vercel project at https://hearth.chamainteligente.com. This site keeps only the public page about it, `/hearth` (`hearth-public.html`, generated from `site/pages/hearth-public.js`, indexable, with its sharing card `og-hearth-2026-10-22.png`), whose Members sign in button goes to the Hearth.
+The Hearth is its own product, in the private repo `chama-hearth` (`../chama-hearth`), served by its own Vercel project at https://hearth.chamainteligente.com, which has its own front page. This site holds none of it. The Members links in the header, menu and footer, the Hearth section on `/coaching` and the Hearth's line on `/work` all go straight to https://hearth.chamainteligente.com/.
 
-Everything the room used to answer here leads there, in `vercel.json`, because links in sent emails, calendar invites and agents' settings still carry the old addresses. `/hearth/*`, `/hearth-room`, `/api/hearth/*`, `/api/oauth/*` and the two OAuth documents under `/.well-known/` redirect permanently (308, which keeps a POST and its body). Their sources end in `/:path+`, since `/:path*` would also catch the bare `/hearth` this page lives at. `/mcp` and the public feed (`/feed`, `/feed.xml`, `/feed/<slug>`) are forwarded instead of redirected: a redirect would drop an agent's `Authorization` header, and the feed's address belongs to this site. The forward keeps agents with an API key working. An agent that signs in with OAuth has to use https://hearth.chamainteligente.com/mcp, because the Hearth names that address as the resource its tokens are for. `test/site.test.js` holds each of these.
+`/hearth` and `/hearth-public`, which used to be this site's public page about the Hearth, redirect to https://hearth.chamainteligente.com/ with a temporary 307, so browsers do not remember it while the Hearth's move (2026-12-01) might still be rolled back. Once it is settled, make both permanent. The page, its sitemap entry and its line in the chat's page list are gone (`lib/site-pages.js` keeps `/hearth` with `live: false`, so the agent never links it).
+
+Everything the room used to answer here leads there too, in `vercel.json`, because links in sent emails, calendar invites and agents' settings still carry the old addresses. `/hearth/*`, `/hearth-room`, `/api/hearth/*`, `/api/oauth/*` and the two OAuth documents under `/.well-known/` redirect permanently (308, which keeps a POST and its body). Their sources end in `/:path+`, since `/:path*` would also catch the bare `/hearth`, which has its own temporary redirect. `/mcp` and the public feed (`/feed`, `/feed.xml`, `/feed/<slug>`) are forwarded instead of redirected: a redirect would drop an agent's `Authorization` header, and the feed's address belongs to this site. The forward keeps agents with an API key working. An agent that signs in with OAuth has to use https://hearth.chamainteligente.com/mcp, because the Hearth names that address as the resource its tokens are for. `test/site.test.js` holds each of these.
 
 ## Checking and deploying
 

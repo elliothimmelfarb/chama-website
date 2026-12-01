@@ -11,12 +11,14 @@ import path from "node:path";
 
 import { PAGES, SITE } from "../site/site.js";
 import { BOOT } from "../site/parts/boot.js";
+import { privacy } from "../site/content/en/privacy.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const file = (f) => readFileSync(path.join(ROOT, f), "utf8");
 const built = PAGES.filter((p) => existsSync(path.join(ROOT, "site/pages", p.id + ".js")));
 const html = Object.fromEntries(built.map((p) => [p.id, file(p.file)]));
 const vercel = JSON.parse(file("vercel.json"));
+const HEARTH = "https://hearth.chamainteligente.com";
 
 // What a visitor reads: the page without scripts, styles, comments and tags.
 const visible = (doc) =>
@@ -74,9 +76,13 @@ for (const p of built) {
 
   test(`${p.path} shows coaching members the way into the Hearth in the header, outside the menu`, () => {
     const top = /<div class="top-end">([\s\S]*?)<\/div>/.exec(html[p.id])?.[1] ?? "";
-    const link = /<a class="[^"]*\bmembers-link\b[^"]*" href="\/hearth"[^>]*>/.exec(top)?.[0];
-    assert.ok(link, "no Members link to /hearth in the header");
-    assert.equal(link.includes('aria-current="page"'), p.path === "/hearth", "aria-current only on /hearth itself");
+    const link = /<a class="[^"]*\bmembers-link\b[^"]*" href="([^"]*)"[^>]*>/.exec(top);
+    assert.ok(link, "no Members link in the header");
+    assert.equal(link[1], `${HEARTH}/`, "the Members link goes straight to the Hearth's front page");
+  });
+
+  test(`${p.path} links to the Hearth itself, never to the old /hearth address`, () => {
+    assert.deepEqual([...html[p.id].matchAll(/href="((?:https:\/\/(?:www\.)?chamainteligente\.com)?\/hearth[^"]*)"/g)].map((m) => m[1]), []);
   });
 
   test(`${p.path} has its own title, description and canonical`, () => {
@@ -128,17 +134,24 @@ test("the pages the old site served are gone, so nothing serves them before the 
   for (const f of ["built.html", "clients.html", "simple.html", "simple/coaching.html"]) assert.ok(!existsSync(path.join(ROOT, f)), `${f} still exists`);
 });
 
-// The Hearth lives at hearth.chamainteligente.com, in its own repo. Here
-// /hearth is only the public page about it, and every address the room
-// used to answer here leads there, so links in old emails keep working.
-const HEARTH = "https://hearth.chamainteligente.com";
-
-test("/hearth is always the public page about the room", () => {
-  const forHearth = vercel.rewrites.filter((r) => r.source === "/hearth");
-  assert.deepEqual(forHearth, [{ source: "/hearth", destination: "/hearth-public" }]);
-  assert.ok(!existsSync(path.join(ROOT, "hearth.html")), "a hearth.html would be served at /hearth before the rewrites");
-  assert.ok(!existsSync(path.join(ROOT, "hearth-room.html")), "the room's shell left with the room");
+// The Hearth lives at hearth.chamainteligente.com, in its own repo, with its
+// own front page. Every address the room or its public page used to answer
+// here leads there, so links in old emails and old posts keep working.
+test("/hearth and /hearth-public send visitors to the Hearth's front page, for now temporarily", () => {
+  for (const source of ["/hearth", "/hearth-public"]) {
+    const rules = vercel.redirects.filter((r) => r.source === source);
+    assert.deepEqual(rules, [{ source, destination: `${HEARTH}/`, permanent: false }], source);
+  }
+  assert.ok(!vercel.rewrites.some((r) => r.source === "/hearth" || r.destination === "/hearth-public"), "a rewrite still serves a page at /hearth");
+  for (const f of ["hearth.html", "hearth-public.html", "hearth-room.html"]) assert.ok(!existsSync(path.join(ROOT, f)), `${f} would be served on this site`);
   assert.ok(!vercel.headers.some((h) => h.source === "/hearth" || h.source.startsWith("/hearth/")), "/hearth needs no headers of its own");
+});
+
+test("the sitemap and the files for agents no longer list /hearth as a page here", () => {
+  assert.ok(!PAGES.some((p) => p.path === "/hearth"), "/hearth is a page in site/site.js");
+  for (const f of ["sitemap.xml", "llms.txt", "llms-full.txt"]) {
+    assert.ok(!/chamainteligente\.com\/hearth(?![-.\w])/.test(file(f)), `${f} still lists chamainteligente.com/hearth`);
+  }
 });
 
 // Vercel reads a source the way path-to-regexp does: "/x/:p*" also matches a
@@ -152,10 +165,16 @@ function vercelMatches(source, address) {
   return new RegExp(`^${pattern}$`).test(address);
 }
 
-test("no redirect takes /hearth away from the public page", () => {
+test("each Hearth address on this site is caught by exactly one redirect", () => {
   const onThisHost = vercel.redirects.filter((r) => !(r.has || []).some((c) => c.type === "host"));
-  assert.deepEqual(onThisHost.filter((r) => vercelMatches(r.source, "/hearth")).map((r) => r.source), []);
-  assert.deepEqual(onThisHost.filter((r) => vercelMatches(r.source, "/hearth-public")).map((r) => r.destination), ["/hearth"]);
+  for (const [address, destination] of [
+    ["/hearth", `${HEARTH}/`],
+    ["/hearth-public", `${HEARTH}/`],
+    ["/hearth/sign-in", `${HEARTH}/:path+`],
+    ["/hearth-room", `${HEARTH}/`]
+  ]) {
+    assert.deepEqual(onThisHost.filter((r) => vercelMatches(r.source, address)).map((r) => r.destination), [destination], address);
+  }
 });
 
 test("the room's old addresses redirect to the Hearth's own host for good", () => {
@@ -191,8 +210,13 @@ test("the website runs none of the Hearth's code or jobs", () => {
   assert.ok(!vercel.crons.some((c) => c.path === "/api/hearth-cron"));
 });
 
-test("members sign in on the Hearth's own host", () => {
-  assert.match(html["/hearth"] ?? file("hearth-public.html"), new RegExp(`href="${HEARTH}/sign-in"`));
+test("the privacy page says where the Hearth runs and who it sends members' words to", () => {
+  const said = privacy.hearth.paras.join(" ");
+  assert.match(said, /Vercel in Frankfurt/);
+  assert.match(said, /Neon in Frankfurt/);
+  assert.match(said, /TypeSafe/);
+  assert.match(said, /Feedback chat[^.]*Anthropic/);
+  assert.ok(!/Paris|GitHub|Discord/.test(said), "the Hearth no longer runs in Paris or signs in with GitHub or Discord");
 });
 
 test("every media kit file linked from /brand and llms.txt exists", () => {

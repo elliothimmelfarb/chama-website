@@ -1,5 +1,6 @@
 import { html, raw } from "../html.js";
 import { page, talkField, talkClose, ARROW } from "../parts/chrome.js";
+import { SITE } from "../site.js";
 import { coaching as t } from "../content/en/coaching.js";
 import { sessionFigure, effortFigure, hearthFigure, whoGlyph, enablementFigure, ASPECT } from "../figures/coaching.js";
 
@@ -161,7 +162,7 @@ export function render(p) {
     <div class="words">
       <h2 class="r">${t.hearth.h2}</h2>
       <p class="lead r">${t.hearth.lead}</p>
-      <a class="more r" href="/hearth">${t.hearth.members}${ARROW}</a>
+      <a class="more r" href="${SITE.hearth}">${t.hearth.members}${ARROW}</a>
     </div>
     <div class="fig r" style="--ar:${ASPECT.hearth.toFixed(3)}">${hearthFigure(t.hearth.figure)}</div>
   </div></div>

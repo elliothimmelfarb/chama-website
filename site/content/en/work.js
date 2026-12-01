@@ -29,7 +29,7 @@ export const work = {
         { id: "alves-teamwear", name: "Alves Teamwear", line: "Teams design their own kit and order it; the operators and supplier track everything.", href: "/build#alves" },
         { id: "shopintake", name: "ShopIntake", line: "Our own product. Reads emailed purchase orders so nobody types them into the ERP.", href: "/build#partnership" },
         { id: "view-the-place", name: "View the Place", line: "Our own product. Walk through a home for sale in 3D, on your phone, before you visit.", href: "https://viewtheplace.com" },
-        { id: "the-hearth", name: "The Hearth", line: "Our own platform for coaching: booking, session records and an MCP server.", href: "/hearth" },
+        { id: "the-hearth", name: "The Hearth", line: "Our own platform for coaching: booking, session records and an MCP server.", href: "https://hearth.chamainteligente.com/" },
         { id: "aimade-games", name: "aimade.games", line: "Free to play. An arcade of browser games your AI agent can build and keep changing.", href: "https://aimade.games" },
         { id: "battle-of-mogadishu", name: "Battle of Mogadishu", line: "Free to explore. A full-scale 3D reconstruction from the historical record.", href: "https://battle-of-mogadishu.vercel.app" },
       ],
