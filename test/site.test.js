@@ -82,7 +82,7 @@ for (const p of built) {
   });
 
   test(`${p.path} links to the Hearth itself, never to the old /hearth address`, () => {
-    assert.deepEqual([...html[p.id].matchAll(/href="(\/hearth[^"]*)"/g)].map((m) => m[1]), []);
+    assert.deepEqual([...html[p.id].matchAll(/href="((?:https:\/\/(?:www\.)?chamainteligente\.com)?\/hearth[^"]*)"/g)].map((m) => m[1]), []);
   });
 
   test(`${p.path} has its own title, description and canonical`, () => {
