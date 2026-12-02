@@ -130,6 +130,12 @@ test("every old address redirects to a page that exists, in one step", () => {
   for (const p of PAGES) assert.ok(!sources.has(p.path), `${p.path} is a page and a redirect source`);
 });
 
+test("the old site's addresses redirect for good, so browsers and search engines forget them", () => {
+  const old = vercel.redirects.filter((r) => /^\/(built|clients|simple)(\/|\.html|$)/.test(r.source));
+  assert.ok(old.length >= 13, `only ${old.length} old-site redirects found`);
+  for (const r of old) assert.equal(r.permanent, true, r.source);
+});
+
 test("the pages the old site served are gone, so nothing serves them before the redirects", () => {
   for (const f of ["built.html", "clients.html", "simple.html", "simple/coaching.html"]) assert.ok(!existsSync(path.join(ROOT, f)), `${f} still exists`);
 });

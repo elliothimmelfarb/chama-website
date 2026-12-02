@@ -6,4 +6,4 @@
 - The `/api/chat` rate limit (10 per IP per minute) is a Vercel Firewall rule in the dashboard. It is not in this repo, so grep will not find it.
 
 - Vercel runs a `package.json` script named `build` on every deploy, and `scripts/` is in `.vercelignore`, so a `build` script fails the deploy (2026-11-16, the rebuild's first preview). The pages are built locally with `npm run pages` and committed; `test/build.test.js` keeps a `build` script from coming back.
-- Previews sit behind Vercel's sign-in, so headless checks can't reach them. The check rig emulates `vercel.json` locally; the real check is `node test/shots/run.mjs --base https://chamainteligente.com` right after a merge, with the redirects temporary so a rollback is instant.
+- Previews sit behind Vercel's sign-in, so headless checks can't reach them. The check rig emulates `vercel.json` locally; the real check is `node test/shots/run.mjs --base https://chamainteligente.com` right after a merge. A temporary (307) redirect can be rolled back at once, while browsers keep a permanent (308) one, which is why the rebuild's redirects ran temporary for two weeks before going permanent.
