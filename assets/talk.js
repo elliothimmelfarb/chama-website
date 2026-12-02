@@ -10,7 +10,7 @@
    [data-talk-form] submit on any page is delegated from document; without
    JavaScript they are a link and a GET form to /agent.
 
-   The API contract is the README's "Chat event contract". Model output is
+   The API contract is "Chat event contract" in docs/chat.md. Model output is
    never parsed as HTML: replies are built from text nodes and anchors. */
 (function (root) {
   "use strict";

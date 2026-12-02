@@ -1,6 +1,6 @@
 // Every script and stylesheet under /assets is asked for by an address that
 // carries a hash of its contents, "/assets/worlds.js?v=0123456789", and that
-// address is cached for a year (vercel.json). The README's "Caching" section
+// address is cached for a year (vercel.json). docs/caching-and-dns.md
 // says why. Run `npm run stamp` after changing anything in assets/ or a page:
 // it rewrites the versions in place and leaves a correct tree untouched.
 // `npm run check` fails while any address is missing its version or carries

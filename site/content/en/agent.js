@@ -1,6 +1,6 @@
 // /agent: the Talk to us chat at full height. talk.js draws it; these are
 // the page's own words and the no-JavaScript form's labels (the form posts
-// to /api/intake, README "Chat event contract").
+// to /api/intake, "Chat event contract" in docs/chat.md).
 
 export const agent = {
   title: "Talk to us | Chama Inteligente",
