@@ -2,7 +2,7 @@
 
 This file holds the site's purpose and Elliot's decisions and reactions, in his words where we have them. Sizes, timings and layouts live in the code. How to reach a goal is the designer's call. Where a session made a choice, this file says so, and those choices are open to change.
 
-Sessions wrote parts of this file to explain the design to each other, not to visitors. On 2026-12-02 one of its sentences was found on /engineering-department word for word, in copy Elliot said read like a robot wrote it.
+Sessions wrote parts of this file to explain the design to each other, not to visitors. On 2026-12-02 one of its sentences was found on /engineering-department word for word, during a cleanup of site copy Elliot said reads like AI wrote it.
 
 ## Who it's for
 
