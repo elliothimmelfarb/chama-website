@@ -31,87 +31,87 @@
     {
       "source": "/built",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/built.html",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/clients",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/clients.html",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple.html",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/coaching",
       "destination": "/coaching",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/coaching.html",
       "destination": "/coaching",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/built",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/built.html",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/clients",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/clients.html",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/about",
       "destination": "/about",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/about.html",
       "destination": "/about",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/work",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/work.html",
       "destination": "/work",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/simple/:path*",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/worlds",
