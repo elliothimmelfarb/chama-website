@@ -1,6 +1,6 @@
 # chama-website
 
-This is the source for **https://chamainteligente.com** and the company's brand assets. The repository is public. The private repository, with the wiki and the history of the site's copy, is `../chama-inteligente/`.
+This is the source for **https://chamainteligente.com** and the company's brand assets. The repository is public. The private repository, with the wiki and the history of the site's copy, is `../chama-inteligente/`. It's never connected to Vercel or any other host.
 
 Read the section you need, then the file it points to:
 
@@ -25,8 +25,8 @@ Read the section you need, then the file it points to:
 | `*.html` at the root | The generated pages. Never edit them by hand. |
 | `assets/` | Styles, scripts, fonts, logos and images. Colours are defined only in `tokens.css`. `worlds.*` and `sky.js` are the scroll engine. `talk.*` is the chat. |
 | `api/`, `lib/` | The serverless functions: the chat, contact requests, the watchdog and the admin area. |
-| `evals/` | The chat's evals. They spend API credit, so they aren't part of `npm run check`. |
-| `original/` | The old site at `/original`, frozen on 2026-11-16. Its chat still calls the live `/api/chat`. |
+| `evals/` | The chat's evals (`npm run evals`, `npm run evals:conversations`). They spend API credit, so they aren't part of `npm run check`. |
+| `original/` | The old site at `/original`, frozen on 2026-11-16. Its chat still calls the live `/api/chat`, so it depends on the [chat event contract](docs/chat.md#chat-event-contract). |
 | `brand/` | Logo sources, sharing cards and the media kit. See `brand/mark/README.md`. |
 | `og-*.png` | Sharing cards. They sit at the root because messengers cache them by URL, so a new card gets a new filename. Render one with `sh brand/og/render.sh <out.png> <source.html>`. |
 | `<64 hex>.txt` | The IndexNow key file. Don't rename or delete it. |
@@ -43,7 +43,7 @@ Vercel runs no build. You build the pages here and commit them, and `test/build.
 - Before pushing, run `npm run check`. It runs every unit test with no network.
 - To preview locally, run `vercel dev --listen 4990`.
 
-To add a page, add it to `PAGES` in `site/site.js`, write `site/pages/<id>.js` and `site/content/en/<id>.js`, add a line to `lib/site-pages.js` with `live: true`, and run `npm run pages`. A `nav` label puts it in the header and footer. `inRouter: true` lets the router swap it in, and then it also goes in `PAGES` in `worlds.js`. A new page is a new public surface, so it's Elliot's call.
+To add a page, add it to `PAGES` in `site/site.js`, write `site/pages/<id>.js` and `site/content/en/<id>.js`, add a line to `lib/site-pages.js` with `live: true`, and run `npm run pages`. The page file exports `render(page, site)`, and `text()` for its words in `llms-full.txt`. Without `text()` the page is left out of that file with no error. A `nav` label puts it in the header and footer. `inRouter: true` lets the router swap it in, and then it also goes in `PAGES` in `worlds.js`. A new page is a new public surface, so it's Elliot's call.
 
 Theme and motion are set on `<html>` before the first paint: `data-theme` is light or dark, and `data-motion="low"` when the visitor chose low motion or their system asks for reduced motion. Low motion is a full design of its own, with no sticky sections, no page router and no autoplay.
 

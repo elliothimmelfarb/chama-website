@@ -2,7 +2,7 @@
 
 This file holds the site's purpose and Elliot's decisions and reactions, in his words where we have them. Sizes, timings and layouts live in the code. How to reach a goal is the designer's call. Where a session made a choice, this file says so, and those choices are open to change.
 
-This file explains the design to whoever builds it. It isn't copy, so don't lift its sentences onto the page.
+Sessions wrote parts of this file to explain the design to each other, not to visitors. On 2026-12-02 one of its sentences was found on /engineering-department word for word, in copy Elliot said read like a robot wrote it.
 
 ## Who it's for
 
@@ -22,13 +22,14 @@ He'll know it's working when first conversations start with more trust, sales an
 
 ## The pictures he picked
 
-- **The business and its software** (2026-11-20, from three rounds of sketches). He picked the survey sheet: the business as an irregular shape, off-the-shelf software as boxes laid over it, and your own software as one ember line that fits the real shape and makes room as the business grows. He said no to sizes S, M and L, to growth rings, and to any figure with a flame in it.
+- **The business and its software** (2026-11-20, from three rounds of sketches). He picked the survey sheet: the business as an irregular shape, off-the-shelf software as boxes laid over it, and your own software as one ember line that fits the real shape and makes room as the business grows. The labels Unused, Missing and Paid twice were part of what he picked. He said no to sizes S, M and L, to growth rings, and to any figure with a flame in it.
+- **Home's headline and opening** (2026-11-19). He asked that "We're ready to solve any problem that can be solved with software" be the main line, with the ember pen marking it up. For the opening he picked "Big companies have their own engineers." then "Now your business can too." from five options.
 - **The loop of three rings** is his picture of the engineering department offer: you, the software around you, and the AI system we run around that. You say what you need, it gets built, you use it, you find what's next.
 - **From boards of samples** (2026-11-17), for openings he loved one continuous ember line, and said no to Swiss poster shapes. For diagrams he loved technical drawing, liked hand-inked drawings, and said no to soft solid objects and bold graphics. "The hand-drawn and the technical drawing are my two favorites."
 
 ## What he has decided
 
-- **The flame is the logo and the name, not a character.** The flame chatbot felt gimmicky, so the chat is just "Talk to us", with no persona. Phrases cycle above it because the box does several jobs.
+- **The flame is the logo and the name, not a character.** The flame chatbot felt gimmicky, so the chat is just "Talk to us", with no persona. Phrases cycle above it because the box does several jobs. The button's label stays the same while they cycle, an advisor's idea he approved.
 - **The chat is how people reach us.** He said it's very important that no email address or phone number is offered for contact. He allowed info@chamainteligente.com "in any other places that make sense". A session put it in the legal line, on the privacy page and as the chat's last resort, because Portuguese law and GDPR require a contact.
 - **Visitors choose light or dark**, and both are fully designed. Sections no longer flip between bright and dark on their own.
 - **Low motion is designed in its own right.**
@@ -38,14 +39,14 @@ He'll know it's working when first conversations start with more trust, sales an
 - **Rozalie and "Shama" appear only on /about.**
 - **The first offer is called "Your own engineering department".** "Engineering" alone reads to a manufacturer as a discipline they already employ.
 - **Members is in the header on every page** (2026-11-18), so coaching clients find the Hearth without scrolling.
-- **Home below the first view is the questions people ask** (2026-11-19). From the "Chama Homepage Picks" artifact he chose: each section a visitor's question answered in a sentence, a plain background with no diagrams, a small round portrait, one flowing scroll on phones, and the line "A small family business in Lisbon. You work with us directly." He left the number of sections open: don't overwhelm people, and complement the other pages. Four questions and a close was the session's call.
+- **Home below the first view is the questions people ask** (2026-11-19). From the "Chama Homepage Picks" artifact (https://claude.ai/artifact/H9Lzf2LDNrjTDGenNv9xmz) he chose: each section a visitor's question answered in a sentence, a plain background with no diagrams, a small round portrait, the five goals on rules with the two hopes in ember, one flowing scroll on phones, and the line "A small family business in Lisbon. You work with us directly." He left the number of sections open: don't overwhelm people, and complement the other pages. Four questions and a close was the session's call.
 - **Home doesn't mention the metal stamping plant** (2026-11-27): "I don't like that being there." The logos and the link to /work answer "Who have you built for?" on their own.
 - **English first**, built so European and Brazilian Portuguese can be added.
 
 ## His reactions
 
 - He chooses well from finished pictures and asks for them. On 2026-11-19 he wanted options to pick from, not another build.
-- 2026-11-20, on fire sketches: the first ones were "a little bit too bright", "not warm", even "a little bit dangerous". A flame rising from the logo's spark looked like the C was "smoking something", and he preferred the flame sitting inside the C as its spark.
+- 2026-11-20, on fire sketches: the first ones were "a little bit too bright", "not warm", even "a little bit dangerous". A flame rising from the logo's spark looked like the C was "smoking something", and he preferred the flame sitting inside the C as its spark. The logs under one fire didn't work, and a calmer, dimmer round got a no too.
 - 2026-11-20: the regular pentagon figure was "plain and boring and uninspiring", and in the loop the business never moved.
 - 2026-11-19, on home below the first view: the moving coloured backgrounds were "too much", there was too much text, the family photo was too big, and he didn't connect with "You talk to a person, and AI does the heavy work behind us".
 - 2026-11-17: home's first diagrams felt "amateur" and "low effort", and the opening's text "disappears too quickly to read". On his phone he saw "a lot of things bouncing up and down or weird kind of magnet points".
@@ -56,9 +57,10 @@ He'll know it's working when first conversations start with more trust, sales an
 
 - Elliot's phone renders at about 364 by 610 CSS pixels with text at about 106%.
 - White text on ember fails contrast for buttons (3.35 to 1). Ink on ember passes (5.5 to 1), which is why ember buttons carry ink.
-- `--line-strong` is under 3 to 1 on the grid, tides and ember backgrounds, so it's only safe for decoration.
+- `--line-strong` is under 3 to 1 on the grid, tides and ember backgrounds, so it's only safe for decoration. A control's outline there needs `--fg-2` or a `--surface` fill.
 - Funnel Display and Funnel Sans are self-hosted, because the public pages make no outside requests.
-- A session, not Elliot, gave each background a subject: grid for proof and things we build, tides for coaching, ember for the loop and the people, paper for calm openings.
+- A session, not Elliot, made only the uncovered parts of the business turn ember. In the sketch he approved, the whole business did.
+- A session, not Elliot, gave each of the four backgrounds (the code calls them grounds) a subject: grid for proof and things we build, tides for coaching, ember for the loop and the people, paper for calm openings.
 - The tests pin the site as it's built now. A redesign changes them too.
 
 ## Where the design lives

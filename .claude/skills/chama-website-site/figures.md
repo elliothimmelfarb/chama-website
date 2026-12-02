@@ -11,14 +11,14 @@ What Elliot picked and said about the look is in `docs/DESIGN.md`. This file cov
 
 ## /engineering-department
 
-- The first picture (`survey.js`) is a stage of about 17 seconds. Low motion, no JavaScript and print show its last frame.
+- The first picture (`survey.js`) is a stage of about 17 seconds. It has no seek points, so low motion, no JavaScript and print show its last frame.
 - The loop does one lap per step: "Tell us", "It gets built", "You use it". In each lap the boundary makes room and then the business grows. Before 2026-11-20 only the outline changed, and Elliot noticed the business never moved.
 
 ## Home's first view
 
 Elliot calls this part "awesome" (2026-11-19), so change it carefully.
 
-- **The stage** is one continuous ember line he picked from a board of options. Each scene holds for its reading time (`readingTime` in `site/figures/stage.js`), because he said the text "disappears too quickly to read". `test/stage.test.js` fails a scene that says "family" or "Lisbon", because the line under the headline already says it.
+- **The stage** is one continuous ember line he picked from a board of options. Each scene holds for its reading time (`readingTime` in `site/figures/stage.js`), because he said the text "disappears too quickly to read". `test/stage.test.js` fails a scene that says "family" or "Lisbon", because the line under the headline already says it. The stage waits for the pen (`data-delay` 2.6), so two ember lines never draw at once.
 - **The pen on the headline** is a set of inline svgs on non-wrapping spans in the H1. An svg inside an inline span is placed against the font's line box, not the letters, so the marks are positioned from measured ink: the cap top is at about 0.31em and the baseline at about 0.94em. Safari draws `pathLength` dashes badly under `non-scaling-stroke`, so each mark's viewBox is in hundredths of an em.
 - **Order on small screens**: under 760px the first screen is one column in the order H1, stage, field, descriptor, sub. From 1100px the first view is one screen.
 - **Below the first view**, home is four questions and a close on a plain background. Elliot's picks are on the artifact "Chama Homepage Picks" (https://claude.ai/artifact/H9Lzf2LDNrjTDGenNv9xmz).

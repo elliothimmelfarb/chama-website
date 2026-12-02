@@ -22,7 +22,7 @@ The engine is `assets/worlds.js`, `assets/worlds.css` and `assets/sky.js`. The c
 
 ## Theme and motion
 
-`site/parts/boot.js` sets `data-theme` and `data-motion` on `<html>` before the first paint, from `localStorage`. It adds `html.pin` (the sticky layout) when the screen has room. Whatever changes the theme dispatches `chama:theme` on `document`, and the sky eases between palettes over 250 ms. The Display control saves the choice and reloads the page.
+`site/parts/boot.js` sets `data-theme` and `data-motion` on `<html>` before the first paint, from `localStorage`. It adds `html.pin` (the sticky layout) when the screen has room. The Display control saves the choice. A motion change reloads the page, because the engine reads motion once at load. A theme change dispatches `chama:theme` on `document`, and the sky eases between palettes over 250 ms.
 
 ## The sky
 
