@@ -1,15 +1,24 @@
 ---
 name: chama-website-site
-description: Read before changing chamainteligente.com's pages, the "Talk to us" chat agent, the public Hearth page, Vercel config, or anything about search and link previews. Holds the non-obvious lessons about this site; the README says what each part is.
+description: Read before changing chamainteligente.com's pages, words, figures or scroll behaviour, the "Talk to us" chat agent, Vercel config, or anything about search and link previews. Each file here covers one kind of task, so read only the one you need.
 ---
 
-# chama-website: lessons
+# What we've learned working on chamainteligente.com
 
-The README is the operating manual. This skill holds what it does not say: the traps found the hard way and why things are the way they are.
+The README says what each part of the repo is. These files hold what it doesn't: the traps we found the hard way and why things are built the way they are. Read the one that matches your task.
 
-- `vercel.md`: routing and header traps, asset caching, what lives in the dashboard instead of the repo. Read before touching `vercel.json` or `api/`.
-- `flame.md`: the "Talk to us" agent: where its speed comes from, how consent is checked, why the watchdog and the chat's error handling look the way they do. Read before changing `api/chat.js`, `api/chat-prompt.js`, `lib/site-pages.js`, `api/watchdog.js` or `assets/talk.js`.
-- `pages.md`: how the worlds engine works and what has gone wrong in it: its API (pinning, `--u`/`--e`/`--p`, stages, theme, low motion), how arriving and leaving are timed, frame cost, layout traps, the sky, the figure kit, how home's first view is built, the router, /build's devices, and client logos. It holds no design direction (that is `docs/DESIGN.md`), since Elliot asked on 2026-11-19 for the rules to come out of it too. Read before adding a page, a section or a figure, or touching the engine.
-- `search.md`: reading Search Console, validating structured data, link preview caching, machine-readable summaries, proving a redesign changed nothing. Read before SEO, sharing card or redesign work.
+| When you're | Read |
+|---|---|
+| Writing or editing the site's words, or adding a client or logo | `copy.md` |
+| Changing how sections stick, scroll, or move between pages | `engine.md` |
+| Changing when things fade in and out, or chasing scroll jitter | `motion.md` |
+| Making scrolling smoother, or measuring frame cost | `performance.md` |
+| Fixing something that overflows, overlaps or breaks at one width | `layout.md` |
+| Working on a figure, home's opening, or /build's devices | `figures.md` |
+| Changing the "Talk to us" chat, its prompt or its watchdog | `flame.md`, and `docs/chat.md` for how it works |
+| Touching `vercel.json` or `api/` | `vercel.md` |
+| Working on SEO, sharing cards, or proving a redesign changed nothing for search | `search.md` |
 
-`docs/DESIGN.md` holds the site's purpose, its goals and Elliot's decisions and reactions, and nothing else (2026-11-19). It had grown to 11,000 words of sizes, timings, page tables and banned patterns that repeated the code, and every change had to edit both. Elliot, on the rebuild's lost polish: "there's too many rules. And what I want is truth and goals", "as few rules as possible". So a lesson goes in as what happened and why, a value stays in the code, and a new line that tells a designer how to do something is one to leave out.
+What the site is for and what Elliot has decided about its design is in `docs/DESIGN.md`.
+
+On 2026-11-19 Elliot said of the design docs, "there's too many rules. And what I want is truth and goals." So a new lesson here says what happened and why. A value stays in the code, and a line that tells a designer how to do something doesn't belong here.

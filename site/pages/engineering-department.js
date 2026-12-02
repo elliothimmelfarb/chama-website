@@ -57,8 +57,8 @@ const AR = `--ar:${+(VIEW[2] / VIEW[3]).toFixed(4)}`;
 // on the shape they start from.
 
 // Everything inside a figure box (.fig.r) restyles on every frame of its
-// world's hold, because the engine writes --u on the box (pages.md, frame
-// cost). Gradients never change, so each pinned world's <defs> move out of
+// world's hold, because the engine writes --u on the box (the site skill's
+// performance.md). Gradients never change, so each pinned world's <defs> move out of
 // the box into one hidden .fx svg at the head of its pin, where their
 // stops still take the world's ground colours.
 function hoistDefs(main) {

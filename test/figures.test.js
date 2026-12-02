@@ -6,7 +6,7 @@
 // - no figure keeps its own copy of the shared helpers;
 // - inside a figure's SVG, [data-p] goes on leaves or on a group of at most
 //   three children, because everything inside an element whose --p changes
-//   is restyled every frame (pages.md, frame cost).
+//   is restyled every frame (the site skill's performance.md).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

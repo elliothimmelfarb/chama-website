@@ -578,7 +578,7 @@ test("every write of --p goes through setProgress, which also writes a path's sh
 });
 
 // A path that only changes shape reads no --p, and writing it every frame
-// restyles it for nothing (pages.md, "Frame cost and scrolling").
+// restyles it for nothing (the site skill's performance.md).
 test("setProgress writes --p only on an element whose style reads it", () => {
   const at = JS.indexOf("function setProgress(");
   const fn = JS.slice(at, JS.indexOf("\n  }\n", at));
