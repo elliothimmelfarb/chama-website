@@ -2,7 +2,7 @@
 
 ## Old site addresses
 
-`/built`, `/clients` and every `/simple` address redirect permanently (308) to their new pages (`vercel.json`). `test/site.test.js` checks that each lands on a real page in one step and that every one of them stays permanent. They went live as temporary (307) on 2026-11-16 so a mistake could be undone, and became permanent on 2026-12-02 because nothing needed undoing.
+`/built`, `/clients` and every `/simple` address redirect permanently (308) to their new pages (`vercel.json`). `test/site.test.js` checks that each lands on a real page in one step and that every one of them stays permanent. They went live as temporary (307) on 2026-11-16 so a mistake could be undone, and were made permanent on 2026-12-02 because nothing needed undoing.
 
 ## The Hearth
 
