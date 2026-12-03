@@ -18,3 +18,15 @@ When he has described a project out loud, his description is the source.
 - Logos are shown as ink: `grayscale(1) brightness(0.62) contrast(1.5)` with `mix-blend-mode: multiply`. Plain grayscale makes gold marks disappear. Each logo has its own dark-theme treatment.
 - A logo a company draws in code captures best from its own site, with Playwright at `deviceScaleFactor: 4` and `omitBackground`.
 - Screenshots of signed-in apps come from that project's seeded local server, so no real customer appears. ffmpeg here can't write WebP, so convert through Chrome's canvas `toDataURL("image/webp")` in Playwright.
+
+## Case studies on /work
+
+On 2026-12-03 Elliot dictated every project's story in one voice note and asked for one writer per project, each checking his words against that project's repo. Speech to text got most proper nouns wrong ("Shama", "Kiosk U", "Shop and Take", "Job Boss"), so each name was checked in the repo before it went on the page. Where his memory and the repo disagreed (a game every three hours, not four; about a month, not a week), the page says what the repo shows.
+
+He expected the pages not to fit one template, and they didn't. Most kept "What was in the way" and "How we built it", but our own products had no client in the way and opened with where the idea came from, prototypes needed a "Where it stands", and the metal stamping shop needed its full feature list and a chart. The page shape in `site/pages/case.js` takes any list of sections, an optional bulleted list in each, and an optional chart placed after any section.
+
+His reactions while the grid was designed (2026-12-02):
+- He called it a metal stamping *shop*, not a plant.
+- A live floor screenshot where presses sat in the wrong places "look really bad". The good one used the layout the shop saved in production, drawn on demo data.
+- Springlar came off /work because nothing was built for them; they're a coaching client.
+- "Alves Limited Group" is the client. The thing we built is the VSF lead automation command center, its real name.

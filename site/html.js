@@ -32,6 +32,8 @@ export function html(strings, ...values) {
 // JSON-LD already serialised, a stylesheet. Never pass copy through it.
 export const raw = (text) => new Html(String(text));
 
+export const plain = (text) => text.replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
+
 // Copy may carry *emphasis* (rendered as <em>) and [a link](/path). Nothing
 // else is markup; everything is escaped first.
 export function inline(text) {

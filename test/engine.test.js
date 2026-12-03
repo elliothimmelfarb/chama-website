@@ -596,3 +596,14 @@ test("printing shows every stage complete, and the page returns to where it was"
   assert.ok(at >= 0);
   assert.match(JS.slice(at, JS.indexOf("\n  }\n", at)), /setProgress\(el, 1\)/);
 });
+
+test("going back to a page the router doesn't swap loads that page", () => {
+  const handler = /addEventListener\("popstate", function \(\) \{([\s\S]*?)\n    \}\);/.exec(JS);
+  assert.ok(handler, "worlds.js listens for popstate");
+  assert.match(handler[1], /else location\.reload\(\)/);
+});
+
+test("leaving for a page the router doesn't swap keeps the scroll position to come back to", () => {
+  assert.match(JS, /PAGES\[pathOf\(u\)\]\) \{ if \(u\.origin === location\.origin\) saveScroll\(\); return; \}/);
+  assert.match(JS, /back_forward[\s\S]{0,200}history\.state\.y/);
+});

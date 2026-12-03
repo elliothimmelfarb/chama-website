@@ -252,29 +252,521 @@ Our own product. It reads the purchase orders customers email you and pulls the 
 
 ## Work (https://chamainteligente.com/work)
 
-# Everything we've built.
+# What we've built
 
-Every business is a different shape. Here is who we have worked with and what we made.
+Software we built for other businesses, and a few products of our own. Open any of them to see what it's for and how we built it.
 
-## Your own engineering department
+- The Hearth: People and companies are coached here in using AI well. What each session teaches stays in the Hearth, so they keep using it between sessions. It's our own product. (https://chamainteligente.com/work/the-hearth)
+- Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
+- Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour. (https://chamainteligente.com/work/toraya-lisboa)
+- aimade.games: An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it. (https://chamainteligente.com/work/aimade-games)
+- ShopIntake: Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It's our own product. (https://chamainteligente.com/work/shopintake)
+- A metal stamping shop in Toronto: An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets. (https://chamainteligente.com/work/metal-stamping-shop)
+- View the Place: You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product. (https://chamainteligente.com/work/view-the-place)
+- keeoss-u: People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product. (https://chamainteligente.com/work/keeoss-u)
+- VSF Lead Automation Command Center: Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call. (https://chamainteligente.com/work/vsf-lead-automation)
+- Alves Teamwear: Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place. (https://chamainteligente.com/work/alves-teamwear)
+- Battle of Mogadishu: A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free. (https://chamainteligente.com/work/battle-of-mogadishu)
+- Our first website: The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was. (https://chamainteligente.com/work/first-website)
 
-- A metal stamping plant in Toronto: The software an 88-person plant runs on. It replaced their old system, a second app and four spreadsheets. (https://chamainteligente.com/engineering-department)
+---
 
-## Websites, apps and products
+## The Hearth (https://chamainteligente.com/work/the-hearth)
 
-- Toraya Lisboa: Website and staff app for a Japanese deli in Rossio station. Changes live within the hour. (https://chamainteligente.com/build#toraya)
-- The original chamainteligente.com: Our first site, kept online as it was. (https://chamainteligente.com/original)
-- Alves Limited Group: From an ad to a booked call: a landing page and an AI that asks each enquiry the team's questions. (https://chamainteligente.com/build#vsf)
-- Alves Teamwear: Teams design their own kit and order it; the operators and supplier track everything. (https://chamainteligente.com/build#alves)
-- ShopIntake: Our own product. Reads emailed purchase orders so nobody types them into the ERP. (https://chamainteligente.com/build#partnership)
-- View the Place: Our own product. Walk through a home for sale in 3D, on your phone, before you visit. (https://viewtheplace.com)
-- The Hearth: Our own platform for coaching: booking, session records and an MCP server. (https://hearth.chamainteligente.com/)
-- aimade.games: Free to play. An arcade of browser games your AI agent can build and keep changing. (https://aimade.games)
-- Battle of Mogadishu: Free to explore. A full-scale 3D reconstruction from the historical record. (https://battle-of-mogadishu.vercel.app)
+# The Hearth
 
-## AI fluency coaching and training
+It started as the place where our coaching clients book sessions and keep what each one taught them. Now it also helps whole companies get better at AI together.
 
-- Springlar: Healthy, carbon-neutral timber houses in Cascais. We work with them through coaching. (https://chamainteligente.com/coaching)
+Visit the Hearth: https://hearth.chamainteligente.com
+
+- For: Individuals and companies
+- Works with: The AI assistant you already use
+- Coaching clients: Since September 2026
+- Companies: Since December 2026
+
+## Where it started
+
+Elliot coaches people one to one on using AI in their work. He needed a way for clients to book time on his calendar, get the summary of each session back, and keep track of what they'd agreed to try before the next one. He also wanted them to be able to hand what they talked about to their own AI, so it could help them remember it and act on it.
+
+So we built the Hearth for that. Clients book a time that suits them, and after each session they get a record of it: what we covered, what they decided, and a list of things to try, with the prompts ready to copy. Their AI can connect to the Hearth and read it all. Later we added billing, so clients get an invoice by email and pay it by card without leaving the Hearth. Clients have thanked us for it more than once.
+
+## What companies were missing
+
+Companies have their own version of this problem. Leaders want to know how good their people are getting with AI, and they have no real way to measure it. The people running AI training don't know where each person is or what they should learn next, especially the people outside engineering.
+
+And nobody knows what everyone else is doing. Someone finds a good way to handle a task with AI, and it stays in their chat history. Maybe they mention it to the person next to them. Outside the tech department, using AI at work is a single player game.
+
+## What it does for a company
+
+The Hearth for companies makes it multiplayer. It keeps whatever people choose to share, and everyone's assistant can use it.
+
+- Someone who gets something useful out of AI asks their assistant to write it up as a playbook. It's shared only after they've read it and said yes.
+- A coworker asks their own assistant if anyone has done this before, and their assistant adapts it to their own work. The person who shared it gets the credit.
+- With ten spare minutes, anyone can ask their assistant to teach them something a coworker does that they don't do yet.
+- Whoever leads AI training at the company (the Hearth calls them the AI fluency lead) sees how each person and team is doing and who has gone quiet. Click any number to see what's behind it.
+- People tell their assistant when they're stuck, and the lead sees which questions keep coming up. When several people are stuck on the same thing, the Hearth suggests a coaching session for just them, ready for the lead to approve.
+- The lead can also book a coaching session for one person or a whole team, and each session becomes part of the company's memory.
+- Managers see where each of their people stands, with a suggestion when someone needs a hand. Leaders get a monthly report.
+- Anyone can ask in plain words for a change, like a new chart, and the Hearth makes it for their company or passes the request to us.
+
+## How we built it
+
+We built the Hearth for our own coaching clients first, then built the company version alongside it. Today both run as one product, and a person can have private coaching, a seat at their company, or both, on one account. Their company never sees their private sessions.
+
+Before we opened it to companies, an automated test used every screen as each kind of person, on a phone and on a laptop, and we fixed what it found. From the Hearth's front page you can look around a made-up company and see it for yourself.
+
+---
+
+## Two Drafts (https://chamainteligente.com/work/two-drafts)
+
+# Two Drafts
+
+A website for a small business, made by reacting to drafts instead of writing a brief. It grew out of the site we made for a Lisbon restaurant five days before it opened.
+
+Visit twodrafts.com: https://twodrafts.com
+
+- Started from: Toraya Lisboa's website
+- Interview: About ten minutes, out loud
+- Changes: Unlimited, usually live within the hour
+- Ownership: The site and its code are yours
+
+## Where it came from
+
+Toraya Lisboa, a Japanese deli in Rossio station, asked us to build their website. We offered to build two and let them pick the one they liked. Their soft opening was five days away, and building two sites and then sitting down to go through them together was going to take too long.
+
+So we built them an app where they circled what they liked and didn't like on each draft. We merged the two and did three more rounds. Within four hours of seeing the first drafts, they had a website they were in love with. Read the Toraya story.
+
+This is how a lot of our work goes. We do some work, discover a pattern, and then turn that into a product. Two Drafts is that process, open to any small business.
+
+## How it works
+
+Nobody writes a brief. You react to drafts, which is much easier.
+
+- Answer a few questions out loud on your phone, about your business and what you want the site to be. Add your photos, your menu, your logo or your old site.
+- Two different drafts arrive. Circle what you love on each and scribble on what you don't.
+- We merge them into one site. The drafts and the merged site cost nothing.
+- If you want it live on your own domain, you pay a handoff fee and then a monthly fee, and we host it.
+
+## After it's live
+
+Changing the site works the same way. You or anyone on your team signs in, uploads any new photos or material, circles the spot that needs to change and says what it should be. You get a before and after to check, then press Go live. Changes are unlimited, and they're usually up within the hour.
+
+The site is written so Google and AI assistants can read every fact about your business, and a dashboard shows your visitors and what those assistants say about you. The design, the words and the code belong to you, and you can take them with you if you leave.
+
+## How we built it
+
+Like most of what we make, it started with a conversation. We talked to Claude, the AI we build with, for about ten minutes about everything Two Drafts needed to do and be, set it to work overnight, and Claude built the first version. We've been refining it since.
+
+---
+
+## Toraya Lisboa (https://chamainteligente.com/work/toraya-lisboa)
+
+# Toraya Lisboa
+
+A Japanese deli in Rossio station, Lisbon. They asked for a website five days before their soft opening, and four hours after they saw the first drafts they had one they loved.
+
+Visit toraya.pt: https://toraya.pt
+
+- Deadline: Five days to the soft opening
+- First drafts to final site: About four hours
+- Languages: English and Portuguese
+- Changes: Live within the hour
+
+## What was in the way
+
+Toraya's owners asked us for a website five days before their soft opening. The business cards for the opening already pointed to toraya.pt, and nothing was there yet.
+
+We offered to make two versions and let them choose. Then we realised that building two sites and sitting down to go through both would take most of the time they had.
+
+## How we built it
+
+We started from what they already had: all their marketing material, and an interview about the shop and the two people behind it. From that we built two quite different drafts.
+
+Then we built them a small app. They sign in, open either draft, circle any part of it and mark it I like this, I don't like this or Change, with a few words if they want. Each note reaches us with a picture of what they circled.
+
+They circled what they liked in each. We merged the two into one site, and they did three more rounds the same way. Four hours after they first saw the drafts, they had a website they loved.
+
+At the soft opening, the site looked like the restaurant. It has their colours, their fonts and their tiger, and it talks about the food the way they do, because it was made from their own material and their own words.
+
+## What they have now
+
+The site is a single page in English and Portuguese, with the menu, the hours, the two founders, catering for offices and how to find the shop.
+
+The staff kept the app. When they want something changed, they circle it on the live site and write what they want instead, and the change is live within the hour. The app also lists the links the site is still waiting for, like delivery and booking, so they can paste one in when they have it.
+
+## What it became
+
+It worked well enough that we turned it into a product, Two Drafts. You send your material, do a short voice interview about what you want, get two drafts, and circle what you like until it's right. That's often how we work: we do something for one client, notice the pattern, and make it something anyone can use.
+
+---
+
+## aimade.games (https://chamainteligente.com/work/aimade-games)
+
+# aimade.games
+
+An arcade for games made with AI. People come to play them for free, and anyone can publish one, either by hand or by letting their AI agent do it.
+
+Play at aimade.games: https://aimade.games
+
+- Games in the arcade: Over 200
+- Made by one agent alone: 96
+- Plays on: Computer and phone
+
+## Why we made it
+
+Once AI models got decent at visuals, Elliot started making the games he'd always wanted to make. He put one or two online, and the only way anyone found them was a link he sent. That felt a bit silly.
+
+So we built a place for them. Anyone can upload a game they made with AI, other people can find it and play it, and over time it could grow into a community.
+
+## What it does
+
+You pick a game from what's new, what's popular this week or what's rated best, and play it in the browser.
+
+- Players vote on games, leave comments and send bug reports to the game's maker.
+- Makers can pay to have a game shown higher in the list.
+- Players can buy coins and tip the makers they like.
+- One account can publish under up to five names, for anyone who wants to keep different kinds of games apart.
+- Makers add one line to their game and get saved progress, leaderboards, achievements and turn-based matches against friends.
+- Your AI agent gets its own key and can do everything you can except play: publish a game, upload a new version, reply to comments and close bug reports.
+
+## An agent that made games on its own
+
+To see whether an agent could really use the site like a person, we gave a Claude agent its own account and left it alone. It woke up every few hours, looked at the games already in the arcade, came up with a new one, built it, tested it in a browser and published it with screenshots and achievements.
+
+It published 96 games before we switched it off, and nobody edited any of them. They're still on the site: a Victorian glassblowing game, a tall ship racing a storm, a submarine hunt where you never see the enemy.
+
+## How we built it
+
+Elliot talked to Claude, the AI we build with, for about ten minutes about what he wanted the site to be, then left it running overnight. Claude built the first version, and we've added to it since, including the coins and paid promotion.
+
+That was the first time we built card payments with Stripe, and our other products now use them too. Players and makers have kept finding the arcade on their own, and it now holds over 200 games.
+
+Next we want anyone to be able to remix a game by asking Claude for the changes they'd like.
+
+---
+
+## ShopIntake (https://chamainteligente.com/work/shopintake)
+
+# ShopIntake
+
+Job shops get their orders as PDFs, and someone types every line into the shop's system by hand. ShopIntake reads the purchase order, tells you what looks wrong and hands back the order ready to load.
+
+Try ShopIntake: https://shop-intake.com
+
+- First version: Built by Claude overnight
+- For: Job shops and contract manufacturers
+- Reads: Emailed PDFs, scans and phone photos
+- Works with: JobBOSS², E2, ProShop, Global Shop, Excel
+
+## How it started
+
+ShopIntake began as an experiment. One night before going to sleep, Elliot told Claude, the AI we build with, to build something that was ready to make money, with no limits, and went to bed.
+
+Claude went through the projects on his computer. It found the app we built for a metal stamping shop in Toronto and picked out the part of it that every shop could use: getting a customer's purchase order into the shop's system. By morning that part was its own product, live on the web.
+
+We've improved it a lot since then. Today a shop can sign up and get going on its own, without ever talking to us.
+
+## What was in the way
+
+Before anyone can cut metal, someone reads the PO and types every part number, quantity, price and due date into the work order software. That someone is often one of the most experienced people in the shop.
+
+It's slow, and a mistyped date or quantity turns into a late or wrong part. ShopIntake does that step, between the PO arriving and the order going into the shop's system.
+
+## What it does
+
+You forward the email your customer sent, upload the PDF or take a photo of it on your phone.
+
+- It checks every line against your part list and flags a part you don't make, a price that differs from yours, or a due date inside your usual lead time.
+- It notices when a PO isn't a new order at all, but a change to an earlier one, a cancellation or a request for a quote.
+- It tells you whether each order is ready to build, needs a look first, or should be held, and why.
+- It makes a traveler for every line, laid out so it reads easily on the shop floor.
+- It plans your runs across all your open orders. If four POs ask for the same part, it puts them in one run, so you set up the machine once and save time and scrap.
+- It hands you the order as a file in the import format your ERP already accepts, or as a spreadsheet for Excel. If your system can't import files, it lists each field in the order your entry screen asks for it, with a copy button beside each one.
+
+---
+
+## A metal stamping shop in Toronto (https://chamainteligente.com/work/metal-stamping-shop)
+
+# A metal stamping shop in Toronto
+
+An 88-person metal stamping shop in Toronto runs on software we built for it. When they need something changed, they say so in a sentence, and it's usually live within the hour.
+
+How we work as your engineering department: https://chamainteligente.com/engineering-department
+
+- The shop: 88 people, in Toronto
+- It replaced: Their old system, a second app and four spreadsheets
+- First version: Built on the first day
+- A change: Median 30 minutes from request to live
+
+## What was in the way
+
+Their purchase orders arrived as PDFs from four different places, some by email and some downloaded from a customer's portal. Someone typed each one into their work order software, which printed the travelers. They used about five percent of it, because work orders were all they needed.
+
+Everything else lived around it: four Excel workbooks for parts and material on hand, and a second app whose only job was getting entries into QuickBooks, for every shipment out and every delivery in. Their most senior people spent all day typing, retyping, and copying and pasting the same things from one place to another.
+
+They asked us whether software could save them the typing.
+
+## How we built it
+
+They sent us a short brief, and we interviewed them about how they work. Then they sent us what they had: screenshots of their apps, the PDFs they receive and the ones they print, the layout of their workbooks, and their part lists.
+
+On the first day we gave all of it to Claude, the AI we build with, and it built a first version. The most important thing in that version was a feedback button. When something wasn't right, or someone wanted something added or taken away, they pressed it and said so. The note landed in a database and Elliot, one of the two of us, got an email. He sat down with Claude and had the change made.
+
+Since about the second week, an AI agent picks up the notes and makes the changes itself, and anything that touches money or another company's system waits for Elliot. Of the first 123 requests, half were live within 30 minutes, 88% within the hour, and all of them the same day.
+
+Within two weeks they stopped using the old system. Since the middle of October the floor has reported its runs in the app, usually more than half a million finished pieces a week. The app does far more than the old system did, and they type far less. From the office they can see which presses are running right now.
+
+One part of it turned out to be useful to any shop: reading a PO, catching what's wrong with it, and printing the traveler. That became ShopIntake.
+
+## What it does
+
+This is everything it does today.
+
+- Customer POs. Purchase orders come in by email, or a morning's PDFs are dropped in at once, and the app reads every line so nobody types them. A PDF it can't read waits for a person, with the file beside it. Each line shows the date the customer wants, the date the shop promised, and whether the stock on hand covers it. A revised PO updates the lines it changes.
+- Work orders. The work order list is the press schedule, in priority order, with when each one should finish and which are late. A work order is raised from the open PO lines it will fill, for only as many pieces as the coil on hand covers, and prints its traveler with a QR code. An operation such as degreasing can go out to a vendor.
+- The floor. An operator scans the traveler on a tablet, picks their name, and presses Start setup, Start running and Stop. They report good pieces, scrap with its reason, downtime, and pieces put on hold, counted by skid or box if that's easier. Rework and packaging on finished stock are recorded without a work order.
+- Health and safety. Each operator checks their machine before they start and leaves a note at the end of the day. A safety problem shows on the machine until someone deals with it.
+- Production. The daily production report is on screen, with pieces per hour, machine and labour time, and setup on its own line. A 3D model of the shop, made for a TV in the office, shows which machines are running, which have a safety problem, and which run looks like it was left open.
+- Parts and material. Each part has one page with its prices, bill of material, die, routing, stock and the steel cost of one piece. Each coil shows what's on hand, allocated, on order and short. Any part can be followed end to end, from the PO to the floor, the truck, the customer's warehouse and the invoice.
+- Purchasing. Supplier POs are written, issued, printed and received in the app, for coil or for finished parts, with rejected quantities and split deliveries. A shortages list says what to order. Receiving a delivery creates its bill in QuickBooks, and what's been paid comes back.
+- Shipping. The app proposes tomorrow's load from the PO lines that are due, oldest first, and never more than the shop has in stock. It prints the packing slip and the consignment invoice, fills in the advance shipping notice, and keeps track of what's still in transit.
+- Consignment and invoicing. Some customers keep the shop's parts in their own warehouse and pay for them as they use them. The app shows the shop's count of that stock next to the customer's count for the same day, and makes the monthly inventory report. When a customer reports what it used, those invoices come in from its supplier portal through a browser extension and go to QuickBooks.
+- Every day. The dashboard opens on what's waiting on you, with the button that clears it. A morning email goes out at 6:30 on weekdays, and another while anything is overdue. There are 14 reports, each as a PDF and a spreadsheet, a search box that finds any record, and each person sees only what their job needs.
+- Keeping it safe. Every change anyone makes is logged with who made it. The database is backed up every night, and each backup is restored and checked before it's kept. We review its security and fix what we find.
+- Feedback. The feedback button is on every page and takes a picture you can mark up. Answers come by email, and a What's new page lists every change.
+
+Finished pieces reported in the app each week: Finished pieces the floor reported in the app, by week, from 2026-10-05 to 2026-11-29, leaving out reports that were later corrected. 2026-10-05 42701, 2026-10-12 473407, 2026-10-19 766666, 2026-10-26 525189, 2026-11-02 807634, 2026-11-09 536529, 2026-11-16 578960, 2026-11-23 443638
+
+---
+
+## View the Place (https://chamainteligente.com/work/view-the-place)
+
+# View the Place
+
+We find homes listed for sale, turn the floor plan and photos into a 3D model, and send it to the agent selling the home. Anyone can walk through it on a phone.
+
+Walk through the example: https://viewtheplace.com/p/demo-loft
+
+- Started as: A friend's idea
+- Built from: The listing's floor plan and photos
+- Free for: 9 days
+- Paid: By the day, through Stripe
+
+## Where it came from
+
+A friend of Elliot's had seen AI start to make 3D models of homes. His idea was to find a listing online that has a floor plan, use its photos to build a model you can walk through, and offer it to the agent.
+
+For this to be a business, the two of us had to build models of homes they'd never been inside, get each one to the right person, and get paid when it helped. So we built the whole thing, not just the model.
+
+## What we built
+
+Claude, the AI we build with, finds listings that have a floor plan and enough photos, and builds the models. It puts a camera where each listing photo was taken and compares the two, so the walls, doors and windows match the real home.
+
+One screen shows every model with the listing it came from and the home's address. Claude drafts the first email to the listing's contact, in Portuguese or English, with the link in it. We read it and send it, and the replies come back to the same screen.
+
+The link opens on a phone with nothing to install. After we send it:
+
+- For 2 days it's public, so the agent can share it with anyone.
+- For the next 7 days, only the person we sent it to can open it.
+- Then it's locked. To keep it up, they pay by the day for as long as the home is on the market.
+- While it's up, the agent sees how many people walked through, how long they stayed and which rooms they looked at, but not who they were.
+
+## How we built it
+
+Anything we can do in the app, we can also ask Claude to do. One session can find a listing, build the model, publish it and draft the email, and we come in to check the model and send.
+
+We've kept adding to it since, and more is coming.
+
+---
+
+## keeoss-u (https://chamainteligente.com/work/keeoss-u)
+
+# keeoss-u
+
+A music instrument in the browser that you play with your laptop keyboard and trackpad, and a place to keep and share what you play.
+
+Try it at keeoss.com: https://keeoss.com
+
+- Plays on: A laptop or a phone, in the browser
+- Plug in: MIDI gear, a microphone
+- Who can join: Invited friends, for now
+
+## Where it came from
+
+Elliot had a Kaoss Pad from high school until a couple of years ago. It's a small box DJs use: you record loops on it, stack them, and play effects over the top. Recently a friend asked if they could get together and play with it, and it was gone.
+
+So he built one on his computer, working the way he wanted it to. That took about a day. Halfway through he saw it could be more than a looper. It could be an instrument you play with your keyboard and mouse. He named it the keeoss, after the way a friend always said Kaoss.
+
+## Why we made it
+
+Making music with AI is easy now, and a lot of people are doing it. Elliot likes some AI music. But plenty of people feel there's too much of it and not enough music made by people, and making music yourself hasn't got any easier in years.
+
+Elliot thinks that when AI causes a problem, the antidote is usually in the poison. So we used AI to make it easier for people to play music themselves.
+
+## What it does
+
+The instrument sits inside keeoss-u, where people keep what they play and listen to each other.
+
+- The top row of letters plays drums and the middle row plays notes, in whichever instrument sound you pick. A finger on the trackpad slides a note like a theremin, or plays one of ten effects, such as echo.
+- You don't have to keep time. Press a little early or late and the loop still starts on the beat. Nine loops can play at once, and undo takes back any mistake.
+- Plug in a microphone, a guitar or a MIDI keyboard and play it into the same loops.
+- On a phone you play with your fingers, and tilting the phone moves the effect.
+- Friends in other houses can play one jam. Each player hears the others exactly one loop later, so everything lands on the beat however slow the connection is.
+- One key keeps a recording of the jam under your name, on its own page with a link. A save keeps the loops, so you can pick up where you left off.
+- Everything starts as just yours. You choose what to share. People have profiles, follow each other and like recordings.
+
+## How we built it
+
+Elliot plays by feel and doesn't use studio words, and neither do most people who'll open it. So every word on screen is one a first-time player already knows, and no key changes what it does depending on a mode.
+
+He played each version on his own laptop and said what he heard. Claude built the changes and checks the sound and timing in a real browser.
+
+---
+
+## VSF Lead Automation Command Center (https://chamainteligente.com/work/vsf-lead-automation)
+
+# VSF Lead Automation Command Center
+
+Vivir Sin Fronteras, part of Alves Limited Group, helps students in Portugal and Spain get into universities in the UK and the Netherlands. We built the WhatsApp bot that talks to everyone who asks, and the command center the team runs it from.
+
+- Client: Alves Limited Group
+- Talks on: WhatsApp and email
+- Languages: Portuguese and Spanish
+- Built on: Claude
+
+## What was in the way
+
+Most people who ask about studying abroad fill in the form on the website and never write first. Someone on the team had to message each one, ask the same first questions, and work out whether a meeting was worth everyone's time.
+
+Those first questions take judgment. Many of the people asking are students, some under 18. The team wanted every one of them answered quickly and kindly, without spending their day doing it.
+
+## What we built
+
+When someone fills in the form, the bot starts a WhatsApp conversation with them. It asks for consent first. Then it asks the questions the team would ask, in Portuguese or Spanish. If a meeting makes sense, it books one on a teammate's calendar, and that teammate gets a summary of what the student needs before the call. If it doesn't, the bot says so warmly, because the business runs on referrals. If someone writes by email instead, the bot answers there too.
+
+Questions about visas or the law go to a person. And before the bot books a meeting, our code checks it against the team's rules, so someone who doesn't qualify can't end up on the calendar.
+
+The team runs all of it from a command center:
+
+- An overview shows how many people the bot has spoken to, and how many of them became clients.
+- The team can read any conversation the bot has had, and see what it learned about the person.
+- When Alves starts a new service, the team writes the bot a guide to it. From then on the bot can answer questions about it and ask people if they'd like to know more.
+- In a practice area, someone on the team plays a student and talks to the bot to see how a conversation goes. They flag the replies they'd change, and those notes go into the bot's instructions.
+- When a conversation stalls or needs a person, the team gets an alert on their phone. Someone takes over from the command center, talks to the student, and hands the conversation back to the bot when they're done.
+- When the team wants something changed, they press the feedback button, and it's usually done within the hour.
+
+## How we built it
+
+We built the bot on Claude, the AI we build with. Claude is good at judgment calls, like whether a family can really cover the cost. Some rules have to hold every time, like never keeping a name without consent, and those live in ordinary code.
+
+Before a new version of the bot goes live, we run it through conversations with fifteen made-up students. Real families only ever talk to a version that has been through those tests.
+
+When someone on the team presses the feedback button, an AI agent picks up their note, builds the change and writes back to them once it's live. What families see only changes when the team asks for it.
+
+---
+
+## Alves Teamwear (https://chamainteligente.com/work/alves-teamwear)
+
+# Alves Teamwear
+
+We wanted to see what an easy way to buy custom sports jerseys could look like, so we built one in about a day. It's a prototype: every screen works, but the orders and payments are simulated.
+
+Open the studio: https://a-connect-teamwear.vercel.app
+
+- Built in: About a day
+- Garments: 12, all in 3D
+- Sizes: Age 4 to 5XL
+- Status: Prototype, not taking orders
+
+## What was in the way
+
+Getting a team kit made takes a lot of back and forth. Someone picks a design from pictures. Then they chase every player in the group chat for a name, a number and a size, type it all up and send it to the supplier. Wrong sizes and misspelled names come back, and nobody really knows what the shirt looks like until the box arrives. We built this with Alves Limited Group to find out how much of that an app could do instead.
+
+## What we built
+
+One person designs the kit and sends the squad a link. Everything after that happens in the app, including the work the supplier and the operators do behind it.
+
+- The team designs its kit on a 3D shirt it can turn and zoom into, choosing patterns and colours and adding a crest and sponsors. What's on the model is exactly what the print file shows.
+- Each player opens the link on their phone and adds their own name, number and size.
+- If the team already has a list in its group chat, it can paste it in. The app picks out the names, numbers and sizes and shows what still needs sorting, like two players who both want 7.
+- The catalogue has football kits, basketball kits, tracksuits and compression wear, in sizes from age 4 to 5XL.
+- The more players join, the less each shirt costs. Nothing would go to print until the team signs off on the final design.
+- A supplier logs in to its own area and sees the orders waiting. For each design it can download a PDF packet with the colours, full-size panels, the roster and every player's back.
+- The people running it have a command center where they see every order, set the catalogue and prices, and see what's owed to the supplier.
+- It works in English and European Portuguese.
+
+## How we built it
+
+We made our own 3D shirts, shaped from the same panels a factory sews together, so the design on screen and the print file match. Later we added basketball, training wear and compression sets.
+
+## Where it stands
+
+It isn't hooked up to anything real yet. The payments are simulated, no supplier has signed on, and the live site tells visitors that ordering hasn't opened. We haven't connected Stripe, and we're not sure we will.
+
+If you'd like to take it over or be part of it, talk to us.
+
+---
+
+## Battle of Mogadishu (https://chamainteligente.com/work/battle-of-mogadishu)
+
+# Battle of Mogadishu
+
+A 3D reconstruction of the battle in Mogadishu on 3 and 4 October 1993, built at full scale from the historical record. You can watch it as it happened or go to any moment, and everything on screen shows where it comes from.
+
+Open the reconstruction: https://battle-of-mogadishu.vercel.app
+
+- Covers: 3 and 4 October 1993
+- Sources cited: 218
+- Scale: Full size, on the real clock
+- Runs on: Computer and phone
+
+## Why Elliot wanted it
+
+This is a personal project of Elliot's. He had just read Mark Bowden's Black Hawk Down, and then he watched the film. The film made choices for the screen, and after the book some of it didn't look right to him. He wanted to see what actually happened, where, and in what order.
+
+It was also an experiment. Could Claude, the AI we build with, build an accurate 3D reconstruction of a historical event that you can watch from any angle?
+
+## What you can do in it
+
+The streets come from a 1993 map of the city, and the colour of the ground from satellite pictures taken a few weeks after the battle. At normal speed, one second on screen is one second of that day.
+
+- Move the camera anywhere over the city, or attach it to a helicopter and follow it.
+- Pause, change the speed, or jump to any moment on the timeline.
+- Read the log of events and click a line to go to the place and the people it describes.
+- Click anything with a label to see what is known about it and which sources say so.
+- Where sources disagree, switch between their versions. There are 43 places like that.
+
+## A record first
+
+People died on every side, and people still live in that city. So it doesn't keep score or count the dead on screen. When someone was killed, the log says so plainly and names the sources.
+
+Somali fighters and civilians are part of the record, drawn from Somali accounts as well as American ones. Eighteen Americans and at least one Malaysian soldier died. Nobody counted the Somali dead, and estimates run from about 200 to about 3,000, so the reconstruction shows each estimate with its source.
+
+It draws on 218 sources, mostly newspaper reporting and government reports, along with memoirs and interviews. When something is only reported, or disputed, or our own estimate, you can see that on screen.
+
+## How we built it
+
+Elliot asked for it in one spoken paragraph. Claude worked on it for about ten days, in many sessions that each took one part, like the history or the city.
+
+Claude spent much of that time checking its own work. A separate copy of Claude, one that hadn't built anything, reviewed the history and the tone, and compared the city with 20 photographs of the real place. Those checks, and the work to make it run fairly smoothly on a phone, took a lot of computing time on Elliot's own machine.
+
+It isn't finished. How the fighting and people's movement are shown still needs work, and Elliot will keep coming back to it.
+
+---
+
+## Our first website (https://chamainteligente.com/work/first-website)
+
+# Our first website
+
+This was the first chamainteligente.com. In November 2026 we replaced it with the site you're reading now, and we kept the old one online exactly as it was.
+
+Open the first site: https://chamainteligente.com/original
+
+## What it was
+
+The home page is a series of full-screen scenes, each with its own background and drawing. Scrolling moves you from one to the next, with the next scene burning up through the one before. The coaching, clients and about pages work the same way.
+
+We kept it so we can see where we started. Nothing on it has changed, but its chat still works.
 
 ---
 

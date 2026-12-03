@@ -1228,10 +1228,13 @@
     settleNav();
     setCurrent(here);
   }
+  function saveScroll() {
+    try { history.replaceState({ y: window.scrollY }, ""); } catch (e) {}
+  }
   function go(u, push) {
     var path = pathOf(u), seq = ++navSeq;
     var from = shown;
-    if (push && !going) { try { history.replaceState({ y: window.scrollY }, ""); } catch (e) {} }
+    if (push && !going) saveScroll();
     going = path;
     setCurrent(path);
     endArrival();
@@ -1288,13 +1291,18 @@
 
   if (!LOW && window.fetch && window.DOMParser && window.history && history.pushState) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var arrived = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    if (arrived && arrived.type === "back_forward" && history.state && history.state.y) {
+      var backTo = history.state.y;
+      window.addEventListener("load", function () { window.scrollTo(0, backTo); });
+    }
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest ? e.target.closest("a[href]") : null;
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       if (a.getAttribute("href").charAt(0) === "#") return;
       var u = new URL(a.href, location.href);
-      if (u.origin !== location.origin || !PAGES[pathOf(u)]) return;
+      if (u.origin !== location.origin || !PAGES[pathOf(u)]) { if (u.origin === location.origin) saveScroll(); return; }
       e.preventDefault();
       if (going) {
         if (pathOf(u) === here) stay();
@@ -1320,6 +1328,7 @@
       var path = pathOf(location);
       if (path === here) { if (going) stay(); }
       else if (PAGES[path]) go(new URL(location.href), false);
+      else location.reload();
     });
     // the next page is usually fetched before it is asked for
     var warm = function (e) {

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/assets/worlds.css?v=5c6036431f">
   <link rel="stylesheet" href="/assets/talk.css?v=b376c3bce2">
   <script src="/assets/sky.js?v=d7080de293" defer></script>
-  <script src="/assets/worlds.js?v=05f5fba254" defer></script>
+  <script src="/assets/worlds.js?v=ff6afcea07" defer></script>
   <script src="/assets/chrome.js?v=064282a1ac" defer></script>
   <script src="/assets/talk.js?v=978cd58eec" defer fetchpriority="low"></script>
   <meta name="color-scheme" content="light dark">
@@ -22,14 +22,14 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Everything Chama Inteligente has built and the businesses we have worked with: software we run for one business, websites, apps, our own products, and coaching.">
+  <meta name="description" content="What Chama Inteligente has built: software for other businesses and products of our own, each with the story of what it&#39;s for and how we built it.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://chamainteligente.com/work">
   <link rel="alternate" hreflang="en" href="https://chamainteligente.com/work">
   <link rel="alternate" hreflang="x-default" href="https://chamainteligente.com/work">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <meta property="og:title" content="Work | Chama Inteligente">
-  <meta property="og:description" content="Everything Chama Inteligente has built and the businesses we have worked with: software we run for one business, websites, apps, our own products, and coaching.">
+  <meta property="og:description" content="What Chama Inteligente has built: software for other businesses and products of our own, each with the story of what it&#39;s for and how we built it.">
   <meta property="og:url" content="https://chamainteligente.com/work">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chama Inteligente">
@@ -37,12 +37,12 @@
   <meta property="og:image" content="https://chamainteligente.com/og-2026-11-17.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Everything we&#39;ve built. Chama Inteligente.">
+  <meta property="og:image:alt" content="What we&#39;ve built. Chama Inteligente.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Work | Chama Inteligente">
-  <meta name="twitter:description" content="Everything Chama Inteligente has built and the businesses we have worked with: software we run for one business, websites, apps, our own products, and coaching.">
+  <meta name="twitter:description" content="What Chama Inteligente has built: software for other businesses and products of our own, each with the story of what it&#39;s for and how we built it.">
   <meta name="twitter:image" content="https://chamainteligente.com/og-2026-11-17.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://chamainteligente.com/#organization","name":"Chama Inteligente","alternateName":"Chama","legalName":"Chama Inteligente, Lda.","url":"https://chamainteligente.com/","logo":"https://chamainteligente.com/apple-touch-icon.png","image":"https://chamainteligente.com/og-2026-11-17.png","email":"info@chamainteligente.com","address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"},"areaServed":"Worldwide","founder":{"@type":"Person","name":"Elliot Himmelfarb"}},{"@type":"WebSite","@id":"https://chamainteligente.com/#website","url":"https://chamainteligente.com/","name":"Chama Inteligente","publisher":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://chamainteligente.com/work#webpage","url":"https://chamainteligente.com/work","name":"Work | Chama Inteligente","description":"Everything Chama Inteligente has built and the businesses we have worked with: software we run for one business, websites, apps, our own products, and coaching.","isPartOf":{"@id":"https://chamainteligente.com/#website"},"about":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://chamainteligente.com/#organization","name":"Chama Inteligente","alternateName":"Chama","legalName":"Chama Inteligente, Lda.","url":"https://chamainteligente.com/","logo":"https://chamainteligente.com/apple-touch-icon.png","image":"https://chamainteligente.com/og-2026-11-17.png","email":"info@chamainteligente.com","address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"},"areaServed":"Worldwide","founder":{"@type":"Person","name":"Elliot Himmelfarb"}},{"@type":"WebSite","@id":"https://chamainteligente.com/#website","url":"https://chamainteligente.com/","name":"Chama Inteligente","publisher":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://chamainteligente.com/work#webpage","url":"https://chamainteligente.com/work","name":"Work | Chama Inteligente","description":"What Chama Inteligente has built: software for other businesses and products of our own, each with the story of what it's for and how we built it.","isPartOf":{"@id":"https://chamainteligente.com/#website"},"about":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"}]}</script>
 </head>
 <body data-page="work">
 <canvas id="sky" class="layer" aria-hidden="true"></canvas>
@@ -97,74 +97,197 @@
 </header>
 <main id="main">
 <style>
+
+.plate { position: relative; aspect-ratio: 16 / 11; border-radius: calc(var(--r-surface) + 6px); background: color-mix(in srgb, var(--fg) 7%, transparent); overflow: hidden; }
+.plate-lap { position: absolute; left: 7%; top: 12%; width: 68%; }
+.plate-screen { background: var(--ink); border-radius: 12px 12px 4px 4px; padding: 2.2% 2.2% 2.6%; box-shadow: 0 0 0 1px var(--line); }
+.plate-screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 3px; }
+.plate-base { height: 0; padding-bottom: 3.2%; margin: 0 -6%; background: linear-gradient(color-mix(in srgb, var(--fg-2) 45%, var(--ground)), color-mix(in srgb, var(--fg-2) 80%, var(--ground))); border-radius: 2px 2px 14px 14px; }
+.plate-ph { position: absolute; right: 8%; bottom: 8%; width: 19%; background: var(--ink); border-radius: 14% / 7%; padding: 1.6%; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -24px color-mix(in srgb, var(--ink) 55%, transparent); }
+.plate-ph img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 11% / 5.5%; }
+
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { font-size: var(--t-label, 0.8125rem); line-height: 1; color: var(--fg-2); border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 6px 11px; }
+
 .wk { padding: calc(56px + var(--s7)) 0 0; }
 .wk-head .lead { margin-top: var(--s4); }
-.wk .frame { padding: 0; margin-top: var(--s7); }
-.wk-group { scroll-margin-top: 88px; }
-.wk .talk-close { padding-top: var(--s8); }
-.wk-group h2 { font-size: var(--t-h2); max-width: 20ch; }
-.wk-offer { display: grid; justify-items: start; gap: var(--s3); text-decoration: none; }
-.wk-offer .g { width: 40px; height: 40px; }
-@media (hover: hover) { .wk-offer { transition: color var(--dur-quick) var(--ease-out); } .wk-offer:hover { color: var(--accent-text); } }
-.wk-list { list-style: none; margin: 0; padding: 0; }
-.wk-row a { display: grid; grid-template-columns: minmax(0, 1fr) 20px; grid-template-areas: "name arr" "line arr" "logo arr"; column-gap: var(--s4); align-items: center; padding: var(--s4) 0; border-top: 1px solid var(--line); text-decoration: none; scroll-margin-top: 88px; }
-.wk-row:last-child a { border-bottom: 1px solid var(--line); }
-.wk-name { grid-area: name; font-size: var(--t-h3); }
-.wk-line { grid-area: line; margin-top: 4px; font-size: var(--t-small); line-height: 1.4; color: var(--fg-2); max-width: 60ch; }
-.wk-logo { grid-area: logo; margin-top: var(--s3); }
-.wk-row .logo { width: calc(var(--lw) * 0.7px); height: calc(var(--lh) * 0.7px); }
-.wk-row .arr { grid-area: arr; width: 20px; height: 20px; color: var(--accent-text); transition: translate var(--dur-quick) var(--ease-spring); }
-.wk-row a:active { scale: 0.99; }
+.wk-grid { list-style: none; margin: var(--s7) 0 0; padding: 0; display: grid; gap: var(--s8) var(--s6); }
+.wk-card { scroll-margin-top: 88px; }
+.wk-card > a { display: flex; flex-direction: column; gap: var(--s4); text-decoration: none; color: inherit; }
+.wk-words { display: flex; flex-direction: column; gap: var(--s3); padding: 0 4px; }
+.wk-card h2 { margin: var(--s2) 0 0; font-size: var(--t-h3); }
+.wk-card p { margin: 0; color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
+.wk-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--t-small); color: var(--accent-text); }
+.wk-more .arr { width: 18px; height: 18px; transition: translate var(--dur-quick) var(--ease-spring); }
+.wk-card .plate-lap, .wk-card .plate-ph { transition: translate 0.5s var(--ease-out); }
+.wk-card .plate { transition: background-color var(--dur-quick) var(--ease-out); }
+.wk-card > a:active { scale: 0.99; }
 @media (hover: hover) {
-  .wk-row a { transition: background-color var(--dur-quick) var(--ease-out), scale var(--dur-press) var(--ease-out); }
-  .wk-row a:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
-  .wk-row a:hover .arr { translate: 3px 0; }
-  .wk-row a:hover .arr-out { translate: 2px -2px; }
-  .wk-row a:hover .logo { background: var(--fg); }
+  .wk-card > a { transition: scale var(--dur-press) var(--ease-out); }
+  .wk-card > a:hover .plate { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .wk-card > a:hover .plate-lap { translate: 0 -6px; }
+  .wk-card > a:hover .plate-ph { translate: 0 -12px; }
+  .wk-card > a:hover h2 { color: var(--accent-text); }
+  .wk-card > a:hover .arr { translate: 3px 0; }
+}
+:root[data-motion="low"] .wk-card .plate-lap, :root[data-motion="low"] .wk-card .plate-ph { transition: none; translate: none; }
+.wk .talk-close { padding-top: var(--s9, calc(var(--s8) * 1.5)); }
+@media (min-width: 760px) {
+  .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
   .wk { padding-top: calc(72px + var(--s8)); }
   .wk-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); align-items: end; }
   .wk-head h1 { grid-column: 1 / span 7; }
   .wk-head .lead { grid-column: 8 / -1; margin: 0 0 0.6em; }
-  .wk .frame { margin-top: var(--s8); }
-  .wk-group { scroll-margin-top: 104px; }
-  .wk-group > .words { top: calc(72px + var(--s7)); padding-top: var(--s5); }
-  .wk-group h2 { font-size: clamp(1.75rem, 0.9rem + 1.5vw, 2.5rem); }
-  .wk-offer { gap: var(--s4); }
-  .wk-offer .g { width: 56px; height: 56px; }
-  .wk-group > .wk-list { grid-column: 5 / -1; }
-  .wk-row a { grid-template-columns: minmax(0, 1fr) 9rem 20px; grid-template-areas: "name logo arr" "line logo arr"; padding: var(--s5) var(--s3) var(--s5) 0; }
-  .wk-line { font-size: var(--t-body); line-height: 1.45; max-width: none; text-wrap: pretty; }
-  .wk-logo { margin: 0; justify-self: end; }
-  .wk-row .logo { width: calc(var(--lw) * 0.8px); height: calc(var(--lh) * 0.8px); }
+  .wk-grid { margin-top: var(--s8); }
 }
 </style>
 <section class="world wk" data-world="paper" data-pin="off" data-fill>
   <div class="wrap">
     <div class="wk-head">
-      <h1><span class="half">Everything we&#39;ve built.</span></h1>
-      <p class="lead">Every business is a different shape. Here is who we have worked with and what we made.</p>
+      <h1><span class="half">What we&#39;ve built</span></h1>
+      <p class="lead">Software we built for other businesses, and a few products of our own. Open any of them to see what it&#39;s for and how we built it.</p>
     </div>
-    <section class="wk-group frame" data-layout="pair" id="engineering-department" aria-labelledby="wk-engineering-department">
-      <div class="words"><h2 id="wk-engineering-department"><a class="wk-offer" href="/engineering-department"><svg class="g" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path class="h" d="M2 30.5h32"/><path class="e" d="M5 28.5a14.5 14.5 0 0 1 26 0"/><path d="M18 7.6 9.4 28.5M18 7.6l8.6 20.9M12.6 20.6h10.8"/><circle cx="18" cy="5.6" r="2"/><circle class="dot" cx="26.6" cy="28.5" r="1.6"/></svg><span>Your own engineering department</span></a></h2></div>
-      <ul class="wk-list">
-        <li class="wk-row" id="stamping"><a href="/engineering-department"><h3 class="wk-name">A metal stamping plant in Toronto</h3><p class="wk-line">The software an 88-person plant runs on. It replaced their old system, a second app and four spreadsheets.</p><svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      </ul>
-    </section><section class="wk-group frame" data-layout="pair" id="build" aria-labelledby="wk-build">
-      <div class="words"><h2 id="wk-build"><a class="wk-offer" href="/build"><svg class="g" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path class="h" d="M2 3.5h32M2 1.8v3.4M34 1.8v3.4"/><path d="M23 24.5H3.6A1.6 1.6 0 0 1 2 22.9V9.6A1.6 1.6 0 0 1 3.6 8h19.8a1.6 1.6 0 0 1 1.6 1.6v3.9"/><path d="M10 30h8M14 24.5V30"/><rect x="23" y="13.5" width="11" height="19" rx="2.2"/><path class="e" d="M26.4 28.5h4.2"/></svg><span>Websites, apps and products</span></a></h2></div>
-      <ul class="wk-list">
-        <li class="wk-row" id="toraya-lisboa"><a href="/build#toraya"><h3 class="wk-name">Toraya Lisboa</h3><p class="wk-line">Website and staff app for a Japanese deli in Rossio station. Changes live within the hour.</p><span class="wk-logo" aria-hidden="true"><span class="logo" role="img" aria-label="Toraya Lisboa" style="--logo:url('/assets/work/toraya-lisboa-mask.webp');--lw:46;--lh:44"></span></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="original-site"><a href="/original"><h3 class="wk-name">The original chamainteligente.com</h3><p class="wk-line">Our first site, kept online as it was.</p><svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="alves-limited-group"><span id="vsf-lead-automation"></span><a href="/build#vsf"><h3 class="wk-name">Alves Limited Group</h3><p class="wk-line">From an ad to a booked call: a landing page and an AI that asks each enquiry the team&#39;s questions.</p><span class="wk-logo" aria-hidden="true"><span class="logo" role="img" aria-label="Alves Limited" style="--logo:url('/assets/work/alves-limited-mask.webp');--lw:78;--lh:31"></span></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="alves-teamwear"><a href="/build#alves"><h3 class="wk-name">Alves Teamwear</h3><p class="wk-line">Teams design their own kit and order it; the operators and supplier track everything.</p><svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="shopintake"><a href="/build#partnership"><h3 class="wk-name">ShopIntake</h3><p class="wk-line">Our own product. Reads emailed purchase orders so nobody types them into the ERP.</p><svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="view-the-place"><a href="https://viewtheplace.com" rel="noopener"><h3 class="wk-name">View the Place</h3><p class="wk-line">Our own product. Walk through a home for sale in 3D, on your phone, before you visit.</p><svg class="arr arr-out" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="the-hearth"><a href="https://hearth.chamainteligente.com/" rel="noopener"><h3 class="wk-name">The Hearth</h3><p class="wk-line">Our own platform for coaching: booking, session records and an MCP server.</p><svg class="arr arr-out" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="aimade-games"><a href="https://aimade.games" rel="noopener"><h3 class="wk-name">aimade.games</h3><p class="wk-line">Free to play. An arcade of browser games your AI agent can build and keep changing.</p><svg class="arr arr-out" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="wk-row" id="battle-of-mogadishu"><a href="https://battle-of-mogadishu.vercel.app" rel="noopener"><h3 class="wk-name">Battle of Mogadishu</h3><p class="wk-line">Free to explore. A full-scale 3D reconstruction from the historical record.</p><svg class="arr arr-out" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      </ul>
-    </section><section class="wk-group frame" data-layout="pair" id="coaching" aria-labelledby="wk-coaching">
-      <div class="words"><h2 id="wk-coaching"><a class="wk-offer" href="/coaching"><svg class="g" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path class="h" d="M1 18h34"/><path class="h" d="M17.15 10.35L22.10 15.30M15.85 11.65L22.45 18.25M14.80 13.20L22.15 20.55M14.00 15.00L21.45 22.45M13.55 17.15L20.45 24.05M13.70 19.90L19.20 25.40"/><circle cx="12.5" cy="18" r="10"/><circle cx="23.5" cy="18" r="10"/><path class="e" d="M18 9.65A10 10 0 0 1 18 26.35"/></svg><span>AI fluency coaching and training</span></a></h2></div>
-      <ul class="wk-list">
-        <li class="wk-row" id="springlar"><a href="/coaching"><h3 class="wk-name">Springlar</h3><p class="wk-line">Healthy, carbon-neutral timber houses in Cascais. We work with them through coaching.</p><span class="wk-logo" aria-hidden="true"><span class="logo" role="img" aria-label="Springlar" style="--logo:url('/assets/work/springlar-mask.webp');--lw:119;--lh:20"></span></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      </ul>
-    </section>
+    <ul class="wk-grid">
+      <li class="wk-card" id="the-hearth"><a href="/work/the-hearth">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/the-hearth-desk-1080.webp" srcset="/assets/work/cases/the-hearth-desk-640.webp 640w, /assets/work/cases/the-hearth-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" fetchpriority="high"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/the-hearth-phone.webp" alt="" width="390" height="780" decoding="async" fetchpriority="high"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Our own product</li><li>AI coaching</li></ul>
+    <h2>The Hearth</h2>
+    <p>People and companies are coached here in using AI well. What each session teaches stays in the Hearth, so they keep using it between sessions. It&#39;s our own product.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="two-drafts"><a href="/work/two-drafts">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/two-drafts-desk-1080.webp" srcset="/assets/work/cases/two-drafts-desk-640.webp 640w, /assets/work/cases/two-drafts-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" fetchpriority="high"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/two-drafts-phone.webp" alt="" width="390" height="780" decoding="async" fetchpriority="high"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Our own product</li><li>Websites</li></ul>
+    <h2>Two Drafts</h2>
+    <p>A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It&#39;s our own product.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="toraya-lisboa"><a href="/work/toraya-lisboa">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/toraya-lisboa-desk-1080.webp" srcset="/assets/work/cases/toraya-lisboa-desk-640.webp 640w, /assets/work/cases/toraya-lisboa-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/toraya-lisboa-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Website</li><li>Staff app</li><li>Restaurant</li></ul>
+    <h2>Toraya Lisboa</h2>
+    <p>Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="aimade-games"><a href="/work/aimade-games">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/aimade-games-desk-1080.webp" srcset="/assets/work/cases/aimade-games-desk-640.webp 640w, /assets/work/cases/aimade-games-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/aimade-games-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Free to play</li><li>Games</li></ul>
+    <h2>aimade.games</h2>
+    <p>An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="shopintake"><a href="/work/shopintake">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/shopintake-desk-1080.webp" srcset="/assets/work/cases/shopintake-desk-640.webp 640w, /assets/work/cases/shopintake-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/shopintake-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Our own product</li><li>Manufacturing</li></ul>
+    <h2>ShopIntake</h2>
+    <p>Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It&#39;s our own product.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="metal-stamping-shop"><span id="stamping"></span><a href="/work/metal-stamping-shop">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/metal-stamping-shop-desk-1080.webp" srcset="/assets/work/cases/metal-stamping-shop-desk-640.webp 640w, /assets/work/cases/metal-stamping-shop-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/metal-stamping-shop-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Software for one business</li><li>Manufacturing</li></ul>
+    <h2>A metal stamping shop in Toronto</h2>
+    <p>An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="view-the-place"><a href="/work/view-the-place">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/view-the-place-desk-1080.webp" srcset="/assets/work/cases/view-the-place-desk-640.webp 640w, /assets/work/cases/view-the-place-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/view-the-place-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Our own product</li><li>Real estate</li></ul>
+    <h2>View the Place</h2>
+    <p>You can walk through a home for sale in 3D, on your phone, before you go and see it. It&#39;s our own product.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="keeoss-u"><a href="/work/keeoss-u">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/keeoss-u-desk-1080.webp" srcset="/assets/work/cases/keeoss-u-desk-640.webp 640w, /assets/work/cases/keeoss-u-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/keeoss-u-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Our own product</li><li>Music</li></ul>
+    <h2>keeoss-u</h2>
+    <p>People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it&#39;s our own product.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="vsf-lead-automation"><span id="alves-limited-group"></span><a href="/work/vsf-lead-automation">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/vsf-lead-automation-desk-1080.webp" srcset="/assets/work/cases/vsf-lead-automation-desk-640.webp 640w, /assets/work/cases/vsf-lead-automation-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/vsf-lead-automation-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>WhatsApp bot</li><li>AI agent</li><li>Education</li></ul>
+    <h2>VSF Lead Automation Command Center</h2>
+    <p>Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="alves-teamwear"><a href="/work/alves-teamwear">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/alves-teamwear-desk-1080.webp" srcset="/assets/work/cases/alves-teamwear-desk-640.webp 640w, /assets/work/cases/alves-teamwear-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/alves-teamwear-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Prototype</li><li>Ordering app</li><li>Sportswear</li></ul>
+    <h2>Alves Teamwear</h2>
+    <p>Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="battle-of-mogadishu"><a href="/work/battle-of-mogadishu">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/battle-of-mogadishu-desk-1080.webp" srcset="/assets/work/cases/battle-of-mogadishu-desk-640.webp 640w, /assets/work/cases/battle-of-mogadishu-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/battle-of-mogadishu-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Free to explore</li><li>3D</li><li>History</li></ul>
+    <h2>Battle of Mogadishu</h2>
+    <p>A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li><li class="wk-card" id="first-website"><span id="original-site"></span><a href="/work/first-website">
+  <div class="plate" aria-hidden="true">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/first-website-desk-1080.webp" srcset="/assets/work/cases/first-website-desk-640.webp 640w, /assets/work/cases/first-website-desk-1080.webp 1080w" sizes="(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/first-website-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <div class="wk-words">
+    <ul class="tags"><li>Our own website</li></ul>
+    <h2>Our first website</h2>
+    <p>The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was.</p>
+    <span class="wk-more">Read the case study<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a></li>
+    </ul>
   </div>
   <section class="talk-close" aria-label="Talk to us">
-  <p class="talk-close-line">Yours could be next.</p>
+  <p class="talk-close-line">What would you like built?</p>
   <form class="talk-field" action="/agent" method="get" data-talk-form>
   <label class="cycle" for="ask-1"><span class="sr-only">Talk to us, ask a question, or get in touch</span><span class="cycle-words" aria-hidden="true" data-cycle><span class="on">Talk to us</span><span>Ask a question</span><span>Get in touch</span></span></label>
   <div class="field"><input id="ask-1" name="q" placeholder="What do you need?" autocomplete="off" enterkeyhint="send"><button class="btn btn-accent" type="submit">Talk to us</button></div>
