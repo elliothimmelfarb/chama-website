@@ -120,7 +120,7 @@ function jsonLd(page, title, description) {
 }
 
 export function header(page) {
-  const here = (p) => (p.id === page.id ? raw(' aria-current="page"') : "");
+  const here = (p) => (p.id === page.id || (p.id === "work" && page.module === "case") ? raw(' aria-current="page"') : "");
   return html`<a class="skip" href="#main">${c.skip}</a>
 <header class="top" data-top>
   <a class="lockup" href="/" aria-label="${c.home}">${MARK}<span class="lockup-long">${c.lockup}</span><span class="lockup-short">${c.lockupShort}</span></a>
@@ -172,7 +172,7 @@ export function talkClose(line, { work } = {}) {
   return html`<section class="talk-close" aria-label="${c.talk.button}">
   ${line ? html`<p class="talk-close-line">${line}</p>` : ""}
   ${talkField()}
-  ${work ? html`<a class="more talk-close-work" href="/work#${work}">${c.workLink}${ARROW}</a>` : ""}
+  ${work ? html`<a class="more talk-close-work" href="/work">${c.workLink}${ARROW}</a>` : ""}
 </section>`;
 }
 

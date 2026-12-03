@@ -59,7 +59,7 @@ The words are in `site/content/en/`, written in the brand language in the privat
 - "Shama" and Rozalie are named only on `/about`.
 - LA Metal isn't named while `SITE.laMetalNamed` is `false`. Only Elliot flips it.
 
-`/work` lists everything we've made, in `site/content/en/work.js`. Logos are `CLIENTS` and `PARTNERS` in `site/parts/logos.js`. `/build` shows each project's real pages inside a laptop and a phone. Private work shows demo data, never real records.
+`/work` is a grid of cards, one per thing we've made, and each card opens its case study at `/work/<slug>`. The order is `CASES` in `site/content/en/work.js`, and each case's words are in `site/content/en/work/<slug>.js`. Every case page is built by `site/pages/case.js`, from a `PAGES` entry with `module: "case"`. The laptop and phone pictures are `assets/work/cases/<slug>-desk-*.webp` and `-phone.webp`. `npm run pages` also writes `lib/case-pages.js`, the agent's list of case pages, because `site/` is never deployed and `lib/` can't import from it. Logos are `CLIENTS` and `PARTNERS` in `site/parts/logos.js`. `/build` shows each project's real pages inside a laptop and a phone. Private work shows demo data, never real records.
 
 ## Deploying
 

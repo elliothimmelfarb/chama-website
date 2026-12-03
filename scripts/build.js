@@ -24,10 +24,10 @@ export async function build() {
   const out = new Map();
   const rendered = [];
   for (const page of PAGES) {
-    const mod = await import(`../site/pages/${page.id}.js`);
+    const mod = await import(`../site/pages/${page.module ?? page.id}.js`);
     const doc = String(mod.render(page, SITE));
-    if (!doc.startsWith("<!doctype html>")) throw new Error(`site/pages/${page.id}.js must return a whole document`);
-    out.set(page.file, doc.replace("<!doctype html>\n", "<!doctype html>\n" + banner(`site/pages/${page.id}.js`)));
+    if (!doc.startsWith("<!doctype html>")) throw new Error(`site/pages/${page.module ?? page.id}.js must return a whole document`);
+    out.set(page.file, doc.replace("<!doctype html>\n", "<!doctype html>\n" + banner(`site/pages/${page.module ?? page.id}.js`)));
     // The machine files name each page as its own head does.
     const title = page.path === "/" ? "Home" : unescape(/<title>([^<]*)<\/title>/.exec(doc)[1]).replace(/ \| Chama Inteligente.*$/, "");
     const summary = unescape(/<meta name="description" content="([^"]*)">/.exec(doc)[1]);

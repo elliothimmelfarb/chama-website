@@ -2,6 +2,8 @@
 // Adding a page: an entry here, site/pages/<id>.js, its copy in
 // site/content/en/<id>.js, then npm run pages.
 
+import { CASES } from "./content/en/work.js";
+
 export const SITE = {
   origin: "https://chamainteligente.com",
   name: "Chama Inteligente",
@@ -23,12 +25,15 @@ export const SITE = {
 
 // nav: the label in the header, in order. inRouter: swapped by worlds.js
 // without a full load. lastmod: bump in the same change as the page's copy.
+const CASE_PAGES = CASES.map((c) => ({ id: `work-${c.slug}`, module: "case", case: c.slug, path: `/work/${c.slug}`, file: `work/${c.slug}.html`, nav: null, inRouter: false, priority: "0.6", lastmod: "2026-12-03" }));
+
 export const PAGES = [
   { id: "home", path: "/", file: "index.html", nav: null, inRouter: true, priority: "1.0", lastmod: "2026-11-27" },
   { id: "engineering-department", path: "/engineering-department", file: "engineering-department.html", nav: "Engineering", inRouter: true, priority: "0.9", lastmod: "2026-11-19", ogImage: "/og-ed-2026-11-16.png" },
   { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-12-01" },
   { id: "build", path: "/build", file: "build.html", nav: "Build", inRouter: true, priority: "0.8", lastmod: "2026-11-17" },
-  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.7", lastmod: "2026-12-01" },
+  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.7", lastmod: "2026-12-03" },
+  ...CASE_PAGES,
   { id: "about", path: "/about", file: "about.html", nav: "About", inRouter: true, priority: "0.6", lastmod: "2026-11-17" },
   { id: "privacy", path: "/privacy", file: "privacy.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-12-01" },
   { id: "brand", path: "/brand", file: "brand/index.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-11-16" },

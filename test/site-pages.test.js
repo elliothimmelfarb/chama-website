@@ -32,7 +32,7 @@ function redirected(pagePath) {
 test("every page has a path, a title and a line on what it covers", () => {
   const seen = new Set();
   for (const page of PAGES) {
-    assert.match(page.path, /^\/[a-z0-9-]*$/, page.path);
+    assert.match(page.path, /^\/[a-z0-9-]*(\/[a-z0-9-]+)?$/, page.path);
     assert.ok(!seen.has(page.path), `${page.path} is listed twice`);
     seen.add(page.path);
     assert.ok(page.title && page.title.trim(), `${page.path} has no title`);
@@ -87,7 +87,10 @@ const NOT_FOR_LINKING = new Set(["/404", "/admin", "/simple"]);
 test("every page the site serves is in the list, or named as one not to link to", async () => {
   const { readdirSync } = await import("node:fs");
   const listed = new Set(PAGES.map((page) => page.path));
-  const files = readdirSync(ROOT).filter((name) => name.endsWith(".html"));
+  const files = [
+    ...readdirSync(ROOT).filter((name) => name.endsWith(".html")),
+    ...readdirSync(path.join(ROOT, "work")).filter((name) => name.endsWith(".html")).map((name) => `work/${name}`),
+  ];
   for (const file of files) {
     const pagePath = file === "index.html" ? "/" : `/${file.replace(/\.html$/, "")}`;
     if (NOT_FOR_LINKING.has(pagePath) || redirected(pagePath)) continue;
@@ -100,4 +103,27 @@ test("only our own domain counts, not one that starts the same", () => {
   assert.equal(isLiveSiteUrl("https://chamainteligente.com.evil.example/"), false);
   assert.equal(isLiveSiteUrl("https://chamainteligente.com/coaching."), false);
   assert.equal(isLiveSiteUrl("https://chamainteligente.com/coaching?ref=x"), true);
+});
+
+test("the agent's list of case studies is the one /work shows", async () => {
+  const { casePagesSource } = await import("../scripts/case-pages.js");
+  assert.equal(readFileSync(path.join(ROOT, "lib/case-pages.js"), "utf8"), casePagesSource(), "run npm run pages");
+});
+
+test("nothing Vercel deploys imports from a folder .vercelignore leaves out", async () => {
+  const { readdirSync } = await import("node:fs");
+  const ignored = readFileSync(path.join(ROOT, ".vercelignore"), "utf8")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#") && line.endsWith("/"))
+    .map((line) => line.slice(0, -1));
+  for (const dir of ["api", "lib"]) {
+    for (const name of readdirSync(path.join(ROOT, dir)).filter((n) => n.endsWith(".js") && !n.endsWith(".test.js"))) {
+      const source = readFileSync(path.join(ROOT, dir, name), "utf8");
+      for (const [, spec] of source.matchAll(/from\s+["'](\.[^"']+)["']/g)) {
+        const top = path.relative(ROOT, path.resolve(ROOT, dir, spec)).split(path.sep)[0];
+        assert.ok(!ignored.includes(top), `${dir}/${name} imports ${spec}, which is not deployed`);
+      }
+    }
+  }
 });

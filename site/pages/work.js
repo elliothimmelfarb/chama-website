@@ -1,60 +1,61 @@
-import { html, raw } from "../html.js";
-import { SITE, pageById } from "../site.js";
-import { page, talkClose, ARROW, OUT } from "../parts/chrome.js";
-import { GLYPHS } from "../figures/glyphs.js";
-import { work as t } from "../content/en/work.js";
-import { logo, CLIENTS } from "../parts/logos.js";
+import { html, raw, inline } from "../html.js";
+import { SITE } from "../site.js";
+import { page, talkClose, ARROW } from "../parts/chrome.js";
+import { plate, PLATE_STYLE } from "../parts/plate.js";
+import { work as t, CASES } from "../content/en/work.js";
 
-const logoOf = (id) => CLIENTS.find((c) => c.id === id);
-const nameOf = (it) => (SITE.laMetalNamed && it.nameNamed ? it.nameNamed : it.name);
-const external = (href) => /^https?:/.test(href);
+const OLD_ANCHORS = {
+  "metal-stamping-shop": ["stamping"],
+  "vsf-lead-automation": ["alves-limited-group"],
+  "first-website": ["original-site"],
+};
 
-// Each offer's group is a pair frame: its name and glyph stand sticky on
-// the left while its rows pass on the right, so no frame is a bare list.
 const STYLE = raw(`<style>
+${PLATE_STYLE}
 .wk { padding: calc(56px + var(--s7)) 0 0; }
 .wk-head .lead { margin-top: var(--s4); }
-.wk .frame { padding: 0; margin-top: var(--s7); }
-.wk-group { scroll-margin-top: 88px; }
-.wk .talk-close { padding-top: var(--s8); }
-.wk-group h2 { font-size: var(--t-h2); max-width: 20ch; }
-.wk-offer { display: grid; justify-items: start; gap: var(--s3); text-decoration: none; }
-.wk-offer .g { width: 40px; height: 40px; }
-@media (hover: hover) { .wk-offer { transition: color var(--dur-quick) var(--ease-out); } .wk-offer:hover { color: var(--accent-text); } }
-.wk-list { list-style: none; margin: 0; padding: 0; }
-.wk-row a { display: grid; grid-template-columns: minmax(0, 1fr) 20px; grid-template-areas: "name arr" "line arr" "logo arr"; column-gap: var(--s4); align-items: center; padding: var(--s4) 0; border-top: 1px solid var(--line); text-decoration: none; scroll-margin-top: 88px; }
-.wk-row:last-child a { border-bottom: 1px solid var(--line); }
-.wk-name { grid-area: name; font-size: var(--t-h3); }
-.wk-line { grid-area: line; margin-top: 4px; font-size: var(--t-small); line-height: 1.4; color: var(--fg-2); max-width: 60ch; }
-.wk-logo { grid-area: logo; margin-top: var(--s3); }
-.wk-row .logo { width: calc(var(--lw) * 0.7px); height: calc(var(--lh) * 0.7px); }
-.wk-row .arr { grid-area: arr; width: 20px; height: 20px; color: var(--accent-text); transition: translate var(--dur-quick) var(--ease-spring); }
-.wk-row a:active { scale: 0.99; }
+.wk-grid { list-style: none; margin: var(--s7) 0 0; padding: 0; display: grid; gap: var(--s8) var(--s6); }
+.wk-card { scroll-margin-top: 88px; }
+.wk-card > a { display: flex; flex-direction: column; gap: var(--s4); text-decoration: none; color: inherit; }
+.wk-words { display: flex; flex-direction: column; gap: var(--s3); padding: 0 4px; }
+.wk-card h2 { margin: var(--s2) 0 0; font-size: var(--t-h3); }
+.wk-card p { margin: 0; color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
+.wk-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--t-small); color: var(--accent-text); }
+.wk-more .arr { width: 18px; height: 18px; transition: translate var(--dur-quick) var(--ease-spring); }
+.wk-card .plate-lap, .wk-card .plate-ph { transition: translate 0.5s var(--ease-out); }
+.wk-card .plate { transition: background-color var(--dur-quick) var(--ease-out); }
+.wk-card > a:active { scale: 0.99; }
 @media (hover: hover) {
-  .wk-row a { transition: background-color var(--dur-quick) var(--ease-out), scale var(--dur-press) var(--ease-out); }
-  .wk-row a:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
-  .wk-row a:hover .arr { translate: 3px 0; }
-  .wk-row a:hover .arr-out { translate: 2px -2px; }
-  .wk-row a:hover .logo { background: var(--fg); }
+  .wk-card > a { transition: scale var(--dur-press) var(--ease-out); }
+  .wk-card > a:hover .plate { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .wk-card > a:hover .plate-lap { translate: 0 -6px; }
+  .wk-card > a:hover .plate-ph { translate: 0 -12px; }
+  .wk-card > a:hover h2 { color: var(--accent-text); }
+  .wk-card > a:hover .arr { translate: 3px 0; }
+}
+:root[data-motion="low"] .wk-card .plate-lap, :root[data-motion="low"] .wk-card .plate-ph { transition: none; translate: none; }
+.wk .talk-close { padding-top: var(--s9, calc(var(--s8) * 1.5)); }
+@media (min-width: 760px) {
+  .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
   .wk { padding-top: calc(72px + var(--s8)); }
   .wk-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); align-items: end; }
   .wk-head h1 { grid-column: 1 / span 7; }
   .wk-head .lead { grid-column: 8 / -1; margin: 0 0 0.6em; }
-  .wk .frame { margin-top: var(--s8); }
-  .wk-group { scroll-margin-top: 104px; }
-  .wk-group > .words { top: calc(72px + var(--s7)); padding-top: var(--s5); }
-  .wk-group h2 { font-size: clamp(1.75rem, 0.9rem + 1.5vw, 2.5rem); }
-  .wk-offer { gap: var(--s4); }
-  .wk-offer .g { width: 56px; height: 56px; }
-  .wk-group > .wk-list { grid-column: 5 / -1; }
-  .wk-row a { grid-template-columns: minmax(0, 1fr) 9rem 20px; grid-template-areas: "name logo arr" "line logo arr"; padding: var(--s5) var(--s3) var(--s5) 0; }
-  .wk-line { font-size: var(--t-body); line-height: 1.45; max-width: none; text-wrap: pretty; }
-  .wk-logo { margin: 0; justify-self: end; }
-  .wk-row .logo { width: calc(var(--lw) * 0.8px); height: calc(var(--lh) * 0.8px); }
+  .wk-grid { margin-top: var(--s8); }
 }
 </style>`);
+
+const card = (c, i) => html`<li class="wk-card" id="${c.slug}">${(OLD_ANCHORS[c.slug] || []).map((a) => html`<span id="${a}"></span>`)}<a href="/work/${c.slug}">
+  ${plate(c.slug, { eager: i < 2, sizes: "(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw", phoneSizes: "(min-width: 760px) 9vw, 17vw" })}
+  <div class="wk-words">
+    <ul class="tags">${c.tags.map((tag) => html`<li>${tag}</li>`)}</ul>
+    <h2>${c.name}</h2>
+    <p>${inline(c.card)}</p>
+    <span class="wk-more">${t.readMore}${ARROW}</span>
+  </div>
+</a></li>`;
 
 export function render(p) {
   const main = html`${STYLE}
@@ -64,27 +65,17 @@ export function render(p) {
       <h1><span class="half">${t.h1}</span></h1>
       <p class="lead">${t.lead}</p>
     </div>
-    ${t.groups.map(
-      (g) => html`<section class="wk-group frame" data-layout="pair" id="${g.offer}" aria-labelledby="wk-${g.offer}">
-      <div class="words"><h2 id="wk-${g.offer}"><a class="wk-offer" href="${pageById(g.offer).path}">${GLYPHS[g.offer]}<span>${g.h2}</span></a></h2></div>
-      <ul class="wk-list">
-        ${g.items.map((it) => {
-          const l = it.logo && logoOf(it.logo);
-          return html`<li class="wk-row" id="${it.id}">${it.also ? html`<span id="${it.also}"></span>` : ""}<a href="${it.href}"${external(it.href) ? raw(' rel="noopener"') : ""}><h3 class="wk-name">${nameOf(it)}</h3><p class="wk-line">${it.line}</p>${l ? html`<span class="wk-logo" aria-hidden="true">${logo(l)}</span>` : ""}${external(it.href) ? OUT : ARROW}</a></li>`;
-        })}
-      </ul>
-    </section>`,
-    )}
+    <ul class="wk-grid">
+      ${CASES.map(card)}
+    </ul>
   </div>
   ${talkClose(t.close)}
 </section>`;
   return page(p, t, main);
 }
 
+const plain = (s) => s.replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
+
 export function text() {
-  return [
-    `# ${t.h1}`,
-    t.lead,
-    ...t.groups.flatMap((g) => [`## ${g.h2}`, g.items.map((it) => `- ${nameOf(it)}: ${it.line} (${it.href.startsWith("/") ? SITE.origin + it.href : it.href})`).join("\n")]),
-  ].join("\n\n");
+  return [`# ${t.h1}`, t.lead, CASES.map((c) => `- ${c.name}: ${plain(c.card)} (${SITE.origin}/work/${c.slug})`).join("\n")].join("\n\n");
 }

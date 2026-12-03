@@ -1,0 +1,68 @@
+export default {
+  slug: "metal-stamping-shop",
+  name: "A metal stamping shop in Toronto",
+  tags: ["Software for one business", "Manufacturing"],
+  card: "An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets.",
+  lead: "An 88-person metal stamping shop in Toronto runs on software we built for it. When they need something changed, they say so in a sentence, and it's usually live within the hour.",
+  link: { href: "/engineering-department", label: "How we work as your engineering department" },
+  facts: [
+    { k: "The shop", v: "88 people, in Toronto" },
+    { k: "It replaced", v: "Their old system, a second app and four spreadsheets" },
+    { k: "First version", v: "Built on the first day" },
+    { k: "A change", v: "Median 30 minutes from request to live" },
+  ],
+  chart: {
+    title: "Finished pieces reported in the app each week",
+    caption: "Finished pieces the floor reported in the app, by week, from 2026-10-05 to 2026-11-29, leaving out reports that were later corrected.",
+    unit: "pieces",
+    after: 2,
+    points: [
+      { x: "2026-10-05", y: 42701 },
+      { x: "2026-10-12", y: 473407 },
+      { x: "2026-10-19", y: 766666 },
+      { x: "2026-10-26", y: 525189 },
+      { x: "2026-11-02", y: 807634 },
+      { x: "2026-11-09", y: 536529 },
+      { x: "2026-11-16", y: 578960 },
+      { x: "2026-11-23", y: 443638 },
+    ],
+  },
+  sections: [
+    {
+      h2: "What was in the way",
+      body: [
+        "Their purchase orders arrived as PDFs from four different places, some by email and some downloaded from a customer's portal. Someone typed each one into their work order software, which printed the travelers. They used about five percent of it, because work orders were all they needed.",
+        "Everything else lived around it: four Excel workbooks for parts and material on hand, and a second app whose only job was getting entries into QuickBooks, for every shipment out and every delivery in. Their most senior people spent all day typing, retyping, and copying and pasting the same things from one place to another.",
+        "They asked us whether software could save them the typing.",
+      ],
+    },
+    {
+      h2: "How we built it",
+      body: [
+        "They sent us a short brief, and we interviewed them about how they work. Then they sent us what they had: screenshots of their apps, the PDFs they receive and the ones they print, the layout of their workbooks, and their part lists.",
+        "On the first day we gave all of it to Claude, the AI we build with, and it built a first version. The most important thing in that version was a feedback button. When something wasn't right, or someone wanted something added or taken away, they pressed it and said so. The note landed in a database and Elliot, one of the two of us, got an email. He sat down with Claude and had the change made.",
+        "Since about the second week, an AI agent picks up the notes and makes the changes itself, and anything that touches money or another company's system waits for Elliot. Of the first 123 requests, half were live within 30 minutes, 88% within the hour, and all of them the same day.",
+        "Within two weeks they stopped using the old system. Since the middle of October the floor has reported its runs in the app, usually more than half a million finished pieces a week. The app does far more than the old system did, and they type far less. From the office they can see which presses are running right now.",
+        "One part of it turned out to be useful to any shop: reading a PO, catching what's wrong with it, and printing the traveler. That became [ShopIntake](/work/shopintake).",
+      ],
+    },
+    {
+      h2: "What it does",
+      body: ["This is everything it does today."],
+      list: [
+        "*Customer POs.* Purchase orders come in by email, or a morning's PDFs are dropped in at once, and the app reads every line so nobody types them. A PDF it can't read waits for a person, with the file beside it. Each line shows the date the customer wants, the date the shop promised, and whether the stock on hand covers it. A revised PO updates the lines it changes.",
+        "*Work orders.* The work order list is the press schedule, in priority order, with when each one should finish and which are late. A work order is raised from the open PO lines it will fill, for only as many pieces as the coil on hand covers, and prints its traveler with a QR code. An operation such as degreasing can go out to a vendor.",
+        "*The floor.* An operator scans the traveler on a tablet, picks their name, and presses Start setup, Start running and Stop. They report good pieces, scrap with its reason, downtime, and pieces put on hold, counted by skid or box if that's easier. Rework and packaging on finished stock are recorded without a work order.",
+        "*Health and safety.* Each operator checks their machine before they start and leaves a note at the end of the day. A safety problem shows on the machine until someone deals with it.",
+        "*Production.* The daily production report is on screen, with pieces per hour, machine and labour time, and setup on its own line. A 3D model of the shop, made for a TV in the office, shows which machines are running, which have a safety problem, and which run looks like it was left open.",
+        "*Parts and material.* Each part has one page with its prices, bill of material, die, routing, stock and the steel cost of one piece. Each coil shows what's on hand, allocated, on order and short. Any part can be followed end to end, from the PO to the floor, the truck, the customer's warehouse and the invoice.",
+        "*Purchasing.* Supplier POs are written, issued, printed and received in the app, for coil or for finished parts, with rejected quantities and split deliveries. A shortages list says what to order. Receiving a delivery creates its bill in QuickBooks, and what's been paid comes back.",
+        "*Shipping.* The app proposes tomorrow's load from the PO lines that are due, oldest first, and never more than the shop has in stock. It prints the packing slip and the consignment invoice, fills in the advance shipping notice, and keeps track of what's still in transit.",
+        "*Consignment and invoicing.* Some customers keep the shop's parts in their own warehouse and pay for them as they use them. The app shows the shop's count of that stock next to the customer's count for the same day, and makes the monthly inventory report. When a customer reports what it used, those invoices come in from its supplier portal through a browser extension and go to QuickBooks.",
+        "*Every day.* The dashboard opens on what's waiting on you, with the button that clears it. A morning email goes out at 6:30 on weekdays, and another while anything is overdue. There are 14 reports, each as a PDF and a spreadsheet, a search box that finds any record, and each person sees only what their job needs.",
+        "*Keeping it safe.* Every change anyone makes is logged with who made it. The database is backed up every night, and each backup is restored and checked before it's kept. We review its security and fix what we find.",
+        "*Feedback.* The feedback button is on every page and takes a picture you can mark up. Answers come by email, and a What's new page lists every change.",
+      ],
+    },
+  ],
+};
