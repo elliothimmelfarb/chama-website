@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/assets/worlds.css?v=5c6036431f">
   <link rel="stylesheet" href="/assets/talk.css?v=b376c3bce2">
   <script src="/assets/sky.js?v=d7080de293" defer></script>
-  <script src="/assets/worlds.js?v=05f5fba254" defer></script>
+  <script src="/assets/worlds.js?v=ff6afcea07" defer></script>
   <script src="/assets/chrome.js?v=064282a1ac" defer></script>
   <script src="/assets/talk.js?v=978cd58eec" defer fetchpriority="low"></script>
   <meta name="color-scheme" content="light dark">
@@ -105,16 +105,18 @@
 .plate-base { height: 0; padding-bottom: 3.2%; margin: 0 -6%; background: linear-gradient(color-mix(in srgb, var(--fg-2) 45%, var(--ground)), color-mix(in srgb, var(--fg-2) 80%, var(--ground))); border-radius: 2px 2px 14px 14px; }
 .plate-ph { position: absolute; right: 8%; bottom: 8%; width: 19%; background: var(--ink); border-radius: 14% / 7%; padding: 1.6%; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -24px color-mix(in srgb, var(--ink) 55%, transparent); }
 .plate-ph img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 11% / 5.5%; }
+
+
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tags li { font-size: var(--t-label, 0.8125rem); line-height: 1; color: var(--fg-2); border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 6px 11px; }
 
 .cs { padding: calc(56px + var(--s6)) 0 0; }
 .cs-back { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--fg-2); text-decoration: none; }
 .cs-back .arr { width: 16px; height: 16px; rotate: 180deg; }
-.cs-head { margin-top: var(--s6); display: grid; gap: var(--s4); }
+.cs-head { margin-top: var(--s6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .cs-head h1 { margin: 0; }
 .cs-head .lead { margin: 0; max-width: 40ch; color: var(--fg-2); text-wrap: pretty; }
-.cs-go { justify-self: start; }
+.cs-go { justify-self: start; max-width: 100%; white-space: normal; text-align: left; }
 .cs-go .arr { width: 18px; height: 18px; }
 .cs-hero { margin-top: var(--s7); }
 .cs-hero .plate { aspect-ratio: 16 / 10; }
@@ -177,9 +179,9 @@
       <p class="lead">A 3D reconstruction of the battle in Mogadishu on 3 and 4 October 1993, built at full scale from the historical record. You can watch it as it happened or go to any moment, and everything on screen shows where it comes from.</p>
       <a class="btn btn-accent cs-go" href="https://battle-of-mogadishu.vercel.app" rel="noopener">Open the reconstruction<svg class="arr arr-out" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </header>
-    <div class="cs-hero"><div class="plate" aria-hidden="true">
-  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/battle-of-mogadishu-desk-1080.webp" srcset="/assets/work/cases/battle-of-mogadishu-desk-640.webp 640w, /assets/work/cases/battle-of-mogadishu-desk-1080.webp 1080w" sizes="(min-width: 1500px) 1000px, 68vw" alt="" width="1080" height="675" decoding="async" fetchpriority="high"></div><div class="plate-base"></div></div>
-  <div class="plate-ph"><img src="/assets/work/cases/battle-of-mogadishu-phone.webp" sizes="(min-width: 1500px) 280px, 19vw" alt="" width="390" height="780" decoding="async" fetchpriority="high"></div>
+    <div class="cs-hero"><div class="plate">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/battle-of-mogadishu-desk-1080.webp" srcset="/assets/work/cases/battle-of-mogadishu-desk-640.webp 640w, /assets/work/cases/battle-of-mogadishu-desk-1080.webp 1080w" sizes="(min-width: 1500px) 1000px, 68vw" alt="Battle of Mogadishu on a laptop" width="1080" height="675" decoding="async" fetchpriority="high"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/battle-of-mogadishu-phone.webp" alt="Battle of Mogadishu on a phone" width="390" height="780" decoding="async" fetchpriority="high"></div>
 </div></div>
     <dl class="cs-facts" style="--n: 4"><div><dt>Covers</dt><dd>3 and 4 October 1993</dd></div><div><dt>Sources cited</dt><dd>218</dd></div><div><dt>Scale</dt><dd>Full size, on the real clock</dd></div><div><dt>Runs on</dt><dd>Computer and phone</dd></div></dl>
     <div class="cs-body">
@@ -187,7 +189,7 @@
       <section class="cs-sec" aria-labelledby="cs-0">
   <h2 id="cs-0">Why Elliot wanted it</h2>
   <div class="cs-text">
-    <p>This is a personal project of Elliot&#39;s. He had just read Mark Bowden&#39;s <em>Black Hawk Down</em>, and then he watched the film. The film made choices for the screen, and after the book some of it didn&#39;t look right to him. He wanted to see what actually happened, where, and in what order.</p><p>It was also an experiment. Could Claude build an accurate 3D reconstruction of a historical event that you can watch from any angle?</p>
+    <p>This is a personal project of Elliot&#39;s. He had just read Mark Bowden&#39;s <em>Black Hawk Down</em>, and then he watched the film. The film made choices for the screen, and after the book some of it didn&#39;t look right to him. He wanted to see what actually happened, where, and in what order.</p><p>It was also an experiment. Could Claude, the AI we build with, build an accurate 3D reconstruction of a historical event that you can watch from any angle?</p>
     
   </div>
 </section><section class="cs-sec" aria-labelledby="cs-1">
@@ -205,7 +207,7 @@
 </section><section class="cs-sec" aria-labelledby="cs-3">
   <h2 id="cs-3">How we built it</h2>
   <div class="cs-text">
-    <p>Elliot asked for it in one spoken paragraph. Claude worked on it for about ten days, in many sessions that each took one part, like the history or the city.</p><p>Claude spent much of that time checking its own work. A separate copy of Claude, one that hadn&#39;t built anything, reviewed the history and the tone, and compared the city with 20 photographs of the real place. Those checks, and the work to make it run fairly smoothly on a phone, took a lot of Elliot&#39;s computer.</p><p>It isn&#39;t finished. How the fighting and people&#39;s movement are shown still needs work, and Elliot will keep coming back to it.</p>
+    <p>Elliot asked for it in one spoken paragraph. Claude worked on it for about ten days, in many sessions that each took one part, like the history or the city.</p><p>Claude spent much of that time checking its own work. A separate copy of Claude, one that hadn&#39;t built anything, reviewed the history and the tone, and compared the city with 20 photographs of the real place. Those checks, and the work to make it run fairly smoothly on a phone, took a lot of computing time on Elliot&#39;s own machine.</p><p>It isn&#39;t finished. How the fighting and people&#39;s movement are shown still needs work, and Elliot will keep coming back to it.</p>
     
   </div>
 </section>
@@ -216,7 +218,7 @@
         <div><h2>Our first website<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></h2><p>The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was.</p></div>
         <div class="plate" aria-hidden="true">
   <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/first-website-desk-1080.webp" srcset="/assets/work/cases/first-website-desk-640.webp 640w, /assets/work/cases/first-website-desk-1080.webp 1080w" sizes="(min-width: 760px) 30vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
-  <div class="plate-ph"><img src="/assets/work/cases/first-website-phone.webp" sizes="(min-width: 760px) 8vw, 17vw" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+  <div class="plate-ph"><img src="/assets/work/cases/first-website-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
 </div>
       </a>
     </nav>

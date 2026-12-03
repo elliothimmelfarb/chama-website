@@ -1,5 +1,6 @@
 export default {
   slug: "two-drafts",
+  lastmod: "2026-12-03",
   name: "Two Drafts",
   tags: ["Our own product", "Websites"],
   card: "A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product.",
@@ -16,7 +17,7 @@ export default {
       h2: "Where it came from",
       body: [
         "Toraya Lisboa, a Japanese deli in Rossio station, asked us to build their website. We offered to build two and let them pick the one they liked. Their soft opening was five days away, and building two sites and then sitting down to go through them together was going to take too long.",
-        "So we built them an app instead. They logged in, saw both drafts, and circled the parts they liked and didn't like, with a comment if they wanted. We merged the two into one and did three more rounds the same way. Within four hours of seeing the first two drafts, they had a website they were in love with. When we went to the soft opening, the site looked like their restaurant, because it was made from their own marketing material and an interview with them. [Read the Toraya story](/work/toraya-lisboa).",
+        "So we built them an app where they circled what they liked and didn't like on each draft. We merged the two and did three more rounds. Within four hours of seeing the first drafts, they had a website they were in love with. [Read the Toraya story](/work/toraya-lisboa).",
         "This is how a lot of our work goes. We do some work, discover a pattern, and then turn that into a product. Two Drafts is that process, open to any small business.",
       ],
     },
@@ -40,7 +41,7 @@ export default {
     {
       h2: "How we built it",
       body: [
-        "Like most of what we make, it started with a conversation. We talked to Claude for about ten minutes about everything Two Drafts needed to do and be, set it to work overnight, and Claude built the first version. We've been refining it since.",
+        "Like most of what we make, it started with a conversation. We talked to Claude, the AI we build with, for about ten minutes about everything Two Drafts needed to do and be, set it to work overnight, and Claude built the first version. We've been refining it since.",
       ],
     },
   ],

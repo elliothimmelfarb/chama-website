@@ -1,5 +1,6 @@
 export default {
   slug: "first-website",
+  lastmod: "2026-12-03",
   name: "Our first website",
   tags: ["Our own website"],
   card: "The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was.",

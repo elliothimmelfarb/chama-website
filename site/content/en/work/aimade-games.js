@@ -1,5 +1,6 @@
 export default {
   slug: "aimade-games",
+  lastmod: "2026-12-03",
   name: "aimade.games",
   tags: ["Free to play", "Games"],
   card: "An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it.",
@@ -42,8 +43,8 @@ export default {
     {
       h2: "How we built it",
       body: [
-        "Elliot talked to Claude for about ten minutes about what he wanted the site to be, then left it running overnight. Claude built the first version, and we've added to it since, including the coins and paid promotion.",
-        "Those were where we first built payments with Stripe, which now run in our other products too. Players and makers have kept finding the arcade on their own, and it now holds over 200 games.",
+        "Elliot talked to Claude, the AI we build with, for about ten minutes about what he wanted the site to be, then left it running overnight. Claude built the first version, and we've added to it since, including the coins and paid promotion.",
+        "That was the first time we built card payments with Stripe, and our other products now use them too. Players and makers have kept finding the arcade on their own, and it now holds over 200 games.",
         "Next we want anyone to be able to remix a game by asking Claude for the changes they'd like.",
       ],
     },

@@ -1,19 +1,20 @@
-import { html, raw, inline } from "../html.js";
+import { html, raw, inline, plain } from "../html.js";
 import { SITE } from "../site.js";
 import { page, talkClose, ARROW, OUT } from "../parts/chrome.js";
-import { plate, PLATE_STYLE } from "../parts/plate.js";
+import { plate, PLATE_STYLE, TAG_STYLE } from "../parts/plate.js";
 import { lineChart } from "../figures/line-chart.js";
 import { work, caseCopy as t, CASES, caseBySlug } from "../content/en/work.js";
 
 const STYLE = raw(`<style>
 ${PLATE_STYLE}
+${TAG_STYLE}
 .cs { padding: calc(56px + var(--s6)) 0 0; }
 .cs-back { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--fg-2); text-decoration: none; }
 .cs-back .arr { width: 16px; height: 16px; rotate: 180deg; }
-.cs-head { margin-top: var(--s6); display: grid; gap: var(--s4); }
+.cs-head { margin-top: var(--s6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .cs-head h1 { margin: 0; }
 .cs-head .lead { margin: 0; max-width: 40ch; color: var(--fg-2); text-wrap: pretty; }
-.cs-go { justify-self: start; }
+.cs-go { justify-self: start; max-width: 100%; white-space: normal; text-align: left; }
 .cs-go .arr { width: 18px; height: 18px; }
 .cs-hero { margin-top: var(--s7); }
 .cs-hero .plate { aspect-ratio: 16 / 10; }
@@ -100,7 +101,7 @@ export function render(p) {
       <p class="lead">${inline(c.lead)}</p>
       ${c.link ? html`<a class="btn btn-accent cs-go" href="${c.link.href}"${external(c.link.href) ? raw(' rel="noopener"') : ""}>${c.link.label}${external(c.link.href) ? OUT : ARROW}</a>` : ""}
     </header>
-    <div class="cs-hero">${plate(c.slug, { eager: true, sizes: "(min-width: 1500px) 1000px, 68vw", phoneSizes: "(min-width: 1500px) 280px, 19vw" })}</div>
+    <div class="cs-hero">${plate(c.slug, { eager: true, sizes: "(min-width: 1500px) 1000px, 68vw", alt: { laptop: t.onLaptop(c.name), phone: t.onPhone(c.name) } })}</div>
     ${c.facts && c.facts.length ? html`<dl class="cs-facts" style="--n: ${String(c.facts.length)}">${c.facts.map((f) => html`<div><dt>${f.k}</dt><dd>${inline(f.v)}</dd></div>`)}</dl>` : ""}
     <div class="cs-body">
       ${chartAfter === 0 ? chart(c.chart) : ""}
@@ -110,7 +111,7 @@ export function render(p) {
       <p class="cs-next-label">${t.next}</p>
       <a href="/work/${next.slug}">
         <div><h2>${next.name}${ARROW}</h2><p>${inline(next.card)}</p></div>
-        ${plate(next.slug, { sizes: "(min-width: 760px) 30vw, 62vw", phoneSizes: "(min-width: 760px) 8vw, 17vw" })}
+        ${plate(next.slug, { sizes: "(min-width: 760px) 30vw, 62vw" })}
       </a>
     </nav>
   </div>
@@ -118,8 +119,6 @@ export function render(p) {
 </article>`;
   return page(p, meta, main);
 }
-
-const plain = (s) => s.replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
 
 export function text(p) {
   const c = caseBySlug(p.case);

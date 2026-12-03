@@ -1,7 +1,7 @@
-import { html, raw, inline } from "../html.js";
+import { html, raw, inline, plain } from "../html.js";
 import { SITE } from "../site.js";
 import { page, talkClose, ARROW } from "../parts/chrome.js";
-import { plate, PLATE_STYLE } from "../parts/plate.js";
+import { plate, PLATE_STYLE, TAG_STYLE } from "../parts/plate.js";
 import { work as t, CASES } from "../content/en/work.js";
 
 const OLD_ANCHORS = {
@@ -12,6 +12,7 @@ const OLD_ANCHORS = {
 
 const STYLE = raw(`<style>
 ${PLATE_STYLE}
+${TAG_STYLE}
 .wk { padding: calc(56px + var(--s7)) 0 0; }
 .wk-head .lead { margin-top: var(--s4); }
 .wk-grid { list-style: none; margin: var(--s7) 0 0; padding: 0; display: grid; gap: var(--s8) var(--s6); }
@@ -48,7 +49,7 @@ ${PLATE_STYLE}
 </style>`);
 
 const card = (c, i) => html`<li class="wk-card" id="${c.slug}">${(OLD_ANCHORS[c.slug] || []).map((a) => html`<span id="${a}"></span>`)}<a href="/work/${c.slug}">
-  ${plate(c.slug, { eager: i < 2, sizes: "(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw", phoneSizes: "(min-width: 760px) 9vw, 17vw" })}
+  ${plate(c.slug, { eager: i < 2, sizes: "(min-width: 1500px) 470px, (min-width: 760px) 32vw, 62vw" })}
   <div class="wk-words">
     <ul class="tags">${c.tags.map((tag) => html`<li>${tag}</li>`)}</ul>
     <h2>${c.name}</h2>
@@ -73,8 +74,6 @@ export function render(p) {
 </section>`;
   return page(p, t, main);
 }
-
-const plain = (s) => s.replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
 
 export function text() {
   return [`# ${t.h1}`, t.lead, CASES.map((c) => `- ${c.name}: ${plain(c.card)} (${SITE.origin}/work/${c.slug})`).join("\n")].join("\n\n");

@@ -1,5 +1,6 @@
 export default {
   slug: "toraya-lisboa",
+  lastmod: "2026-12-03",
   name: "Toraya Lisboa",
   tags: ["Website", "Staff app", "Restaurant"],
   card: "Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour.",

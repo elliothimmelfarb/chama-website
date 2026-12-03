@@ -1,5 +1,6 @@
 export default {
   slug: "the-hearth",
+  lastmod: "2026-12-03",
   name: "The Hearth",
   tags: ["Our own product", "AI coaching"],
   card: "People and companies are coached here in using AI well. What each session teaches stays in the Hearth, so they keep using it between sessions. It's our own product.",

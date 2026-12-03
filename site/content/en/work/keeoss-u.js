@@ -1,5 +1,6 @@
 export default {
   slug: "keeoss-u",
+  lastmod: "2026-12-03",
   name: "keeoss-u",
   tags: ["Our own product", "Music"],
   card: "People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product.",

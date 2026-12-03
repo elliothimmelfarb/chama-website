@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/assets/worlds.css?v=5c6036431f">
   <link rel="stylesheet" href="/assets/talk.css?v=b376c3bce2">
   <script src="/assets/sky.js?v=d7080de293" defer></script>
-  <script src="/assets/worlds.js?v=05f5fba254" defer></script>
+  <script src="/assets/worlds.js?v=ff6afcea07" defer></script>
   <script src="/assets/chrome.js?v=064282a1ac" defer></script>
   <script src="/assets/talk.js?v=978cd58eec" defer fetchpriority="low"></script>
   <meta name="color-scheme" content="light dark">
@@ -105,16 +105,18 @@
 .plate-base { height: 0; padding-bottom: 3.2%; margin: 0 -6%; background: linear-gradient(color-mix(in srgb, var(--fg-2) 45%, var(--ground)), color-mix(in srgb, var(--fg-2) 80%, var(--ground))); border-radius: 2px 2px 14px 14px; }
 .plate-ph { position: absolute; right: 8%; bottom: 8%; width: 19%; background: var(--ink); border-radius: 14% / 7%; padding: 1.6%; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -24px color-mix(in srgb, var(--ink) 55%, transparent); }
 .plate-ph img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 11% / 5.5%; }
+
+
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tags li { font-size: var(--t-label, 0.8125rem); line-height: 1; color: var(--fg-2); border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 6px 11px; }
 
 .cs { padding: calc(56px + var(--s6)) 0 0; }
 .cs-back { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--fg-2); text-decoration: none; }
 .cs-back .arr { width: 16px; height: 16px; rotate: 180deg; }
-.cs-head { margin-top: var(--s6); display: grid; gap: var(--s4); }
+.cs-head { margin-top: var(--s6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .cs-head h1 { margin: 0; }
 .cs-head .lead { margin: 0; max-width: 40ch; color: var(--fg-2); text-wrap: pretty; }
-.cs-go { justify-self: start; }
+.cs-go { justify-self: start; max-width: 100%; white-space: normal; text-align: left; }
 .cs-go .arr { width: 18px; height: 18px; }
 .cs-hero { margin-top: var(--s7); }
 .cs-hero .plate { aspect-ratio: 16 / 10; }
@@ -177,9 +179,9 @@
       <p class="lead">It started as the place where our coaching clients book sessions and keep what each one taught them. Now it also helps whole companies get better at AI together.</p>
       <a class="btn btn-accent cs-go" href="https://hearth.chamainteligente.com" rel="noopener">Visit the Hearth<svg class="arr arr-out" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </header>
-    <div class="cs-hero"><div class="plate" aria-hidden="true">
-  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/the-hearth-desk-1080.webp" srcset="/assets/work/cases/the-hearth-desk-640.webp 640w, /assets/work/cases/the-hearth-desk-1080.webp 1080w" sizes="(min-width: 1500px) 1000px, 68vw" alt="" width="1080" height="675" decoding="async" fetchpriority="high"></div><div class="plate-base"></div></div>
-  <div class="plate-ph"><img src="/assets/work/cases/the-hearth-phone.webp" sizes="(min-width: 1500px) 280px, 19vw" alt="" width="390" height="780" decoding="async" fetchpriority="high"></div>
+    <div class="cs-hero"><div class="plate">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/the-hearth-desk-1080.webp" srcset="/assets/work/cases/the-hearth-desk-640.webp 640w, /assets/work/cases/the-hearth-desk-1080.webp 1080w" sizes="(min-width: 1500px) 1000px, 68vw" alt="The Hearth on a laptop" width="1080" height="675" decoding="async" fetchpriority="high"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/the-hearth-phone.webp" alt="The Hearth on a phone" width="390" height="780" decoding="async" fetchpriority="high"></div>
 </div></div>
     <dl class="cs-facts" style="--n: 4"><div><dt>For</dt><dd>Individuals and companies</dd></div><div><dt>Works with</dt><dd>The AI assistant you already use</dd></div><div><dt>Coaching clients</dt><dd>Since September 2026</dd></div><div><dt>Companies</dt><dd>Since December 2026</dd></div></dl>
     <div class="cs-body">
@@ -216,7 +218,7 @@
         <div><h2>Two Drafts<svg class="arr" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></h2><p>A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It&#39;s our own product.</p></div>
         <div class="plate" aria-hidden="true">
   <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/two-drafts-desk-1080.webp" srcset="/assets/work/cases/two-drafts-desk-640.webp 640w, /assets/work/cases/two-drafts-desk-1080.webp 1080w" sizes="(min-width: 760px) 30vw, 62vw" alt="" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
-  <div class="plate-ph"><img src="/assets/work/cases/two-drafts-phone.webp" sizes="(min-width: 760px) 8vw, 17vw" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
+  <div class="plate-ph"><img src="/assets/work/cases/two-drafts-phone.webp" alt="" width="390" height="780" decoding="async" loading="lazy"></div>
 </div>
       </a>
     </nav>

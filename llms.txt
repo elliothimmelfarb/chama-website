@@ -19,7 +19,7 @@
 - [A metal stamping shop in Toronto](https://chamainteligente.com/work/metal-stamping-shop): An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets.
 - [View the Place](https://chamainteligente.com/work/view-the-place): You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product.
 - [keeoss-u](https://chamainteligente.com/work/keeoss-u): People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product.
-- [VSF Lead Automation Command Center](https://chamainteligente.com/work/vsf-lead-automation): They help students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call.
+- [VSF Lead Automation Command Center](https://chamainteligente.com/work/vsf-lead-automation): Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call.
 - [Alves Teamwear](https://chamainteligente.com/work/alves-teamwear): Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place.
 - [Battle of Mogadishu](https://chamainteligente.com/work/battle-of-mogadishu): A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free.
 - [Our first website](https://chamainteligente.com/work/first-website): The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was.

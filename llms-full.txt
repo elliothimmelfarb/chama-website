@@ -264,7 +264,7 @@ Software we built for other businesses, and a few products of our own. Open any 
 - A metal stamping shop in Toronto: An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets. (https://chamainteligente.com/work/metal-stamping-shop)
 - View the Place: You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product. (https://chamainteligente.com/work/view-the-place)
 - keeoss-u: People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product. (https://chamainteligente.com/work/keeoss-u)
-- VSF Lead Automation Command Center: They help students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call. (https://chamainteligente.com/work/vsf-lead-automation)
+- VSF Lead Automation Command Center: Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call. (https://chamainteligente.com/work/vsf-lead-automation)
 - Alves Teamwear: Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place. (https://chamainteligente.com/work/alves-teamwear)
 - Battle of Mogadishu: A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free. (https://chamainteligente.com/work/battle-of-mogadishu)
 - Our first website: The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was. (https://chamainteligente.com/work/first-website)
@@ -334,7 +334,7 @@ Visit twodrafts.com: https://twodrafts.com
 
 Toraya Lisboa, a Japanese deli in Rossio station, asked us to build their website. We offered to build two and let them pick the one they liked. Their soft opening was five days away, and building two sites and then sitting down to go through them together was going to take too long.
 
-So we built them an app instead. They logged in, saw both drafts, and circled the parts they liked and didn't like, with a comment if they wanted. We merged the two into one and did three more rounds the same way. Within four hours of seeing the first two drafts, they had a website they were in love with. When we went to the soft opening, the site looked like their restaurant, because it was made from their own marketing material and an interview with them. Read the Toraya story.
+So we built them an app where they circled what they liked and didn't like on each draft. We merged the two and did three more rounds. Within four hours of seeing the first drafts, they had a website they were in love with. Read the Toraya story.
 
 This is how a lot of our work goes. We do some work, discover a pattern, and then turn that into a product. Two Drafts is that process, open to any small business.
 
@@ -355,7 +355,7 @@ The site is written so Google and AI assistants can read every fact about your b
 
 ## How we built it
 
-Like most of what we make, it started with a conversation. We talked to Claude for about ten minutes about everything Two Drafts needed to do and be, set it to work overnight, and Claude built the first version. We've been refining it since.
+Like most of what we make, it started with a conversation. We talked to Claude, the AI we build with, for about ten minutes about everything Two Drafts needed to do and be, set it to work overnight, and Claude built the first version. We've been refining it since.
 
 ---
 
@@ -437,9 +437,9 @@ It published 96 games before we switched it off, and nobody edited any of them. 
 
 ## How we built it
 
-Elliot talked to Claude for about ten minutes about what he wanted the site to be, then left it running overnight. Claude built the first version, and we've added to it since, including the coins and paid promotion.
+Elliot talked to Claude, the AI we build with, for about ten minutes about what he wanted the site to be, then left it running overnight. Claude built the first version, and we've added to it since, including the coins and paid promotion.
 
-Those were where we first built payments with Stripe, which now run in our other products too. Players and makers have kept finding the arcade on their own, and it now holds over 200 games.
+That was the first time we built card payments with Stripe, and our other products now use them too. Players and makers have kept finding the arcade on their own, and it now holds over 200 games.
 
 Next we want anyone to be able to remix a game by asking Claude for the changes they'd like.
 
@@ -460,7 +460,7 @@ Try ShopIntake: https://shop-intake.com
 
 ## How it started
 
-ShopIntake began as an experiment. One night before going to sleep, Elliot told Claude to build something that was ready to make money, with no limits, and went to bed.
+ShopIntake began as an experiment. One night before going to sleep, Elliot told Claude, the AI we build with, to build something that was ready to make money, with no limits, and went to bed.
 
 Claude went through the projects on his computer. It found the app we built for a metal stamping shop in Toronto and picked out the part of it that every shop could use: getting a customer's purchase order into the shop's system. By morning that part was its own product, live on the web.
 
@@ -474,7 +474,7 @@ It's slow, and a mistyped date or quantity turns into a late or wrong part. Shop
 
 ## What it does
 
-You forward the email your customer sent, upload the PDF or take a photo of it on your phone. Within seconds, ShopIntake does the rest.
+You forward the email your customer sent, upload the PDF or take a photo of it on your phone.
 
 - It checks every line against your part list and flags a part you don't make, a price that differs from yours, or a due date inside your usual lead time.
 - It notices when a PO isn't a new order at all, but a change to an earlier one, a cancellation or a request for a quote.
@@ -556,11 +556,11 @@ Walk through the example: https://viewtheplace.com/p/demo-loft
 
 A friend of Elliot's had seen AI start to make 3D models of homes. His idea was to find a listing online that has a floor plan, use its photos to build a model you can walk through, and offer it to the agent.
 
-A model nobody sees is only a demo. For this to be a business, two people had to build models of homes they'd never been inside, get each one to the right person, and get paid when it helped. So we built the whole thing, not just the model.
+For this to be a business, the two of us had to build models of homes they'd never been inside, get each one to the right person, and get paid when it helped. So we built the whole thing, not just the model.
 
 ## What we built
 
-Claude, the AI we work with, finds listings that have a floor plan and enough photos, and builds the models. It puts a camera where each listing photo was taken and compares the two, so the walls, doors and windows match the real home.
+Claude, the AI we build with, finds listings that have a floor plan and enough photos, and builds the models. It puts a camera where each listing photo was taken and compares the two, so the walls, doors and windows match the real home.
 
 One screen shows every model with the listing it came from and the home's address. Claude drafts the first email to the listing's contact, in Portuguese or English, with the link in it. We read it and send it, and the replies come back to the same screen.
 
@@ -632,13 +632,13 @@ Vivir Sin Fronteras, part of Alves Limited Group, helps students in Portugal and
 - Client: Alves Limited Group
 - Talks on: WhatsApp and email
 - Languages: Portuguese and Spanish
-- Built on: Claude Managed Agents
+- Built on: Claude
 
 ## What was in the way
 
 Most people who ask about studying abroad fill in the form on the website and never write first. Someone on the team had to message each one, ask the same first questions, and work out whether a meeting was worth everyone's time.
 
-Those first questions take judgment. Many of the people asking are students, some under 18, and a few are only hoping to study for free. The team wanted every one of them answered quickly and kindly, without spending their day doing it.
+Those first questions take judgment. Many of the people asking are students, some under 18. The team wanted every one of them answered quickly and kindly, without spending their day doing it.
 
 ## What we built
 
@@ -657,7 +657,7 @@ The team runs all of it from a command center:
 
 ## How we built it
 
-We built the bot on Claude Managed Agents. Claude is good at judgment calls, like whether a parent who says "we'd manage somehow" can really cover the cost. Some rules have to hold every time, like never keeping a name without consent, and those live in ordinary code.
+We built the bot on Claude, the AI we build with. Claude is good at judgment calls, like whether a family can really cover the cost. Some rules have to hold every time, like never keeping a name without consent, and those live in ordinary code.
 
 Before a new version of the bot goes live, we run it through conversations with fifteen made-up students. Real families only ever talk to a version that has been through those tests.
 
@@ -703,7 +703,7 @@ We made our own 3D shirts, shaped from the same panels a factory sews together, 
 
 It isn't hooked up to anything real yet. The payments are simulated, no supplier has signed on, and the live site tells visitors that ordering hasn't opened. We haven't connected Stripe, and we're not sure we will.
 
-It was fun to build something that could support all of this. If you'd like to take it over or be part of it, talk to us.
+If you'd like to take it over or be part of it, talk to us.
 
 ---
 
@@ -724,7 +724,7 @@ Open the reconstruction: https://battle-of-mogadishu.vercel.app
 
 This is a personal project of Elliot's. He had just read Mark Bowden's Black Hawk Down, and then he watched the film. The film made choices for the screen, and after the book some of it didn't look right to him. He wanted to see what actually happened, where, and in what order.
 
-It was also an experiment. Could Claude build an accurate 3D reconstruction of a historical event that you can watch from any angle?
+It was also an experiment. Could Claude, the AI we build with, build an accurate 3D reconstruction of a historical event that you can watch from any angle?
 
 ## What you can do in it
 
@@ -748,7 +748,7 @@ It draws on 218 sources, mostly newspaper reporting and government reports, alon
 
 Elliot asked for it in one spoken paragraph. Claude worked on it for about ten days, in many sessions that each took one part, like the history or the city.
 
-Claude spent much of that time checking its own work. A separate copy of Claude, one that hadn't built anything, reviewed the history and the tone, and compared the city with 20 photographs of the real place. Those checks, and the work to make it run fairly smoothly on a phone, took a lot of Elliot's computer.
+Claude spent much of that time checking its own work. A separate copy of Claude, one that hadn't built anything, reviewed the history and the tone, and compared the city with 20 photographs of the real place. Those checks, and the work to make it run fairly smoothly on a phone, took a lot of computing time on Elliot's own machine.
 
 It isn't finished. How the fighting and people's movement are shown still needs work, and Elliot will keep coming back to it.
 

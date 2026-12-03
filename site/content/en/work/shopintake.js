@@ -1,5 +1,6 @@
 export default {
   slug: "shopintake",
+  lastmod: "2026-12-03",
   name: "ShopIntake",
   tags: ["Our own product", "Manufacturing"],
   card: "Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It's our own product.",
@@ -15,7 +16,7 @@ export default {
     {
       h2: "How it started",
       body: [
-        "ShopIntake began as an experiment. One night before going to sleep, Elliot told Claude to build something that was ready to make money, with no limits, and went to bed.",
+        "ShopIntake began as an experiment. One night before going to sleep, Elliot told Claude, the AI we build with, to build something that was ready to make money, with no limits, and went to bed.",
         "Claude went through the projects on his computer. It found the app we built for [a metal stamping shop in Toronto](/work/metal-stamping-shop) and picked out the part of it that every shop could use: getting a customer's purchase order into the shop's system. By morning that part was its own product, live on the web.",
         "We've improved it a lot since then. Today a shop can sign up and get going on its own, without ever talking to us.",
       ],
@@ -30,7 +31,7 @@ export default {
     {
       h2: "What it does",
       body: [
-        "You forward the email your customer sent, upload the PDF or take a photo of it on your phone. Within seconds, ShopIntake does the rest.",
+        "You forward the email your customer sent, upload the PDF or take a photo of it on your phone.",
       ],
       list: [
         "It checks every line against your part list and flags a part you don't make, a price that differs from yours, or a due date inside your usual lead time.",

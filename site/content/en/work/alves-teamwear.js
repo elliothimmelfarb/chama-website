@@ -1,5 +1,6 @@
 export default {
   slug: "alves-teamwear",
+  lastmod: "2026-12-03",
   name: "Alves Teamwear",
   tags: ["Prototype", "Ordering app", "Sportswear"],
   card: "Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place.",
@@ -44,7 +45,7 @@ export default {
       h2: "Where it stands",
       body: [
         "It isn't hooked up to anything real yet. The payments are simulated, no supplier has signed on, and the live site tells visitors that ordering hasn't opened. We haven't connected Stripe, and we're not sure we will.",
-        "It was fun to build something that could support all of this. If you'd like to take it over or be part of it, [talk to us](/agent).",
+        "If you'd like to take it over or be part of it, [talk to us](/agent).",
       ],
     },
   ],
