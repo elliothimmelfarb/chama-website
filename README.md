@@ -28,7 +28,7 @@ Read the section you need, then the file it points to:
 | `evals/` | The chat's evals (`npm run evals`, `npm run evals:conversations`). They spend API credit, so they aren't part of `npm run check`. |
 | `original/` | The old site at `/original`, frozen on 2026-11-16. Its chat still calls the live `/api/chat`, so it depends on the [chat event contract](docs/chat.md#chat-event-contract). |
 | `brand/` | Logo sources, sharing cards and the media kit. See `brand/mark/README.md`. |
-| `og-*.png` | Sharing cards. They sit at the root because messengers cache them by URL, so a new card gets a new filename. Render one with `sh brand/og/render.sh <out.png> <source.html>`. |
+| `og-*.png` | Sharing cards. They sit at the root because messengers cache them by URL, so a new card gets a new filename. Render one with `sh brand/og/render.sh <out.png> <source.html>`. Each case study has its own card, a laptop and phone beside its name, at `assets/work/cases/<slug>-og-<date>.png`. `node brand/og/render-cases.mjs <date>` renders all of them from `brand/og/og-case.html`, and the date in `CASE_PAGES` in `site/site.js` points the pages at them. |
 | `<64 hex>.txt` | The IndexNow key file. Don't rename or delete it. |
 | `vercel.json` | Headers, redirects, rewrites and cron schedules. |
 | `test/` | Unit tests, and the screenshot rig in `test/shots/` (see its README). |

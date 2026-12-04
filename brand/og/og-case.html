@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Source of a case study's link preview card. Render each one at 1200x630 with brand/og/render-cases.sh.
+     No external requests: the site's own fonts and case pictures, inline SVG. -->
+<html lang="en"><head><meta charset="utf-8"><style>
+@font-face { font-family: "Funnel Display"; src: url("../../assets/fonts/funnel-display-latin-wght.woff2") format("woff2"); font-weight: 300 800; }
+@font-face { font-family: "Funnel Sans"; src: url("../../assets/fonts/funnel-sans-latin-wght.woff2") format("woff2"); font-weight: 300 800; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #f3f0e8; color: #141412; position: relative; font-family: "Funnel Sans", Arial, sans-serif; }
+.sig { position: absolute; left: 72px; bottom: 56px; display: flex; align-items: center; gap: 14px; font: 600 24px "Funnel Display", Arial, sans-serif; }
+.sig svg { width: 42px; height: 42px; }
+.sig small { display: none; }
+.copy { position: absolute; left: 72px; top: 76px; width: 380px; }
+.tag { margin: 0 0 18px; font-size: 22px; color: #57544d; }
+h1 { margin: 0; font: 600 60px/1.04 "Funnel Display", Arial, sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+.lap { position: absolute; left: 470px; top: 96px; width: 620px; }
+.screen { background: #141412; border-radius: 16px 16px 6px 6px; padding: 13px 13px 16px; }
+.screen img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px; }
+.base { height: 20px; margin: 0 -36px; background: linear-gradient(#b9b5ab, #8f8b82); border-radius: 2px 2px 16px 16px; }
+.ph { position: absolute; right: 52px; bottom: 34px; width: 176px; background: #141412; border-radius: 26px; padding: 9px; box-shadow: 0 30px 50px -24px rgba(20,20,18,.55); }
+.ph img { display: block; width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 19px; }
+</style></head><body>
+<div class="copy"><p class="tag" id="tag"></p><h1 id="name"></h1></div>
+<div class="lap"><div class="screen"><img id="desk" alt=""></div><div class="base"></div></div>
+<div class="ph"><img id="phone" alt=""></div>
+<div class="sig"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(2.06 0.06)" fill="#f4581f"><path d="M44.55 19.07A21 21 0 1 0 44.55 44.93L36.83 41.81A13.2 13.2 0 1 1 36.83 22.19Z"/><path d="M45.04 27.44C48.27 24.22 51.63 24.75 56.33 24.49C54.78 26.84 54.38 28.85 54.18 30.67C55.19 30.46 56.13 30.06 57 29.32C56.46 31.88 55.66 34.16 53.91 35.91C51.16 38.66 47.33 38.73 44.91 36.31C42.49 33.89 42.22 30.26 45.04 27.44Z"/></g></svg><span>Chama Inteligente</span><small>Lisbon, working worldwide</small></div>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById("name").textContent = q.get("name");
+document.getElementById("tag").textContent = q.get("tag");
+document.getElementById("desk").src = "../../assets/work/cases/" + q.get("slug") + "-desk-1080.webp";
+document.getElementById("phone").src = "../../assets/work/cases/" + q.get("slug") + "-phone.webp";
+</script>
+</body></html>
