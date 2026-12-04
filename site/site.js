@@ -25,7 +25,7 @@ export const SITE = {
 
 // nav: the label in the header, in order. inRouter: swapped by worlds.js
 // without a full load. lastmod: bump in the same change as the page's copy.
-const CASE_PAGES = CASES.map((c) => ({ id: `work-${c.slug}`, module: "case", case: c.slug, path: `/work/${c.slug}`, file: `work/${c.slug}.html`, nav: null, inRouter: false, priority: "0.6", lastmod: c.lastmod }));
+const CASE_PAGES = CASES.map((c) => ({ id: `work-${c.slug}`, module: "case", case: c.slug, path: `/work/${c.slug}`, file: `work/${c.slug}.html`, nav: null, inRouter: false, priority: "0.6", lastmod: c.lastmod, ogImage: `/assets/work/cases/${c.slug}-og-2026-12-04.png` }));
 
 export const PAGES = [
   { id: "home", path: "/", file: "index.html", nav: null, inRouter: true, priority: "1.0", lastmod: "2026-11-27" },
