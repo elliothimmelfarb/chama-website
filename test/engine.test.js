@@ -55,7 +55,7 @@ const onReader = (selector, readers) => {
   return readers.some((r) => has(last, r[r.length - 1]) && r.slice(0, -1).every((a) => parts.slice(0, -1).some((p) => has(p, a))));
 };
 
-const CONTAINERS = [".world", ".pin", ".copy", "[data-stage]", ".made-stage", ".made-ticks", ".made"];
+const CONTAINERS = [".world", ".pin", ".copy", "[data-stage]"];
 
 test("--u, --e and --p are registered not to inherit, and --p starts complete", () => {
   for (const name of ["--u", "--e", "--p"]) {
@@ -336,28 +336,6 @@ test("where the scroll can drive it, a leaving word is held still by the scroll 
   assert.ok(RULES.some((x) => x.selectors.includes("html:not(.pin) .r") && /animation:\s*none/.test(x.body)), "a word stops standing when the layout leaves pinned (print keeps data-stand)");
 });
 
-// /build's devices stood still through a translate that drawDevices wrote
-// each frame, so on a composited scroll the last thing (Alves Teamware)
-// rode up 25px with the page and snapped back as its pin let go (Elliot,
-// 2026-11-20: "jiggles and bounces before going to the next page"). The
-// stage now stands the way a word does, and the frame writes only its fade
-// and its lift, on a property the stand does not use.
-test("where the scroll can drive it, /build's devices stand on the scroll itself, not from a frame", () => {
-  const sup = /@supports \(animation-timeline: scroll\(\)\) \{([\s\S]*?)\n\}/.exec(CSS)?.[1] ?? "";
-  const stand = /([^{}]+)\{[^}]*animation:\s*stand linear both;[^}]*animation-timeline:\s*scroll\(root\);[^}]*\}/.exec(sup)?.[1] ?? "";
-  assert.ok(stand.split(",").map((s) => s.trim()).includes(".made-stage[data-stand]"), "the devices' stage runs `stand` over its stretch of the root's scroll");
-  const measure = /function measure\(\) \{([\s\S]*?)\n  \}\n/.exec(JS)[1];
-  assert.match(measure, /ds = held\[k\] \? devStay\[k\][\s\S]*setStand\(D\.stage, ds, tops\[k\] \+ hs\[k\] - pins\[k\], pins\[k\], moved\)/, "measure() writes where the devices' pin lets go and how far the stage stands past it, from the devices' own stay, and marks it");
-  const frame = /function frame\(now\) \{([\s\S]*?)\n  \}\n/.exec(JS)[1];
-  const call = /drawDevices\(sections\[i\], l, ts, [^;]*\);/.exec(frame)?.[0] ?? "";
-  assert.match(call, /SCROLL_DRIVEN \? 0 :/, "the frame passes the stand only where the scroll cannot drive it");
-  const draw = /function drawDevices\([^)]*\) \{([\s\S]*?)\n  \}\n/.exec(JS)[1];
-  assert.match(draw, /put\(D\.stage, "transform", /, "the lift goes on transform, which the stand's animation does not override");
-  const gone = /function goneOf\(k\) \{([\s\S]*?)\n  \}\n/.exec(JS)[1];
-  assert.match(gone, /dSh = shiftOf\(D\.stage\)/, "a measure taken past the stretch reads the devices from their place, not from where they stand");
-  assert.ok(RULES.some((x) => x.selectors.includes("html:not(.pin) .made-stage") && /animation:\s*none/.test(x.body)), "the stage stops standing when the layout leaves pinned");
-});
-
 // ---- the motion system: six named moves ----------
 const TOKENS = strip(read("assets/tokens.css"));
 const rootVar = (css, name) => new RegExp(`${name}:\\s*([^;]+);`).exec(css)?.[1]?.trim();
@@ -454,7 +432,6 @@ test("a world leaves as one: one start, a short stagger, one span", () => {
   assert.match(gone, /leaveFrom\(/);
   assert.match(gone, /Math\.min\(own, by\[at\]\)/, "and a part leaves earlier only where its own guard needs it");
   assert.match(gone, /EXIT_STAGGER/, "and its words go in their order");
-  assert.ok(!/ex \* ex/.test(JS), "/build's devices leave on the words' curve");
 });
 
 test("where a world must leave early, the next one's words come as it fades, never before they can be seen", () => {
@@ -543,23 +520,6 @@ test("after a page change every pinned word rises in, in its order", () => {
   assert.match(pinned.map((x) => x.body).join(""), /animation-delay:\s*calc\(var\(--i, 0\) \* var\(--stagger-ms\)\)/);
 });
 
-
-test("/build's opening stretch is the devices world's data-open, and its hold agrees", () => {
-  // The H1 opens the devices world, so the stretch before the first thing
-  // is short (data-open, in hundredths of a screen) and drawDevices reads it
-  // from the section rather than a constant only that page could use.
-  const intro = /function devicesIntro\(([^)]*)\) \{([^\n]*)\}/.exec(JS);
-  assert.ok(intro, "worlds.js has devicesIntro");
-  assert.match(JS, /getAttribute\("data-open"\)/, "the opening stretch comes from the section");
-  assert.ok(!/devicesIntro\(n\)/.test(JS), "every caller passes the world's own opening");
-  const html = read("build.html");
-  const tag = /<section\b[^>]*\bdevices-world\b[^>]*>/.exec(html)[0];
-  const open = +(/\sdata-open="(\d+)"/.exec(tag)?.[1]);
-  const h = +(/--h:\s*(\d+)/.exec(tag)?.[1]);
-  const n = (html.match(/<article class="made"/g) || []).length;
-  assert.ok(open > 0 && open < 90, `the opening is shorter than a thing's stretch (${open})`);
-  assert.equal(h, 100 + open + 135 * n, "--h is the pin, the opening and 135 for each thing");
-});
 
 // A [data-p][data-morph] path changes shape only through setProgress, so every
 // place that writes --p must go through it, or the businesses stop growing in

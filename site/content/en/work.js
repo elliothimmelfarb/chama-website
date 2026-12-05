@@ -12,14 +12,22 @@ import battleOfMogadishu from "./work/battle-of-mogadishu.js";
 import firstWebsite from "./work/first-website.js";
 
 export const work = {
-  title: "Work | Chama Inteligente",
+  title: "Websites, apps and products we've built | Chama Inteligente",
   description:
-    "What Chama Inteligente has built: software for other businesses and products of our own, each with the story of what it's for and how we built it.",
+    "Websites built to be found, apps made for one business, and products of our own. Each one Chama Inteligente has built, with the story of what it's for and how we built it.",
   ogAlt: "What we've built. Chama Inteligente.",
 
   h1: "What we've built",
-  lead: "Software we built for other businesses, and a few products of our own. Open any of them to see what it's for and how we built it.",
+  lead: "If it can be solved with something on a phone, a computer or in the cloud, we can do it. Open any of these to see what it's for and how we built it.",
+  offers: [
+    { h2: "Websites built to be found.", line: "Fast, clear, and set up for search from the first day." },
+    { h2: "Apps made for one business.", line: "The tools a team runs on, shaped around how it already works." },
+  ],
   readMore: "Read the case study",
+  partner: {
+    h2: "Have an idea? We'll build it with you, as a partner or co-founder.",
+    line: "We build our own products too, so we know the road from an idea to something people use.",
+  },
   close: "What would you like built?",
 };
 
