@@ -4,7 +4,7 @@ The words live in `site/content/en/`. The rules the tests hold (no em dash, no p
 
 ## What good copy sounds like here
 
-Write it the way Elliot would say it to a business owner across a table. Elliot's own words, in `docs/DESIGN.md` and in his messages, are the best source. DESIGN.md, the README and this skill were written by sessions to explain the design to each other, not to visitors. On 2026-12-02 a DESIGN.md sentence was found on /engineering-department word for word, during a cleanup of site copy Elliot said reads like AI wrote it.
+Write it the way Elliot would say it to a business owner across a table. Elliot's own words, in `docs/DESIGN.md` and in his messages, are the best source. DESIGN.md, the README, and this skill were written by sessions to explain the design to each other, not to visitors. On 2026-12-02 a DESIGN.md sentence was found on /engineering-department word for word, during a cleanup of site copy Elliot said reads like AI wrote it.
 
 On 2026-11-11 Elliot called the first drafts for the built projects "Claude speak", "not really talking about what it's for or why it's there or what it can do". What he approved says who it's for, what was in the way, then what it can do, in ordinary sentences of uneven length. It names the whole system, not just the page you can see:
 
