@@ -11,7 +11,7 @@ import { caseBySlug } from "../content/en/work.js";
 
 const projects = () => html`<ul class="projects">
   ${t.clients.projects.map(caseBySlug).map(
-    (c) => html`<li class="project"><a href="/work/${c.slug}">${plate(c.slug, { sizes: "(min-width: 900px) 240px, 132px" })}<span class="project-name">${c.name}${ARROW}</span></a></li>`,
+    (c) => html`<li class="project"><a href="/work/${c.slug}">${plate(c.slug, { sizes: "(min-width: 900px) min(13vw, 200px), 26vw" })}<span class="project-name">${c.name}${ARROW}</span></a></li>`,
   )}
 </ul>`;
 
