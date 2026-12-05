@@ -27,9 +27,7 @@ const STYLE = raw(`<style>
 
 /* C1, a session */
 ${sw("cf", 600)}
-.cf-coin { stroke: var(--fx-ink); stroke-width: calc(1.5px * var(--sw)); }
-.cf-mark-ring { fill: var(--fx-ink); }
-.cf-mark-spark { fill: var(--accent); }
+.cf-flame { fill: var(--accent); }
 .cf-tube, .cf-tangle, .cf-tint, .cf-way, .cf-head { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .cf-tube { stroke: color-mix(in srgb, var(--fg) 8%, transparent); stroke-width: calc(12px * var(--sw)); }
 .cf-tangle { stroke: var(--fx-ink); stroke-width: calc(2px * var(--sw)); }
@@ -37,14 +35,12 @@ ${sw("cf", 600)}
 .cf-way, .cf-head { stroke: var(--accent); stroke-width: calc(3px * var(--sw)); }
 .cf-you { r: calc(4.5px * var(--sw)); opacity: 0; offset-rotate: 0deg; }
 /* Life on a finished picture, once, in time: a point travels the tangle
-   into the session, then the ember out of it, and the ring turns a little.
+   into the session, then the ember out of it.
    Nothing here is content, so low and reduced motion leave it out. */
 @keyframes cf-travel { 0% { offset-distance: 0%; opacity: 0; } 10%, 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes cf-turn { from { rotate: -50deg; } }
 :root:not([data-motion="low"]) .cf-you-1 { animation: cf-travel 1.9s var(--ease-in-out) 0.5s both; }
 :root:not([data-motion="low"]) .cf-you-2 { animation: cf-travel 1.7s var(--ease-in-out) 2.3s both; }
-:root:not([data-motion="low"]) .cf-ring { transform-box: fill-box; transform-origin: center; animation: cf-turn 4s var(--ease-out) 0.3s both; }
-@media (prefers-reduced-motion: reduce) { .cf-you-1, .cf-you-2, .cf-ring { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cf-you-1, .cf-you-2 { animation: none; } }
 /* A figure in a world that scrolls fades as it reaches the header, so it
    never slides under it looking clipped. */
 @keyframes cf-under { to { opacity: 0; } }
