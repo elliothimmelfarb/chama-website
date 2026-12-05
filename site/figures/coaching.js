@@ -13,54 +13,46 @@ const lb = (vb, text, [x, y], style = "", cls = "") =>
 const lit = (id) => `<radialGradient id="${id}" cx="0.36" cy="0.3" r="0.85"><stop offset="0" class="fx-s-light"/><stop offset="0.75" class="fx-s-body"/></radialGradient>`;
 const shade = (id) => `<radialGradient id="${id}"><stop offset="0" class="fx-s-shadow"/><stop offset="1" class="fx-s-clear"/></radialGradient>`;
 
-// The mark (assets/favicon.svg's ring and spark), centred on 31.8, 31.8.
-const RING = "M44.55 19.07A21 21 0 1 0 44.55 44.93L36.83 41.81A13.2 13.2 0 1 1 36.83 22.19Z";
+// The mark's spark (assets/favicon.svg), the flame.
 const SPARK = "M45.04 27.44C48.27 24.22 51.63 24.75 56.33 24.49C54.78 26.84 54.38 28.85 54.18 30.67C55.19 30.46 56.13 30.06 57 29.32C56.46 31.88 55.66 34.16 53.91 35.91C51.16 38.66 47.33 38.73 44.91 36.31C42.49 33.89 42.22 30.26 45.04 27.44Z";
 
 // ---- C1. A session: the first screen's figure ----------------------------
-// You arrive unsure: a line that loops back on itself. It reaches the
-// session (the mark on a lit coin, on its platform, ringed by dots) and goes
-// round it once in ember, then leaves with a direction, rising to the top
-// right. It is the first thing on the page, so it is drawn whole from the
+// The old site's session, in today's paint. You arrive unsure: a line that
+// loops back on itself. It reaches the session, the flame, goes round it
+// once in ember, and leaves level from the top, straight, with a direction.
+// On 2026-12-05 Elliot saw that the version before this one, a lit coin with
+// a long ember curve rising out of it, read as anatomy; this is the drawing
+// he liked. It is the first thing on the page, so it is drawn whole from the
 // first paint and never waits for the scroll or a timer; once it is on
 // screen, a point travels the line once, into the session and out along
-// the ember, and the ring turns a little (site/pages/coaching.js, .cf-life).
+// the ember (site/pages/coaching.js, .cf-life).
 const SV = [0, 28, 600, 372];
-const SC = [306, 262]; // the session
-const ORBIT = 80;
+const SC = [300, 236]; // the session
+const ORBIT = 78;
 // the tangle, from the left edge into the orbit's left side: loops that
-// shrink as it nears the session (the old site's coaching session, redrawn)
+// shrink as it nears the session
 const TANGLE = (() => {
-  const [x0, y0] = [26, 304], [x1, y1] = [SC[0] - ORBIT, SC[1]], N = 160, pts = [];
+  const [x0, y0] = [26, 268], [x1, y1] = [SC[0] - ORBIT, SC[1]], N = 160, pts = [];
   for (let i = 0; i <= N; i++) {
     const u = i / N, th = Math.PI + u * 4.5 * 2 * Math.PI, lr = 46 * Math.pow(1 - u, 0.6) * (0.78 + 0.22 * Math.sin(u * 13));
     pts.push([x0 + (x1 - x0) * u + lr * (1 + Math.cos(th)), y0 + (y1 - y0) * u + 12 * Math.sin(u * 7) * (1 - u) + lr * Math.sin(th) * 1.12]);
   }
   return "M" + pts.map(([x, y]) => `${+x.toFixed(1)} ${+y.toFixed(1)}`).join(" L");
 })();
-// once round the session in ember, clockwise from its left, then out from
-// the top, curving up to the top right
+// once round the session in ember, clockwise from its left, then out level
+// from the top to the right
 const [L, R, T] = [SC[0] - ORBIT, SC[0] + ORBIT, SC[1] - ORBIT];
-const END = [574, 62], C2 = [478, 156];
-const WAY = `M${L} ${SC[1]} A${ORBIT} ${ORBIT} 0 0 1 ${R} ${SC[1]} A${ORBIT} ${ORBIT} 0 0 1 ${L} ${SC[1]} A${ORBIT} ${ORBIT} 0 0 1 ${SC[0]} ${T} C${SC[0] + 84} ${T} ${C2[0]} ${C2[1]} ${END[0]} ${END[1]}`;
-// the arrow head, along the curve's last tangent
-const HEAD = (() => {
-  const dx = END[0] - C2[0], dy = END[1] - C2[1], back = Math.atan2(-dy, -dx), arm = 17, w = (30 * Math.PI) / 180;
-  const p = (a) => `${n(END[0] + arm * Math.cos(a))} ${n(END[1] + arm * Math.sin(a))}`;
-  return `M${p(back + w)} L${END[0]} ${END[1]} L${p(back - w)}`;
-})();
-const MARK_K = 1.04;
+const END = [574, T];
+const WAY = `M${L} ${SC[1]} A${ORBIT} ${ORBIT} 0 0 1 ${R} ${SC[1]} A${ORBIT} ${ORBIT} 0 0 1 ${L} ${SC[1]} A${ORBIT} ${ORBIT} 0 0 1 ${SC[0]} ${T} L${END[0]} ${END[1]}`;
+const HEAD = `M${END[0] - 13} ${END[1] - 9} L${END[0]} ${END[1]} L${END[0] - 13} ${END[1] + 9}`;
+// the flame it circles: the mark's spark, centred on 50.1, 31.5
+const FLAME_K = 5.2;
 
 export function sessionFigure({ labels, alt }) {
   const [where, session, going] = labels;
-  const body = `<defs>${lit("cf-coin")}${shade("cf-floor")}</defs>
-  <ellipse class="fx-floor" fill="url(#cf-floor)" cx="${SC[0]}" cy="${SC[1] + 74}" rx="84" ry="11"/>
-  <circle class="fx-plat" cx="${SC[0]}" cy="${SC[1]}" r="64"/>
-  <circle class="fx-ring cf-ring" cx="${SC[0]}" cy="${SC[1]}" r="64"/>
-  <circle class="cf-coin" fill="url(#cf-coin)" cx="${SC[0]}" cy="${SC[1]}" r="42"/>
-  <g transform="translate(${n(SC[0] - 31.8 * MARK_K)} ${n(SC[1] - 31.8 * MARK_K)}) scale(${MARK_K})"><path class="cf-mark-ring" d="${RING}"/><path class="cf-mark-spark" d="${SPARK}"/></g>
-  <path class="cf-tube" d="${TANGLE}"/>
+  const body = `<path class="cf-tube" d="${TANGLE}"/>
   <path class="cf-tangle" d="${TANGLE}"/>
+  <g class="cf-flame" transform="translate(${n(SC[0] - 50.1 * FLAME_K)} ${n(SC[1] - 31.5 * FLAME_K)}) scale(${FLAME_K})"><path d="${SPARK}"/></g>
   <path class="cf-tint" d="${WAY}"/>
   <path class="cf-way" d="${WAY}"/>
   <path class="cf-head" d="${HEAD}"/>
@@ -68,9 +60,9 @@ export function sessionFigure({ labels, alt }) {
   <circle class="fx-mk cf-you cf-you-2" r="5.5" style="offset-path:path('${WAY}')"/>`;
   return html`<figure class="fx cf" aria-label="${alt}">
   ${raw(svg("cf-svg", SV, body))}
-  ${lb(SV, where, [112, 366])}
-  ${lb(SV, session, [SC[0], SC[1] + 104])}
-  ${lb(SV, going, [END[0] - 14, END[1] - 4], "--tx:-100%", "is-live")}
+  ${lb(SV, where, [96, 346])}
+  ${lb(SV, session, [SC[0], T - 26])}
+  ${lb(SV, going, [END[0], END[1] + 16], "--tx:-100%;--ty:0;width:max-content;max-width:30%;white-space:normal;text-align:right", "is-live")}
 </figure>`;
 }
 
