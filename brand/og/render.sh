@@ -1,7 +1,7 @@
 #!/bin/sh
 # Renders a card in brand/og/ to a link preview image.
 # Usage, from the repo root:   sh brand/og/render.sh [output.png] [source.html]
-# The source defaults to the home card; og-ed-2026-11-16.html is /engineering-department's and og-hearth.html is the retired /hearth page's.
+# The source defaults to the home card; og-ed-2026-11-16.html is /engineering-department's, og-coaching.html is /coaching's and og-hearth.html is the retired /hearth page's.
 # The output name is dated (see index.html og:image) because WhatsApp and
 # other messengers cache a preview by URL for a long time: a new card needs
 # a new filename or old recipients keep seeing the old card. Chrome is the
