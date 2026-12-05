@@ -12,6 +12,7 @@ import path from "node:path";
 import { SITE } from "../site/site.js";
 import { home as t } from "../site/content/en/home.js";
 import { text } from "../site/pages/home.js";
+import { caseBySlug } from "../site/content/en/work.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const doc = readFileSync(path.join(ROOT, "index.html"), "utf8");
@@ -56,13 +57,19 @@ test("why it matters: the short belief sentence over the five goals, the two hop
 });
 
 // Elliot, 2026-11-27, on the 88-person plant line: "I don't like that
-// being there." The logos answer the question on their own.
-test("who we have worked with: the logos and the work page, with no plant line", () => {
+// being there." On 2026-12-05 he approved three projects as pictures here,
+// the stamping shop among them, by the name /work gives it.
+test("who we have worked with: three projects, the logos and the work page, with no plant line", () => {
   const w = worlds[2];
   assert.equal(w.h2, "", "no heading of its own");
-  assert.doesNotMatch(words(w.body), /88-person|stamping|LA Metal/i);
-  assert.doesNotMatch(text(), /88-person|stamping|LA Metal/i);
-  assert.match(w.body, /<ul class="logos"/);
+  assert.doesNotMatch(words(w.body), /88-person|LA Metal/i);
+  assert.doesNotMatch(text(), /88-person|LA Metal/i);
+  assert.equal(t.clients.projects.length, 3);
+  for (const slug of t.clients.projects) {
+    assert.ok(caseBySlug(slug), `${slug} is not a case on /work`);
+    assert.match(w.body, new RegExp(`<a href="/work/${slug}">`), `home does not open /work/${slug}`);
+  }
+  assert.ok(w.body.indexOf('<ul class="projects"') < w.body.indexOf('<ul class="logos"'), "the logos sit under the projects");
   assert.match(w.body, /<a [^>]*href="\/work"[^>]*>Everything we(&#39;|')ve built/);
 });
 
