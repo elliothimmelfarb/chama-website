@@ -14,7 +14,7 @@ The README says what each part of the repo is. These files hold what it doesn't:
 | Changing when things fade in and out, or chasing scroll jitter | `motion.md` |
 | Making scrolling smoother, or measuring frame cost | `performance.md` |
 | Fixing something that overflows, overlaps, or breaks at one width | `layout.md` |
-| Working on a figure, home's opening, or /build's devices | `figures.md` |
+| Working on a figure or home's opening | `figures.md` |
 | Changing the "Talk to us" chat, its prompt, or its watchdog | `flame.md`, and `docs/chat.md` for how it works |
 | Touching `vercel.json` or `api/` | `vercel.md` |
 | Working on SEO, sharing cards, or proving a redesign changed nothing for search | `search.md` |

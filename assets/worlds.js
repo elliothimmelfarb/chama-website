@@ -32,8 +32,7 @@
    the engine paints no sky, runs no frame loop and no router, and stages
    are steppers. Switching motion reloads the page.
 
-   The engine loads no fonts and no libraries, and the only pictures it
-   fetches are /build's devices', as their turn comes.
+   The engine loads no fonts, no libraries, and no pictures.
    ========================================================================== */
 (function () {
   "use strict";
@@ -342,190 +341,22 @@
 
   var head = document.querySelector(".top");
   function headBottom() { return head ? head.getBoundingClientRect().bottom : 0; }
-  function isDevices(k) { return k >= 0 && k < NW && sections[k].classList.contains("devices-world"); }
 
-  // a style is written only when its value changes, so a still stage
-  // writes nothing and a moving one restyles only what moved
-  function put(el, prop, v) {
-    var k = el._put || (el._put = {});
-    if (k[prop] !== v) { k[prop] = v; el.style[prop] = v; }
-  }
-
-  // ---- /build: a laptop and a phone, and what we made on their screens -----
-  // One .made for each thing: its words, and a .rig holding its two
-  // screens, each a tall picture of the real page. The devices hold still
-  // while the page scrolls: within a thing's stretch its pictures scroll
-  // inside the screens, and at the end the next thing's rig fades in over it
-  // and the words change. The opening words stand beside the first thing's
-  // devices. The stretches are the --h on the section: its data-open (90
-  // without one) for the opening and 135 for each thing, after the 100 of
-  // the pin.
-  var DEV_OPEN = 90, DEV_EACH = 135;
-  function devicesOf(sec) {
-    if (sec._dev) return sec._dev;
-    var items = [].slice.call(sec.querySelectorAll(".made"));
-    var D = (sec._dev = {
-      stage: sec.querySelector(".made-stage"), open: sec.querySelector(".made-open"), items: items,
-      // the <noscript> copies are real elements after the router parses a page, so only the screen's own picture
-      shots: items.map(function (it) { return [].slice.call(it.querySelectorAll(".screen > img")); }),
-      ticks: [].slice.call(sec.querySelectorAll(".made-ticks a")), bar: sec.querySelector(".made-ticks"),
-      rooms: [], words: -2, rig: -1, was: -1, wasAt: 0, fitted: "",
-      opening: +sec.getAttribute("data-open") || DEV_OPEN
-    });
-    D.shots.forEach(function (pair, i) { pair.forEach(function (img) { img.addEventListener("load", function () { D.rooms[i] = null; }); }); });
-    return D;
-  }
-  function devicesIntro(D) { return D.opening / (D.opening + DEV_EACH * D.items.length); }
-  // a picture is fetched when its thing is next, so a long page costs a
-  // visitor only what they scroll to. The things either side wait until the
-  // one on the screens has arrived, so they never compete with it.
-  function devicesLoad(D, i) {
-    devicesFetch(D.shots[i]);
-    if (!D.shots[i].every(function (img) { return img.complete; })) return;
-    if (i > 0) devicesFetch(D.shots[i - 1]);
-    if (i < D.items.length - 1) devicesFetch(D.shots[i + 1]);
-  }
-  // sizes in the markup cannot know the phone's --fit, so each picture is
-  // chosen for its screen's measured width, kept as a share of the window so
-  // a resize still picks again
-  function devicesFetch(pair, lazy) {
-    pair.forEach(function (img) {
-      var src = img.getAttribute("data-src");
-      if (!src) return;
-      if (lazy) img.loading = "lazy";
-      if (img.offsetWidth) img.sizes = (img.offsetWidth * 101 / innerWidth).toFixed(1) + "vw";
-      img.srcset = img.getAttribute("data-srcset");
-      img.src = src;
-      img.removeAttribute("data-src");
-    });
-  }
-  // where the words sit under the devices (a phone), the devices are one
-  // size for every thing: as large as leaves the longest words clear of the
-  // progress bar, and the opening words clear of the first thing's devices
-  // while the header still has its lockup row. Measured in layout boxes, so
-  // the words' own slide does not count.
-  function devicesFit(D, P) {
-    var key = AW + "x" + AH + P;
-    if (D.fitted === key) return;
-    D.fitted = key;
-    D.rooms = [];
-    var rig0 = D.items[0].querySelector(".rig"), lead = D.open && D.open.firstElementChild;
-    var words = D.items.map(function (it) { return it.querySelector(".made-words"); });
-    // the sizes run from 1 down in steps of 0.04 to 0.52, and each try is a
-    // layout, so the largest that fits is found by halving, in four tries
-    function fits(n) {
-      D.stage.style.setProperty("--fit", (1 - 0.04 * n).toFixed(2));
-      if (!P) return true;
-      var floor = D.bar.offsetTop - 12;
-      for (var i = 0; i < words.length; i++) if (words[i].offsetTop + words[i].offsetHeight > floor) return false;
-      return !lead || rig0.offsetTop + rig0.offsetHeight + 12 <= lead.offsetTop;
-    }
-    if (fits(0) || !fits(12)) return;
-    var lo = 0, hi = 12;
-    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (fits(mid)) hi = mid; else lo = mid; }
-    D.stage.style.setProperty("--fit", (1 - 0.04 * hi).toFixed(2));
-  }
-  // stand: how far the stage is held back as its pin leaves, in pixels
-  function drawDevices(sec, l, t, ex, stand) {
-    var D = devicesOf(sec), n = D.items.length;
-    if (!n || !D.stage) return;
-    devicesFit(D, portrait());
-    // the stage (devices and words) and the bar leave as the words do (Leave):
-    // standing still, fading, lifting --lift. Written here, only when it
-    // changes, rather than from --u in CSS, which would restyle everything
-    // inside them every frame.
-    var gone = ex.toFixed(3);
-    put(D.stage, "opacity", gone);
-    var lift = (1 - ex) * liftPx;
-    put(D.stage, "transform", lift ? "translateY(" + (-lift).toFixed(1) + "px)" : "");
-    put(D.stage, "translate", stand ? "0 " + stand.toFixed(1) + "px" : "");
-    if (D.bar) put(D.bar, "opacity", gone);
-    var a = devicesIntro(D), opening = l < a;
-    var q = opening ? 0 : clamp((l - a) / (1 - a)) * n, i = Math.min(Math.floor(q), n - 1), f = clamp(q - i);
-    devicesLoad(D, i);
-    if (i !== D.rig) {
-      if (D.was >= 0) D.items[D.was].classList.remove("rig-was");
-      if (D.rig >= 0) { D.items[D.rig].classList.remove("rig-on"); D.items[D.rig].classList.add("rig-was"); }
-      D.was = D.rig;
-      D.wasAt = t;
-      D.rig = i;
-      D.items[i].classList.remove("rig-was");
-      D.items[i].classList.add("rig-on");
-    }
-    // the one before goes once the new one has faded in over it
-    if (D.was >= 0 && (RM || t - D.wasAt > 0.45)) { D.items[D.was].classList.remove("rig-was"); D.was = -1; }
-    var words = opening ? -1 : i;
-    if (words !== D.words) {
-      D.words = words;
-      // the things not showing are out of the tab order; the progress bar's
-      // links reach each one
-      D.items.forEach(function (it, j) { it.classList.toggle("on", j === words); it.inert = j !== words; });
-      if (D.open) { D.open.classList.toggle("on", words < 0); D.open.inert = words >= 0; }
-      D.ticks.forEach(function (b, j) { if (j === words) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-    }
-    // how far each picture can scroll inside its screen, read once per size
-    var room = D.rooms[i] || (D.rooms[i] = D.shots[i].map(function (img) { return Math.max(0, img.offsetHeight - img.parentNode.clientHeight); }));
-    var k = sections.indexOf(sec), s = RM ? 0 : i < n - 1 ? sm(0.08, 0.9, f) : devicesLast(f, room[0], holdLen(k) * (1 - a) / n);
-    D.shots[i].forEach(function (img, j) { img.style.transform = "translate3d(0," + (-room[j] * s).toFixed(1) + "px,0)"; });
-    D.ticks.forEach(function (b, j) { b.style.setProperty("--t", opening || j > i ? 0 : j < i ? 1 : f.toFixed(3)); });
-  }
-  // The last thing's pictures move until the pin lets go, and the laptop's
-  // reaches the page's own speed as it does, so its picture runs on up the
-  // screen with the devices: one motion, with no stretch of scroll where
-  // nothing answers. A Hermite curve from rest whose end slope is the
-  // thing's scroll over the picture's room, so at the end a pixel of scroll
-  // moves the picture a pixel; capped at 3, past which it would run backwards.
-  function devicesLast(f, room, span) {
-    var g = clamp((f - 0.08) / 0.92), v = room > 0 ? Math.min(3, 0.92 * span / room) : 3;
-    return g * g * (3 - v + (v - 2) * g);
-  }
-  // the scroll position at which a thing on /build is on the screens
-  function devicesY(el) {
-    var sec = el.closest(".world"), k = sections.indexOf(sec);
-    if (k < 0 || !held[k]) return null;
-    var D = devicesOf(sec), items = D.items, n = items.length, i = items.indexOf(el), a = devicesIntro(D);
-    return i < 0 ? null : tops[k] + (hs[k] - pins[k]) * (a + (1 - a) * (i + 0.25) / n);
-  }
-  // an anchor inside a pinned world is reached by scrolling to where it is
-  // in focus, not to the element, which stays in its sticky pin. In one
-  // column there is no such place (null), and the anchor is where it is.
-  function pinnedY(el) {
-    if (el.classList.contains("made")) return devicesY(el);
-    return null;
-  }
-  // where a link to an anchor lands: below the anchor's scroll-margin, or
-  // where it is in focus in its pin
+  // where a link to an anchor lands: below the anchor's scroll-margin
   function anchorY(el) {
-    var y = pinnedY(el);
-    return y !== null ? y : el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    return el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
   }
 
   // In one column nothing is pinned: every figure is drawn complete (--p
-  // taken back), every thing on /build is on the page at once, none is
-  // inert, no picture keeps the scroll it had inside its screen, and every
-  // picture loads as it nears the screen (at once, for print). Back in the
-  // pinned layout the frame loop applies its state again from scratch.
+  // taken back). Back in the pinned layout the frame loop applies its state
+  // again from scratch.
   function layFlat() {
     sections.forEach(function (sec, k) {
-      var lay = pinned ? "pinned" : printing ? "print" : "flat";
+      var lay = pinned ? "pinned" : "flat";
       if (sec._lay === lay) return;
       sec._lay = lay;
       lastP[k] = undefined;
       if (!pinned) pReaders[k].forEach(function (el) { setProgress(el, 1); el.style.removeProperty("--p"); });
-      if (sec.classList.contains("devices-world")) {
-        var D = devicesOf(sec);
-        D.words = -2; D.rig = -1; D.was = -1; D.fitted = "";
-        if (pinned) return;
-        D.items.forEach(function (it) { it.inert = false; it.classList.remove("on", "rig-on", "rig-was"); });
-        if (D.open) D.open.inert = false;
-        D.ticks.forEach(function (b) { b.removeAttribute("aria-current"); });
-        if (D.stage) { put(D.stage, "opacity", ""); put(D.stage, "transform", ""); put(D.stage, "translate", ""); }
-        if (D.bar) put(D.bar, "opacity", "");
-        D.shots.forEach(function (pair) {
-          pair.forEach(function (img) { img.style.transform = ""; if (printing) img.loading = "eager"; });
-          devicesFetch(pair, !printing);
-        });
-      }
     });
   }
 
@@ -533,7 +364,7 @@
   // Where things are on the page, read once per layout rather than every
   // frame: a read in the loop forces the browser to finish styling first.
   // sy follows the scroll from its event, so a still page reads nothing.
-  var tops = [], hs = [], pins = [], sy = window.scrollY, gones = [], goneEls = [], devStay = [], devGone = [], places = [], liftPx = 8, arriveAt = -0.6, arriveK = 4, arrives = [], rides = [];
+  var tops = [], hs = [], pins = [], sy = window.scrollY, gones = [], goneEls = [], places = [], arriveAt = -0.6, arriveK = 4, arrives = [], rides = [];
   var docH = 0, vh = 0;
   // ---- leaving: a world leaves as one ----------------------------------------
   // A world's --u runs from 1 to 2 while its pin scrolls away. Its .r all
@@ -682,23 +513,6 @@
       by[j] = whole ? (b.foot > len ? len - b.foot : stand + b.y - top) : mustGo(len, b.y, b.foot, blend, nextOver(nb, b.l, b.r), top, b.ride);
       first = Math.min(first, by[j]);
     });
-    if (sec.classList.contains("devices-world")) {
-      // /build's devices leave as one: the stage stands still (on the
-      // scroll, or from drawDevices where it cannot), then rides up with
-      // the pin (nothing of its world is above it), and fades; its words
-      // leave with it
-      var D = devicesOf(sec), it = D.items[D.items.length - 1], dTop = len, dLow = 0, dSh = shiftOf(D.stage);
-      if (it) [it.querySelector(".rig"), it.querySelector(".made-words")].forEach(function (el) {
-        if (!el) return;
-        var b = el.getBoundingClientRect();
-        dTop = Math.min(dTop, b.top - dSh - pt);
-        dLow = Math.max(dLow, b.bottom - dSh - pt);
-      });
-      dLow = dLow || D.stage.offsetHeight * 0.75;
-      var dGone = Math.min(start + span, mustGo(len, Math.min(dTop, dLow), dLow, blend, next, top, true));
-      var all = readers[k].map(function () { return dGone; });
-      return { world: dGone, els: all, stay: all.map(function () { return 0; }), devices: { gone: dGone, stay: blend ? clamp(Math.min(dGone, len - dLow) / len) : 0 } };
-    }
     var gone = readers[k].map(function (el, j) {
       var o = el.classList.contains("r") && el.parentElement.closest(".world > .pin .r"), at = o ? readers[k].indexOf(o) : j;
       var own = start + (place[j] || 0) * step + span;
@@ -711,7 +525,6 @@
       // a .r with its own guard stands until it is gone or its pin's edge
       // reaches it; a nested one rides with its outer one
       stay: gone.map(function (g, j) { return !box[j] ? 0 : whole ? clamp(stand / len) : blend ? clamp(Math.min(g, len - box[j].foot) / len) : 0; }),
-      devices: null,
       whole: whole
     };
   }
@@ -755,7 +568,6 @@
     docH = root.scrollHeight;
     vh = window.innerHeight;
     var rootStyle = getComputedStyle(root);
-    liftPx = parseFloat(rootStyle.getPropertyValue("--lift")) || 0;
     arriveAt = parseFloat(rootStyle.getPropertyValue("--arrive-at")) || -0.6;
     arriveK = parseFloat(rootStyle.getPropertyValue("--arrive-k")) || 4;
     arrives = sections.map(function (s, k) { return held[k] ? arriveOf(k) : arriveAt; });
@@ -770,7 +582,7 @@
         return { fig: el.classList.contains("fig"), inN: /^-?[\d.]+$/.test(inS) ? +inS : NaN, out: parseFloat(cs.getPropertyValue("--out")) || 2, k: parseFloat(cs.getPropertyValue("--k")) || arriveK };
       });
     });
-    goneEls = []; devStay = []; devGone = []; rides = [];
+    goneEls = []; rides = [];
     var stays = [];
     gones = sections.map(function (s, k) {
       if (!held[k]) return undefined;
@@ -778,7 +590,6 @@
       goneEls[k] = g.els.map(function (r) { return reach(k, r); });
       stays[k] = g.stay;
       rides[k] = !!g.whole && held[k + 1];
-      if (g.devices) { devStay[k] = g.devices.stay; devGone[k] = reach(k, g.devices.gone); }
       return reach(k, g.world);
     });
     // then the writes: how long each .r stands still as its pin leaves
@@ -795,20 +606,14 @@
           setVar(el, "--pl", x ? Math.round(pins[k]) + "px" : "");
         }
       });
-      // /build's devices stand as a word does: on the root's scroll
-      if (SCROLL_DRIVEN && isDevices(k)) {
-        var D = devicesOf(s), ds = held[k] ? devStay[k] || 0 : 0;
-        if (D.stage) setStand(D.stage, ds, tops[k] + hs[k] - pins[k], pins[k], moved);
-      }
-      // Where a world had to be gone early (a phone, /build's devices under
-      // the header), the next pinned world's words start as its last part
-      // fades rather than at --arrive-at, but never before they can be seen
+      // Where a world had to be gone early (a phone), the next pinned
+      // world's words start as its last part fades rather than at --arrive-at, but never before they can be seen
       // (ARRIVE_EARLIEST). Written once per layout on the pin, which holds
       // only what reads it then: no frame writes it.
       if (!pinOf[k]) return;
       var base = arrives[k], at = base > arriveAt + 0.001 ? String(round3(base)) : "";
       if (k > 0 && held[k] && held[k - 1] && goneEls[k - 1]) {
-        var last = devGone[k - 1] !== undefined ? devGone[k - 1] : Math.max.apply(null, goneEls[k - 1].concat([gones[k - 1]]));
+        var last = Math.max.apply(null, goneEls[k - 1].concat([gones[k - 1]]));
         var want = Math.max(ARRIVE_EARLIEST, base - (1 - SEEN), -1 + (last - ARRIVE_OVERLAP * AH) / (pins[k - 1] || AH));
         // after a world that rides up as plain scroll (nothing stands for
         // them to meet), the next one's words come in like plain scroll too:
@@ -1003,8 +808,6 @@
 
   // ---- the loop --------------------------------------------------------------------------
   var t0 = performance.now(), last = t0, ema = 16, frames = 0, shown = 0;
-  // tBind starts each page's own clock; the sky keeps one clock for the whole visit
-  var tBind = t0;
 
   function bind() {
     sections = [].slice.call(document.querySelectorAll(".world"));
@@ -1028,7 +831,6 @@
     lastE = readers.map(function () { return []; });
     tops = []; hs = []; pins = []; held = []; gones = []; goneEls = []; lastU = []; lastV = []; lastP = []; settle = [];
     shown = worldOf[0] || 0;
-    tBind = performance.now();
     if (!LOW) buildIndex();
   }
 
@@ -1053,11 +855,11 @@
     if (!stirred(now) && now - last < AMBIENT_MS) return;
     var dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    var t = RM ? 24 : (now - t0) / 1000, ts = RM ? 24 : (now - tBind) / 1000;
+    var t = RM ? 24 : (now - t0) / 1000;
     var st = scrollState(), i = st[0], l = st[1], a = st[2], b = st[3];
     // the last world keeps counting on past its end, so what rises with it
     // can leave before it reaches the header
-    var x = i < NW - 1 ? a : st[4] / AH, u = l + x;
+    var x = i < NW - 1 ? a : st[4] / AH;
     // in one column the words stand still (worlds.css), so nothing reads these
     if (pinned) { setU(i, l, x); setP(i, l); }
     var pass = crossing(b);
@@ -1065,16 +867,7 @@
     // the ground on screen, where the next page's dissolve starts from
     shown = pass && pass.mix < 0.8 ? pass.from : worldOf[b < 0.8 ? i : i + 1];
 
-    if (pinned) {
-      drawRail();
-      if (isDevices(i) && held[i]) {
-        var ds = devStay[i] || 0;
-        drawDevices(sections[i], l, ts, exitOf(i, devGone[i], u), SCROLL_DRIVEN ? 0 : Math.min(Math.max(u - 1, 0), ds) * (pins[i] || AH));
-      }
-      if (a > 0 && isDevices(i + 1) && held[i + 1]) drawDevices(sections[i + 1], 0, ts, 1);
-      // a jump past the devices leaves them as they were; settle them gone
-      if (i > 0 && isDevices(i - 1) && held[i - 1]) { var past = devicesOf(sections[i - 1]); if (past.stage) { put(past.stage, "opacity", "0"); put(past.stage, "transform", ""); put(past.stage, "translate", ""); } }
-    }
+    if (pinned) drawRail();
 
     ptr.sx += ((ptr.on ? ptr.x : AW / 2) - ptr.sx) * (1 - Math.exp(-dt * 4));
     ptr.sy += ((ptr.on ? ptr.y : AH / 2) - ptr.sy) * (1 - Math.exp(-dt * 4));
@@ -1146,7 +939,7 @@
   // new page's first world while the new words rise in. Any other
   // link is an ordinary navigation, and so is every link in low motion.
   // PAGES is the inRouter list in site/site.js (test/engine.test.js).
-  var PAGES = { "/": 1, "/engineering-department": 1, "/coaching": 1, "/build": 1, "/work": 1, "/about": 1 };
+  var PAGES = { "/": 1, "/engineering-department": 1, "/coaching": 1, "/work": 1, "/about": 1 };
   var cache = {}, navSeq = 0, arrival = null, leaveAt = 0;
   function pathOf(u) {
     var p = u.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");
@@ -1347,39 +1140,6 @@
 
   bind();
   resize();
-  // a link straight to a thing on /build (/build#shopintake) puts it on the
-  // screens, rather than the browser's jump to the top of the pin. In one
-  // column it lands on the entry, which pictures loading above it or the
-  // switch from the pinned layout may have moved since the browser's jump.
-  function toHashTurn(smooth) {
-    var t = location.hash && document.getElementById(location.hash.slice(1));
-    if (!t || !t.classList.contains("made")) return;
-    // the browser's own jump to the anchor scrolls the clipped pin itself,
-    // which moves everything inside it off its place
-    var pin = t.closest(".world > .pin");
-    if (pin) pin.scrollTop = 0;
-    measure();
-    window.scrollTo({ top: anchorY(t), behavior: smooth === true && !RM ? "smooth" : "instant" });
-  }
-  requestAnimationFrame(toHashTurn);
-  window.addEventListener("load", function () { requestAnimationFrame(toHashTurn); });
-  // Back and Forward between the things on /build
-  window.addEventListener("hashchange", function () { toHashTurn(true); });
-  // a bar of /build's progress bar puts its thing on the screens: the
-  // browser's own jump would find the anchor already "in view" in its
-  // sticky pin and not scroll at all
-  document.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    var t = a && document.getElementById(a.getAttribute("href").slice(1));
-    var ty = t ? pinnedY(t) : null;
-    if (ty === null) return;
-    e.preventDefault();
-    if (location.hash !== "#" + t.id) { try { history.pushState({ y: ty }, "", "#" + t.id); } catch (err) {} }
-    var pin = t.closest(".world > .pin");
-    if (pin) pin.scrollTop = 0;
-    window.scrollTo({ top: ty, behavior: RM ? "auto" : "smooth" });
-  });
   ptr.sx = AW / 2;
   ptr.sy = AH / 2;
   if (!LOW) requestAnimationFrame(frame);

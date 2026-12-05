@@ -28,11 +28,10 @@ export const SITE = {
 const CASE_PAGES = CASES.map((c) => ({ id: `work-${c.slug}`, module: "case", case: c.slug, path: `/work/${c.slug}`, file: `work/${c.slug}.html`, nav: null, inRouter: false, priority: "0.6", lastmod: c.lastmod, ogImage: `/assets/work/cases/${c.slug}-og-2026-12-04.png` }));
 
 export const PAGES = [
-  { id: "home", path: "/", file: "index.html", nav: null, inRouter: true, priority: "1.0", lastmod: "2026-11-27" },
+  { id: "home", path: "/", file: "index.html", nav: null, inRouter: true, priority: "1.0", lastmod: "2026-12-05" },
   { id: "engineering-department", path: "/engineering-department", file: "engineering-department.html", nav: "Engineering", inRouter: true, priority: "0.9", lastmod: "2026-11-19", ogImage: "/og-ed-2026-11-16.png" },
   { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-12-01", ogImage: "/og-coaching-2026-12-05b.png" },
-  { id: "build", path: "/build", file: "build.html", nav: "Build", inRouter: true, priority: "0.8", lastmod: "2026-11-17" },
-  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.7", lastmod: "2026-12-03" },
+  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.8", lastmod: "2026-12-05" },
   ...CASE_PAGES,
   { id: "about", path: "/about", file: "about.html", nav: "About", inRouter: true, priority: "0.6", lastmod: "2026-11-17" },
   { id: "privacy", path: "/privacy", file: "privacy.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-12-01" },

@@ -9,7 +9,7 @@ import { logoStrip, CLIENTS } from "../parts/logos.js";
 
 const doors = () => html`<ul class="doors" data-doors>
   ${t.doors.map(
-    (d) => html`<li class="door" data-door="${d.id}"><a href="${pageById(d.id).path}">${GLYPHS[d.id]}<div><h2>${d.title}</h2><p>${d.line}</p></div>${ARROW}</a></li>`,
+    (d) => html`<li class="door" data-door="${d.id}"><a href="${pageById(d.page || d.id).path}">${GLYPHS[d.id]}<div><h2>${d.title}</h2><p>${d.line}</p></div>${ARROW}</a></li>`,
   )}
 </ul>`;
 

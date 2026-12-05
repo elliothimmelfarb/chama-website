@@ -540,7 +540,7 @@ function fillProbe(exempt) {
   }).filter(Boolean);
   const union = (bs) => bs.length ? { l: Math.min(...bs.map((b) => b.l)), r: Math.max(...bs.map((b) => b.r)), t: Math.min(...bs.map((b) => b.t)), b: Math.max(...bs.map((b) => b.b)) } : null;
   const words = boxes([...document.querySelectorAll("main :is(h1, h2, h3, p, li, a.more, .talk-field, summary)")].filter((e) => !e.closest("svg, .fx, figure .bars-list, .figure-box figcaption")));
-  const figs = boxes([...document.querySelectorAll("main :is(svg, img, video, .bars, .rig)")].filter((e) => {
+  const figs = boxes([...document.querySelectorAll("main :is(svg, img, video, .bars)")].filter((e) => {
     if (e.closest(".talk-field, .door, .more, summary, button") || (e.tagName === "svg" && e.parentElement.closest("svg"))) return false;
     const r = e.getBoundingClientRect(); return r.width > 60 || r.height > 60;
   }));

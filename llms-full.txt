@@ -202,59 +202,19 @@ Members book sessions in their own timezone, keep the record of every session, r
 
 ---
 
-## Websites, apps and products (https://chamainteligente.com/build)
+## Websites, apps and products we've built (https://chamainteligente.com/work)
 
-# Websites, apps and products.
+# What we've built
 
-If it can be solved with something on a phone, a computer or in the cloud, we can do it.
+If it can be solved with something on a phone, a computer or in the cloud, we can do it. Open any of these to see what it's for and how we built it.
 
 ## Websites built to be found.
 
 Fast, clear, and set up for search from the first day.
 
-### Toraya Lisboa
-
-Website and staff app. A Japanese deli in Rossio station. We built their website and an app for the staff that goes with it. They circle any part of the site, write what they want changed, and the change is live within the hour. The version they approved was ready four hours after we started.
-
-Live at https://toraya.pt
-
-### The original chamainteligente.com
-
-Our own website. Our first site, where scrolling moves you through worlds and a fire burns each one into the next. We kept it online as it was.
-
-Live at /original
-
 ## Apps made for one business.
 
 The tools a team runs on, shaped around how it already works.
-
-### VSF Lead Automation
-
-App for one business. Vivir Sin Fronteras helps students get into universities abroad. When someone enquires, a bot messages them on WhatsApp, asks the questions the team would ask, and books the meeting straight into the team's calendar when it's worth it.
-
-This is private software, built for one business.
-
-### Alves Teamwear
-
-App for one business. Alves Teamwear sells custom kits to sports teams. We built an app where a team designs its own kit and places the order, and a command center where the operators and the supplier keep track of everything.
-
-This is private software, built for one business.
-
-## Have an idea? We'll build it with you, as a partner or co-founder.
-
-We build our own products too, so we know the road from an idea to something people use.
-
-### ShopIntake
-
-Our own product. It reads the purchase orders customers email you and pulls the order out, so nobody has to type it into your ERP. https://shop-intake.com
-
----
-
-## Work (https://chamainteligente.com/work)
-
-# What we've built
-
-Software we built for other businesses, and a few products of our own. Open any of them to see what it's for and how we built it.
 
 - The Hearth: People and companies are coached here in using AI well. What each session teaches stays in the Hearth, so they keep using it between sessions. It's our own product. (https://chamainteligente.com/work/the-hearth)
 - Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
@@ -268,6 +228,10 @@ Software we built for other businesses, and a few products of our own. Open any 
 - Alves Teamwear: Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place. (https://chamainteligente.com/work/alves-teamwear)
 - Battle of Mogadishu: A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free. (https://chamainteligente.com/work/battle-of-mogadishu)
 - Our first website: The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was. (https://chamainteligente.com/work/first-website)
+
+## Have an idea? We'll build it with you, as a partner or co-founder.
+
+We build our own products too, so we know the road from an idea to something people use.
 
 ---
 
