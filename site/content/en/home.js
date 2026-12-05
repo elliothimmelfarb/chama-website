@@ -57,6 +57,7 @@ export const home = {
   clients: {
     label: "Who we have worked with",
     ask: "Who have you built for?",
+    projects: ["toraya-lisboa", "metal-stamping-shop", "vsf-lead-automation"],
     logosLabel: "Some of the businesses we have worked with",
   },
 
