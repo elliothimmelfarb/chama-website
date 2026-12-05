@@ -11,7 +11,7 @@ What Elliot picked and said about the look is in `docs/DESIGN.md`. This file cov
 
 ## /engineering-department
 
-- The first picture (`survey.js`) is a stage of about 17 seconds. It has no seek points, so low motion, no JavaScript and print show its last frame.
+- The first picture (`survey.js`) is a stage of about 17 seconds. It has no seek points, so low motion, no JavaScript, and print show its last frame.
 - The loop does one lap per step: "Tell us", "It gets built", "You use it". In each lap the boundary makes room and then the business grows. Before 2026-11-20 only the outline changed, and Elliot noticed the business never moved.
 
 ## Home's first view
