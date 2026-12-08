@@ -128,7 +128,7 @@ Tell us. It gets built. You use it. What's next.
 
 3. When it's better than what you had, you switch the old one off. You pay the setup fee that day, and not before.
 
-4. From then on, tell us what isn't right. Say what you need or what's bugging you, from the feedback button on any page, and we take it from there. Most changes are live in under an hour.
+4. From then on, tell us what could be better. Say what could work better or what you need next, from the feedback button on any page, and we take it from there. Most changes are live in under an hour.
 
 ## Questions owners ask
 
@@ -138,7 +138,7 @@ You own the code and the data, so you're never locked in. And Elliot always name
 
 ### How much of my time does it take?
 
-A few conversations at the start, so we understand how the business works. After that, it's up to you: get in touch whenever something isn't right.
+A few conversations at the start, so we understand how the business works. After that, it's up to you: get in touch whenever something can be better or you need something new.
 
 ### Will it work with what we already use?
 

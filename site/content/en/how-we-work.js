@@ -24,7 +24,7 @@ export const how = {
       },
       { h3: "Within days, your team has a first version to try.", p: "The old system keeps running alongside it, so nothing is at risk while they try it." },
       { h3: "When it's better than what you had, you switch the old one off.", p: "You pay the setup fee that day, and not before.", fee: "Setup fee" },
-      { h3: "From then on, tell us what isn't right.", p: "Say what you need or what's bugging you, from the feedback button on any page, and we take it from there. Most changes are live in under an hour.", fee: "Monthly fee" },
+      { h3: "From then on, tell us what could be better.", p: "Say what could work better or what you need next, from the feedback button on any page, and we take it from there. Most changes are live in under an hour.", fee: "Monthly fee" },
     ],
   },
 
@@ -32,7 +32,7 @@ export const how = {
     h2: "Questions owners ask",
     items: [
       { q: "What if something happens to you?", a: "You own the code and the data, so you're never locked in. And Elliot always names a backup: someone who runs a business like ours and can take over if anything happens to him." },
-      { q: "How much of my time does it take?", a: "A few conversations at the start, so we understand how the business works. After that, it's up to you: get in touch whenever something isn't right." },
+      { q: "How much of my time does it take?", a: "A few conversations at the start, so we understand how the business works. After that, it's up to you: get in touch whenever something can be better or you need something new." },
       { q: "Will it work with what we already use?", a: "Yes. It connects to the tools you want to keep, like QuickBooks, and replaces the spreadsheets and the software you'd rather not use." },
       { q: "Who checks the AI's work?", a: "We do. Every change is tested before it goes live, and anything that touches money waits for Elliot." },
     ],
