@@ -21,6 +21,8 @@ export const SITE = {
     "Median 30 minutes from request to live, across 123 requests since 2026-09-29. 88% were live within the hour, and every one the same day.",
   ogImage: "/og-2026-11-17.png",
   hearth: "https://hearth.chamainteligente.com/",
+  hearthSample: "https://hearth.chamainteligente.com/for-you#sample",
+  hearthDemo: "https://demo.hearth.chamainteligente.com/demo",
 };
 
 // nav: the label in the header, in order. inRouter: swapped by worlds.js
@@ -30,7 +32,7 @@ const CASE_PAGES = CASES.map((c) => ({ id: `work-${c.slug}`, module: "case", cas
 export const PAGES = [
   { id: "home", path: "/", file: "index.html", nav: null, inRouter: true, priority: "1.0", lastmod: "2026-12-05" },
   { id: "engineering-department", path: "/engineering-department", file: "engineering-department.html", nav: "Engineering", inRouter: true, priority: "0.9", lastmod: "2026-11-19", ogImage: "/og-ed-2026-11-16.png" },
-  { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-12-01", ogImage: "/og-coaching-2026-12-05b.png" },
+  { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-12-08", ogImage: "/og-coaching-2026-12-05b.png" },
   { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.8", lastmod: "2026-12-05" },
   ...CASE_PAGES,
   { id: "about", path: "/about", file: "about.html", nav: "About", inRouter: true, priority: "0.6", lastmod: "2026-11-17" },

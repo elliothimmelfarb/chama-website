@@ -176,7 +176,7 @@ Elliot uses AI every day and keeps up with every new capability. He has mentored
 
 Regular sessions with Elliot, built on the questions, decisions and ideas in front of you. No technical background needed.
 
-Each session builds on the last, and every one leaves you a record: the summary, what you decided, and a playbook of things to try.
+Each session builds on the last, and every one leaves you a record.
 
 ### Executive teams
 
@@ -192,17 +192,25 @@ We teach the habits that keep a team current: picking up each new capability ear
 
 Coaching for your people, as a benefit you offer the whole company. Everyone learns from the work they already do.
 
-## Each new model can do more, and some old habits start to cost you.
+## Every session leaves you a record.
 
-With the older Claude Opus models, Elliot never set thinking effort below extra high. With the current ones, high effort costs more and drifts from what you asked, and low or medium effort gives better answers. A team still on its old settings pays more for worse work.
+The ideas, what to do next, and the prompts to do it. It's kept in the Hearth, and it's yours.
 
-## AI enablement for companies
+Read a sample record: https://hearth.chamainteligente.com/for-you#sample
 
-Company AI policy, structure and enablement, from someone who led AI enablement at Campminder for two and a half years and then built AI platforms as an engineer.
+## For a whole company, there's the Hearth.
 
-## The Hearth
+What your people work out with AI becomes playbooks the company keeps, and you see how everyone is getting on.
 
-Members book sessions in their own timezone, keep the record of every session, review what they learned, and can connect their own AI agent.
+Company AI policy, structure and enablement, from someone who led AI enablement at Campminder for two and a half years.
+
+- Everything people have shared from their work with AI, as one map.
+- Which teams use each other's work.
+- How the company is doing, and what to do next.
+
+Larkhaven is the made-up company in the Hearth's demo.
+
+See the demo: https://demo.hearth.chamainteligente.com/demo
 
 ---
 

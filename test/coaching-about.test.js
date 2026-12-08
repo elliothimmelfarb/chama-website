@@ -19,6 +19,7 @@ const PAGES = { coaching: "coaching.html", about: "about.html" };
 const html = Object.fromEntries(Object.entries(PAGES).map(([id, f]) => [id, readFileSync(path.join(ROOT, f), "utf8")]));
 const main = (doc) => /<main\b[\s\S]*<\/main>/.exec(doc)[0].replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
 const LAYOUTS = ["split", "wide", "index", "statement", "pair"];
+const MOVING_PARTS = { coaching: 0, about: 3 };
 
 // A --p expression as a number at p: the CSS functions the figures use, in JS.
 // Any custom property other than --p (a label's --tx, --ty) counts as 0.
@@ -70,7 +71,7 @@ for (const [id, doc] of Object.entries(html)) {
 
   test(`the figures on /${id} are whole at --p 1, still after 0.75, and never blink`, () => {
     const ps = parts(doc);
-    assert.ok(ps.length >= 3, `found the figures' moving parts (${ps.length})`);
+    assert.ok(ps.length >= MOVING_PARTS[id], `found the figures' moving parts (${ps.length})`);
     for (const { cls, props } of ps) {
       const name = `<${cls}>`;
       // a point travelling a stroke as it draws may leave once the stroke is

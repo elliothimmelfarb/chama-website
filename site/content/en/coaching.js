@@ -23,7 +23,7 @@ export const coaching = {
         q: "You, one to one",
         a: [
           "Regular sessions with Elliot, built on the questions, decisions and ideas in front of you. No technical background needed.",
-          "Each session builds on the last, and every one leaves you a record: the summary, what you decided, and a playbook of things to try.",
+          "Each session builds on the last, and every one leaves you a record.",
         ],
       },
       {
@@ -44,26 +44,6 @@ export const coaching = {
     ],
   },
 
-  example: {
-    h2: "Each new model can do more, and some old habits start to cost you.",
-    lead: "With the older Claude Opus models, Elliot never set thinking effort below extra high. With the current ones, high effort costs more and drifts from what you asked, and low or medium effort gives better answers. A team still on its old settings pays more for worse work.",
-    // On screen: two sentences (the whole lead is in llms-full.txt).
-    short: "With the current Claude Opus models, high effort costs more and drifts from what you asked, and low or medium effort gives better answers. A team still on its old settings pays more for worse work.",
-    // The figure beside it: where Elliot sets thinking effort, then and now.
-    figure: {
-      alt: "Thinking effort: extra high with the older Claude Opus models, medium with the current ones.",
-      rows: ["Older Claude Opus models", "Current Claude Opus models"],
-      levels: ["Low", "Medium", "High", "Extra high"],
-    },
-  },
-
-  enablement: {
-    h2: "AI enablement for companies",
-    // the figure's three layers, bottom to top, the lead's own words
-    layers: ["Policy", "Structure", "Enablement"],
-    lead: "Company AI policy, structure and enablement, from someone who led AI enablement at Campminder for two and a half years and then built AI platforms as an engineer.",
-  },
-
   // Not on the page until the video exists.
   video: {
     h2: "Meet Elliot",
@@ -71,12 +51,38 @@ export const coaching = {
     label: "Video of Elliot, coming soon",
   },
 
-  hearth: {
-    h2: "The Hearth",
-    lead: "Members book sessions in their own timezone, keep the record of every session, review what they learned, and can connect their own AI agent.",
+  record: {
+    h2: "Every session leaves you a record.",
+    lead: "The ideas, what to do next, and the prompts to do it. It's kept in the Hearth, and it's yours.",
+    sample: "Read a sample record",
     members: "Members: go to the Hearth",
-    // the figure's two rows, from the lead's own words
-    figure: { sessions: "Sessions", records: "Records" },
+    alt: "The start of a sample session record in the Hearth: tabs for Short version, Ideas, Do and Next, then the short version of the session, beginning \"You got Claude to write the reminders once you told it what you needed.\"",
+  },
+
+  company: {
+    h2: "For a whole company, there's the Hearth.",
+    lead: "What your people work out with AI becomes playbooks the company keeps, and you see how everyone is getting on.",
+    line: "Company AI policy, structure and enablement, from someone who led AI enablement at Campminder for two and a half years.",
+    demo: "See the demo",
+    pictures: "Pictures from the Hearth's demo",
+    shots: [
+      {
+        file: "hearth-map",
+        caption: "Everything people have shared from their work with AI, as one map.",
+        alt: "The Hearth's map of what Larkhaven's people have shared: glowing points joined by lines, under labels such as Breaking work into steps, Sharing what worked, and Checking the work.",
+      },
+      {
+        file: "hearth-teams",
+        caption: "Which teams use each other's work.",
+        alt: "Sharing between teams in the Hearth: Larkhaven's teams around a ring, with ribbons between them, the widest running from Engineering to Support.",
+      },
+      {
+        file: "hearth-score",
+        caption: "How the company is doing, and what to do next.",
+        alt: "Larkhaven's company score of 49, up 17 since June, above a group session the Hearth suggests for six people, with buttons to approve and send it, edit it, or leave it for now.",
+      },
+    ],
+    note: "Larkhaven is the made-up company in the Hearth's demo.",
   },
 
   close: "What would you like to be able to do?",
