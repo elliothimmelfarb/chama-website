@@ -16,16 +16,16 @@ export const common = {
   motion: { label: "Motion", full: "Full", low: "Low", note: "Low motion keeps every word and figure, without the moving scenes." },
   // The one-line purpose under each page in the phone menu.
   menuLines: {
-    "engineering-department": "Software that changes when you do",
-    coaching: "AI fluency coaching and training",
     work: "Everything we've built",
+    "how-we-work": "Tell us what you need. It gets built.",
+    coaching: "AI fluency coaching and training",
     about: "The family behind Chama",
   },
   // Header and footer labels, where they differ from the page's nav name.
   navLabels: {
-    "engineering-department": "Engineering department",
-    coaching: "Coaching",
     work: "Work",
+    "how-we-work": "How we work",
+    coaching: "Coaching",
     about: "About",
   },
   members: "Coaching members: the Hearth",

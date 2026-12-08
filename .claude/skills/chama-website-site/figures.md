@@ -9,10 +9,12 @@ What Elliot picked and said about the look is in `docs/DESIGN.md`. This file cov
 - A business that grows passes `grows` to `subject()`. The story is always the same: the business asks (a ripple), the boundary makes room, then the business grows into it. `test/figures.test.js` fails a business that grows past its boundary.
 - A step drawn as a filled block looked like a rendering fault (a black box in dark theme).
 
-## /engineering-department
+## /how-we-work
 
-- The first picture (`survey.js`) is a stage of about 17 seconds. It has no seek points, so low motion, no JavaScript, and print show its last frame.
-- The loop does one lap per step: "Tell us", "It gets built", "You use it". In each lap the boundary makes room and then the business grows. Before 2026-11-20 only the outline changed, and Elliot noticed the business never moved.
+- The loop (`site/figures/loop.js`) is a stage of 5 seconds: it plays once when it comes into view and holds still, and low motion, no JavaScript and print show its last frame. At 5 seconds or less it needs no play or pause button.
+- It is the old /engineering-department loop cleaned up (2026-12-08). The small box in it stood for a "Download to Excel" request from the shop's ledger of timed requests, and once the ledger left nobody could tell what it was, so it went. The boundary's tick marks went too (`subject({ ticked: false })`), the middle says "Your business", and the business is drawn a little smaller (R 58) so the side labels never touch it on a phone, where "Your business" wraps to two lines.
+- It runs one lap: the business asks at the bottom, the boundary makes room, the business grows into it, and the marker parks at "Tell us".
+- `/engineering-department` had a survey sheet, a contrast, four timed laps, the shop's numbers and a recording. They are in git history before 2026-12-08.
 
 ## Home's first view
 

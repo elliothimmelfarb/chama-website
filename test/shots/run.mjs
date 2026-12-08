@@ -644,7 +644,7 @@ async function runState(pg, theme, motion, vp) {
     if (fl === null || (theme === "dark" ? fl > 0.25 : fl < 0.6)) fail(pg.id, state, "first paint", `background at the first frame was ${rig.first?.bg} (data-theme ${rig.first?.dataTheme}) for stored ${theme}`, top);
 
     // the H1 is the LCP element where it must be
-    if (["/", "/engineering-department"].includes(pg.path) && !rig.lcp?.inH1) fail(pg.id, state, "LCP not the H1", `LCP was ${JSON.stringify(rig.lcp)}`, top);
+    if (["/", "/how-we-work"].includes(pg.path) && !rig.lcp?.inH1) fail(pg.id, state, "LCP not the H1", `LCP was ${JSON.stringify(rig.lcp)}`, top);
 
     // coaching members can reach the Hearth from the header at load, without scrolling
     const members = await page.evaluate(() => {
@@ -757,7 +757,7 @@ async function oneColumn(pg) {
 }
 
 async function routerTrip(vp) {
-  const state = `router trip / to /engineering-department and Back, dark full ${vp.name}`;
+  const state = `router trip / to /how-we-work and Back, dark full ${vp.name}`;
   const dir = dirFor(EXTRA), stem = `router-${vp.name}`;
   const { context, page, log } = await open(vp, { theme: "dark", motion: "full" });
   const titleOf = async (p) => (/<title>([^<]*)<\/title>/.exec(await (await fetch(BASE + p)).text()) || [])[1]?.replace(/&amp;/g, "&");
@@ -766,7 +766,7 @@ async function routerTrip(vp) {
     await page.waitForTimeout(SETTLE);
     await page.evaluate(() => { window.__rig.marker = "kept"; });
     const legs = [
-      ["/engineering-department", () => page.evaluate(() => document.querySelector('header a[href="/engineering-department"], a[href="/engineering-department"]').click())],
+      ["/how-we-work", () => page.evaluate(() => document.querySelector('header a[href="/how-we-work"], a[href="/how-we-work"]').click())],
       ["/", () => page.goBack({ waitUntil: "commit" }).catch(() => {})],
     ];
     for (const [to, go] of legs) {
@@ -775,7 +775,7 @@ async function routerTrip(vp) {
       await page.waitForTimeout(2200);
       const shot = path.join(dir, `${stem}-${to === "/" ? "back-home" : "ed"}.png`);
       await page.screenshot({ path: shot });
-      shots.push({ page: "extras", row: `router trip (dark) ${vp.name}`, label: to === "/" ? "Back to /" : "to /engineering-department", file: shot, vp });
+      shots.push({ page: "extras", row: `router trip (dark) ${vp.name}`, label: to === "/" ? "Back to /" : "to /how-we-work", file: shot, vp });
       const s = await page.evaluate(() => ({ marker: window.__rig?.marker, title: document.title, h1: document.querySelector("h1")?.textContent.trim(), theme: document.documentElement.dataset.theme }));
       const leg = `${state}, at ${to}`;
       if (s.marker !== "kept") fail("router", leg, "router", "the move was a full page load, not a swap", shot);
@@ -850,7 +850,7 @@ for (const pg of pages) for (const theme of ["light", "dark"]) for (const motion
 for (const pg of pages) jobs.push(() => oneColumn(pg));
 for (const pg of pages) for (const vp of FILL_SIZES) jobs.push(() => fillCheck(pg, vp));
 for (const pg of pages) for (const vp of [PHONE, DESK]) jobs.push(() => lateGrowth(pg, vp));
-for (const pg of pages.filter((p) => ["/", "/engineering-department"].includes(p.path))) for (const vp of [PHONE, DESK]) for (const sys of ["light", "dark"]) jobs.push(() => noJs(pg, vp, sys));
+for (const pg of pages.filter((p) => ["/", "/how-we-work"].includes(p.path))) for (const vp of [PHONE, DESK]) for (const sys of ["light", "dark"]) jobs.push(() => noJs(pg, vp, sys));
 if (pages.some((p) => p.path === "/")) {
   jobs.push(() => routerTrip(DESK), () => routerTrip(PHONE), () => thanks("full"), () => thanks("low"));
 }

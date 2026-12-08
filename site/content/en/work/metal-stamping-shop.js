@@ -5,7 +5,7 @@ export default {
   tags: ["Software for one business", "Manufacturing"],
   card: "An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets.",
   lead: "An 88-person metal stamping shop in Toronto runs on software we built for it. When they need something changed, they say so in a sentence, and it's usually live within the hour.",
-  link: { href: "/engineering-department", label: "How we work as your engineering department" },
+  link: { href: "/how-we-work", label: "How we work" },
   facts: [
     { k: "The shop", v: "88 people, in Toronto" },
     { k: "It replaced", v: "Their old system, a second app and four spreadsheets" },

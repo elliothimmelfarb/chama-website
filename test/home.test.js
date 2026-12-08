@@ -1,7 +1,7 @@
 // The home page as built (index.html) says, in this order: the first view
 // (who we are, the stage, the doors), then four questions a visitor has,
 // each answered in one sentence on paper, and the close. It says each thing once, and the
-// change time lives on /engineering-department, not here.
+// change time lives on /how-we-work, not here.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -939,7 +939,7 @@
   // new page's first world while the new words rise in. Any other
   // link is an ordinary navigation, and so is every link in low motion.
   // PAGES is the inRouter list in site/site.js (test/engine.test.js).
-  var PAGES = { "/": 1, "/engineering-department": 1, "/coaching": 1, "/work": 1, "/about": 1 };
+  var PAGES = { "/": 1, "/how-we-work": 1, "/coaching": 1, "/work": 1, "/about": 1 };
   var cache = {}, navSeq = 0, arrival = null, leaveAt = 0;
   function pathOf(u) {
     var p = u.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");

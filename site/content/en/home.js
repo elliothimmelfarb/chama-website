@@ -31,7 +31,7 @@ export const home = {
 
   // No door's line repeats the stage beat its glyph comes from.
   doors: [
-    { id: "engineering-department", title: "Your own engineering department", line: "You get what a big company has, without becoming one." },
+    { id: "engineering-department", page: "how-we-work", title: "Your own engineering department", line: "You get what a big company has, without becoming one." },
     { id: "coaching", title: "AI fluency coaching and training", line: "Time with someone who knows AI deeply and makes it simple." },
     { id: "build", page: "work", title: "Websites, apps and products", line: "Websites built to be found." },
   ],
