@@ -76,87 +76,79 @@ Elliot and Annie.
 
 ---
 
-## Your own engineering department (https://chamainteligente.com/engineering-department)
+## Websites, apps and products we've built (https://chamainteligente.com/work)
 
-A small, family-owned, AI-native business in Lisbon, working worldwide.
+# What we've built
 
-# Your own engineering department.
+If it can be solved with something on a phone, a computer or in the cloud, we can do it. Open any of these to see what it's for and how we built it.
 
-Software that fits your process, and changes when you do. You talk to a person. AI does the heavy work behind us.
+## Websites built to be found.
 
-## Big companies have their own engineers. Now your business can too.
+Fast, clear, and set up for search from the first day.
 
-Software bought off the shelf puts you in line behind its other customers. Your engineers work only for you. You get what a big company has, without becoming one.
+## Apps made for one business.
 
-## Tell us what you need. It gets built. You use it. You find what's next.
+The tools a team runs on, shaped around how it already works.
 
-Four real requests, from request to live: A new filter, 31 min; A fix, 14 min; Download to Excel, 42 min; A new report, 33 min.
+- The Hearth for individuals: People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
+- The Hearth for organizations: What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product. (https://chamainteligente.com/work/the-hearth-for-organizations)
+- Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
+- Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour. (https://chamainteligente.com/work/toraya-lisboa)
+- aimade.games: An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it. (https://chamainteligente.com/work/aimade-games)
+- ShopIntake: Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It's our own product. (https://chamainteligente.com/work/shopintake)
+- A metal stamping shop in Toronto: An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets. (https://chamainteligente.com/work/metal-stamping-shop)
+- View the Place: You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product. (https://chamainteligente.com/work/view-the-place)
+- keeoss-u: People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product. (https://chamainteligente.com/work/keeoss-u)
+- VSF Lead Automation Command Center: Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call. (https://chamainteligente.com/work/vsf-lead-automation)
+- Alves Teamwear: Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place. (https://chamainteligente.com/work/alves-teamwear)
+- Battle of Mogadishu: A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free. (https://chamainteligente.com/work/battle-of-mogadishu)
+- Our first website: The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was. (https://chamainteligente.com/work/first-website)
 
-## Most changes are live in under an hour.
+## Have an idea? We'll build it with you, as a partner or co-founder.
 
-Measured on the software we run for an 88-person metal stamping plant in Toronto.
+We build our own products too, so we know the road from an idea to something people use.
 
-Median 30 minutes from request to live, across 123 requests since 2026-09-29. 88% were live within the hour, and every one the same day.
+---
 
-It replaced their old system, a second app and four spreadsheets.
+## How we work (https://chamainteligente.com/how-we-work)
 
-19 people use it every day, and about 15 changes go live in a typical week.
+# Tell us what you need. It gets built.
 
-Ask it anything. Why don't these two numbers add up? It finds the step someone forgot two months ago, and offers to fix it for you.
+There are two of us, and you work with us directly.
 
-## A request, then the change.
+Tell us. It gets built. You use it. What's next.
 
-A real request and the change it became, recorded on the same app with demo data.
+## How it goes.
 
-- Someone in the office asks for a change from inside the app.
+1. We start by talking. You tell us how the business runs and send us what you already have, like screenshots, spreadsheets and the PDFs you print. Then we quote a setup fee and a fixed monthly fee.
 
-- They type what they need: a way to see one supplier's orders at a time.
+2. You get a first version within days. Your team tries it while the old system keeps running.
 
-- The note reaches us with the page they were on.
+3. You switch off the old system. When you're ready, not before. That's when the setup fee is due.
 
-- We build it, test it and ship it. This one took 31 minutes.
-
-- The new Vendor filter is live in their app.
-
-## You own the IP.
-
-We manage it for you, and you can take it anywhere.
-
-## A setup fee and a fixed monthly fee, quoted after a first conversation.
-
-The setup fee is due only when you switch off your old system.
-
-1. A first conversation about how your business works today.
-
-2. A first version your team can use.
-
-3. You switch off the old system when you're ready.
+4. Then you ask for changes in a sentence. There's a feedback button on every page, and most changes are live in under an hour.
 
 ## Questions owners ask
 
 ### What if you disappear?
 
-You own the code and the data. It runs on standard tools, it's backed up, and any engineer can take it over.
+You own the code and the data. It runs on standard tools, it's backed up every night, and any engineer can take it over.
 
 ### How much of my time does it take?
 
-A few conversations at the start, so we understand how you work. After that, you ask for changes when you notice them, in a sentence.
-
-### How soon is there a first version?
-
-Usually within days of those first conversations. Your team uses it alongside the old system until it has earned its place.
+A few conversations at the start, so we understand how you work. After that, a sentence whenever you notice something.
 
 ### Does it work with what we already use?
 
 Yes. It connects to the tools you keep, such as QuickBooks, and brings in what lives in your spreadsheets today.
 
-### Where does our data live?
-
-In your own database, on standard cloud hosting, backed up every night. It's yours.
-
 ### Who checks the AI's work?
 
-Every change is written with its tests first and goes live only after the whole test suite passes and the change has been reviewed. Anything that touches money or another company's system waits for Elliot.
+We do. Every change is tested before it goes live, and anything that touches money waits for Elliot.
+
+Tell us what gets in your way.
+
+A person reads every conversation.
 
 ---
 
@@ -211,40 +203,6 @@ Company AI policy, structure and enablement, from someone who led AI enablement 
 Larkhaven is the made-up company in the Hearth's demo.
 
 See the demo: https://demo.hearth.chamainteligente.com/demo
-
----
-
-## Websites, apps and products we've built (https://chamainteligente.com/work)
-
-# What we've built
-
-If it can be solved with something on a phone, a computer or in the cloud, we can do it. Open any of these to see what it's for and how we built it.
-
-## Websites built to be found.
-
-Fast, clear, and set up for search from the first day.
-
-## Apps made for one business.
-
-The tools a team runs on, shaped around how it already works.
-
-- The Hearth for individuals: People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
-- The Hearth for organizations: What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product. (https://chamainteligente.com/work/the-hearth-for-organizations)
-- Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
-- Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour. (https://chamainteligente.com/work/toraya-lisboa)
-- aimade.games: An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it. (https://chamainteligente.com/work/aimade-games)
-- ShopIntake: Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It's our own product. (https://chamainteligente.com/work/shopintake)
-- A metal stamping shop in Toronto: An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets. (https://chamainteligente.com/work/metal-stamping-shop)
-- View the Place: You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product. (https://chamainteligente.com/work/view-the-place)
-- keeoss-u: People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product. (https://chamainteligente.com/work/keeoss-u)
-- VSF Lead Automation Command Center: Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call. (https://chamainteligente.com/work/vsf-lead-automation)
-- Alves Teamwear: Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place. (https://chamainteligente.com/work/alves-teamwear)
-- Battle of Mogadishu: A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free. (https://chamainteligente.com/work/battle-of-mogadishu)
-- Our first website: The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was. (https://chamainteligente.com/work/first-website)
-
-## Have an idea? We'll build it with you, as a partner or co-founder.
-
-We build our own products too, so we know the road from an idea to something people use.
 
 ---
 
@@ -504,7 +462,7 @@ You forward the email your customer sent, upload the PDF or take a photo of it o
 
 An 88-person metal stamping shop in Toronto runs on software we built for it. When they need something changed, they say so in a sentence, and it's usually live within the hour.
 
-How we work as your engineering department: https://chamainteligente.com/engineering-department
+How we work: https://chamainteligente.com/how-we-work
 
 - The shop: 88 people, in Toronto
 - It replaced: Their old system, a second app and four spreadsheets

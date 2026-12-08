@@ -93,14 +93,15 @@ export const WARM = `opacity:${c(0.62, 0.7)}`;
 // .fig.r box around it reads --u, so its whole subtree restyles every frame
 // its world is on screen. A business is drawn from nothing only where it
 // first appears on a page. outline: false leaves out the halo, the boundary
-// and the ticks (a business before it has its software).
+// and the ticks (a business before it has its software); ticked: false leaves
+// out only the ticks.
 // grows: { shapes, body, fit } is a business that changes shape: shapes are
 // lists of radii (as BUSINESS), and body and fit are the [p, i] keys of the
 // business and of its boundary (kit.morph). The boundary's keys come first,
 // so the software makes room before the business grows into it, and the
 // business never crosses its boundary. The layers that change carry data-p
 // even on a drawn protagonist. Each layer is one leaf element.
-export function subject({ R, radii = BUSINESS, at = [0, 0], fit = FIT_GAP * R, st = {}, owned = false, warm = null, drawn = false, outline = true, grows = null }) {
+export function subject({ R, radii = BUSINESS, at = [0, 0], fit = FIT_GAP * R, st = {}, owned = false, warm = null, drawn = false, outline = true, ticked = true, grows = null }) {
   const sets = grows ? grows.shapes.map((r) => shape(R, r)) : [shape(R, radii)];
   const tick = (pts) => ticks(pts, fit, fit + TICK * R);
   const ds = { body: sets.map((p) => blob(p)), fit: sets.map((p) => blob(offset(p, fit))), ticks: sets.map(tick) };
@@ -119,7 +120,7 @@ export function subject({ R, radii = BUSINESS, at = [0, 0], fit = FIT_GAP * R, s
     <path class="fx-ink"${P(st.ink || DRAW)} pathLength="1"${body}/>
     ${outline ? `<path class="fx-halo"${P(st.halo || st.fit || FIT)} pathLength="1"${edge}/>
     <path class="fx-fit"${P(st.fit || FIT)} pathLength="1"${edge}/>
-    <path class="fx-ticks"${P(st.ticks || TICKS)}${D("ticks", grows?.fit)}/>` : ""}
+    ${ticked ? `<path class="fx-ticks"${P(st.ticks || TICKS)}${D("ticks", grows?.fit)}/>` : ""}` : ""}
   </g>`;
 }
 

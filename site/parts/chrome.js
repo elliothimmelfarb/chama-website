@@ -168,10 +168,11 @@ export function talkField({ id } = {}) {
 
 // The closing block of every page. An offer page passes its group on /work
 // as \`work\`, so the page points to what we have made of that kind.
-export function talkClose(line, { work } = {}) {
+export function talkClose(line, { work, note } = {}) {
   return html`<section class="talk-close" aria-label="${c.talk.button}">
   ${line ? html`<p class="talk-close-line">${line}</p>` : ""}
   ${talkField()}
+  ${note ? html`<p class="talk-close-note">${note}</p>` : ""}
   ${work ? html`<a class="more talk-close-work" href="/work">${c.workLink}${ARROW}</a>` : ""}
 </section>`;
 }

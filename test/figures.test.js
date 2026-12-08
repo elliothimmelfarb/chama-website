@@ -283,7 +283,7 @@ test("on the built pages a business only grows into room its boundary has alread
   let found = 0;
   for (const { file } of PAGES) {
     const html = read(file);
-    for (const g of html.matchAll(/<path class="fx-body[^"]*" data-p[^>]*data-morph[\s\S]*?<path class="fx-ticks"[^>]*>/g)) {
+    for (const g of html.matchAll(/<path class="fx-body[^"]*" data-p[^>]*data-morph[\s\S]*?<path class="fx-fit"[^>]*>/g)) {
       const body = morphOf(g[0], "fx-ink"), fit = morphOf(g[0], "fx-fit");
       assert.ok(body && fit, `${file}: a business that changes has a boundary that changes`);
       found++;
@@ -297,5 +297,5 @@ test("on the built pages a business only grows into room its boundary has alread
       }
     }
   }
-  assert.ok(found >= 2, `found the businesses that grow (${found}): the first picture and the loop on /engineering-department`);
+  assert.ok(found >= 1, `found the businesses that grow (${found}): the loop on /how-we-work`);
 });

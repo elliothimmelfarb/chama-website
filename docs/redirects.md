@@ -8,6 +8,10 @@
 
 `/build` and `/build.html` redirect to `/work` with a temporary 307 since 2026-12-05, when the page was folded into /work, so the change can still be rolled back. Once it is settled, make both permanent. `lib/site-pages.js` keeps `/build` with `live: false`, so the agent never links it.
 
+## /engineering-department
+
+`/engineering-department` and `/engineering-department.html` redirect to `/how-we-work` with a temporary 307 since 2026-12-08, when the page was replaced, so the change can still be rolled back. Once it is settled, make both permanent. `lib/site-pages.js` keeps `/engineering-department` with `live: false`, so the agent never links it. `test/how-we-work.test.js` holds the redirect.
+
 ## The Hearth
 
 The Hearth is its own product, in the private repo `chama-hearth` (`../chama-hearth`), served by its own Vercel project at https://hearth.chamainteligente.com, which has its own front page. This site holds none of it. The Members links in the header, menu and footer, the Hearth section on `/coaching` and the Hearth's line on `/work` all go straight to https://hearth.chamainteligente.com/.
