@@ -10,8 +10,9 @@ const sw = (cls, w) => `
 
 const STYLE = raw(`<style>
 .hw-eyebrow { margin: 0 0 var(--s4); font-size: var(--t-small); font-weight: 600; color: var(--accent-text); }
-.hw-first h1 { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.5rem); }
-.hw-first .lead { margin-top: var(--s4); max-width: 30ch; }
+.hw-first h1 { font-size: clamp(2.875rem, 1.6rem + 4.6vw, 4.5rem); }
+.hw-first .lead { margin-top: var(--s4); max-width: 34ch; }
+.hw-first .lead + .lead { margin-top: var(--s2); }
 .hw-first .talk-field { margin-top: var(--s6); }
 .world.hw-first > .pin > .frame { padding-top: calc(var(--head) + var(--s8)); padding-bottom: var(--s8); }
 
@@ -89,7 +90,7 @@ export function render(p) {
     <div class="words">
       <p class="hw-eyebrow">${t.eyebrow}</p>
       <h1>${t.h1[0]}<br> ${t.h1[1]}</h1>
-      <p class="lead">${t.lead}</p>
+      ${t.lead.map((line) => html`<p class="lead">${line}</p>`)}
       ${talkField({ id: "ask-how" })}
     </div>
     <div class="fig" style="--ar:${+(LOOP_VIEW[2] / LOOP_VIEW[3]).toFixed(4)}">${loop(t.loop)}</div>
@@ -121,7 +122,7 @@ export function render(p) {
 export function text() {
   return [
     `# ${t.h1.join(" ")}`,
-    t.lead,
+    ...t.lead,
     `${t.loop.stations.join(". ")}.`,
     `## ${t.goes.h2}`,
     ...t.goes.steps.map((s, i) => `${i + 1}. ${s.h3} ${s.p}`),

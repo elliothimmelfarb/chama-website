@@ -114,19 +114,21 @@ We build our own products too, so we know the road from an idea to something peo
 
 # Tell us what you need. It gets built.
 
-We build the software your team runs on, shaped around how you already work. There are two of us, and you talk to us directly.
+We build your business its own software, to take over from the spreadsheets and the industry software your team puts up with.
+
+There are two of us, and you work with us directly.
 
 Tell us. It gets built. You use it. What's next.
 
 ## What happens after you get in touch
 
-1. A conversation about how you work. Tell us how the business runs and send what you already have: screenshots, spreadsheets, the PDFs you print. We come back with a setup fee and a fixed monthly fee.
+1. First, we talk about how the business really runs. Show us what you use today, the spreadsheets, the screenshots, the PDFs you print, and tell us what drives you mad about it. Then we quote a setup fee and a fixed monthly fee.
 
-2. A first version within days. Your team tries it on their own work while the old system keeps running.
+2. Within days, your team has a first version to try. The old system keeps running alongside it, so nothing is at risk while they try it.
 
-3. You switch off the old system when you're ready. You pay the setup fee on that day, not before.
+3. When it's better than what you had, you switch the old one off. You pay the setup fee that day, and not before.
 
-4. Then a change takes a sentence. Press the feedback button on any page and say what you need, like "let me download this to Excel". Most changes are live in under an hour.
+4. From then on, tell us what isn't right. Say what you need or what's bugging you, from the feedback button on any page, and we take it from there. Most changes are live in under an hour.
 
 ## Questions owners ask
 
@@ -136,11 +138,11 @@ You own the code and the data, so you're never locked in. And Elliot always name
 
 ### How much of my time does it take?
 
-A few conversations at the start, so we understand how you work. After that, a sentence whenever something gets in your way.
+A few conversations at the start, so we understand how the business works. After that, it's up to you: get in touch whenever something isn't right.
 
 ### Will it work with what we already use?
 
-Yes. It connects to the tools you keep, like QuickBooks, and takes over what lives in your spreadsheets today.
+Yes. It connects to the tools you want to keep, like QuickBooks, and replaces the spreadsheets and the software you'd rather not use.
 
 ### Who checks the AI's work?
 
