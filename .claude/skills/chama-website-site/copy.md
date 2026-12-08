@@ -30,3 +30,10 @@ His reactions while the grid was designed (2026-12-02):
 - A live floor screenshot where presses sat in the wrong places "look really bad". The good one used the layout the shop saved in production, drawn on demo data.
 - Springlar came off /work because nothing was built for them; they're a coaching client.
 - "Alves Limited Group" is the client. The thing we built is the VSF lead automation command center, its real name.
+
+When he refreshed the screenshots (2026-12-08):
+- He chose from a published page of options per project, current picture first, and asked to keep the runners-up he liked as extra screens on the case page. That is what `shots` in a case file is for.
+- The first Hearth shots were of the old app at the repo root, not v3, and he spotted it at once. Hearth v3 shots came from a v3 local seed with a made-up client (Marta Silva) for the individual side, and from the public Larkhaven demo at demo.hearth.chamainteligente.com for organizations, whose thin demo bar stays in the shot.
+- The Hearth became two cases, for individuals (`the-hearth`, so its LinkedIn link kept working) and for organizations (`the-hearth-for-organizations`).
+- aimade.games' unfiltered lists show other makers' games built on someone else's franchise (a Halo 3 thumbnail, a Strikers 1945 remake). The arcade's main picture is the list filtered to Arcade, `/games?category=arcade`, which shows only originals.
+- LinkedIn keeps the old preview of a page it has seen until the page is re-inspected in its Post Inspector, even with a new og:image filename.

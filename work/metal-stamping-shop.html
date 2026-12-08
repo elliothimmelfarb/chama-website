@@ -34,14 +34,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chama Inteligente">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://chamainteligente.com/assets/work/cases/metal-stamping-shop-og-2026-12-04.png">
+  <meta property="og:image" content="https://chamainteligente.com/assets/work/cases/metal-stamping-shop-og-2026-12-08.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A metal stamping shop in Toronto. Chama Inteligente.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A metal stamping shop in Toronto | Chama Inteligente">
   <meta name="twitter:description" content="An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets.">
-  <meta name="twitter:image" content="https://chamainteligente.com/assets/work/cases/metal-stamping-shop-og-2026-12-04.png">
+  <meta name="twitter:image" content="https://chamainteligente.com/assets/work/cases/metal-stamping-shop-og-2026-12-08.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://chamainteligente.com/#organization","name":"Chama Inteligente","alternateName":"Chama","legalName":"Chama Inteligente, Lda.","url":"https://chamainteligente.com/","logo":"https://chamainteligente.com/apple-touch-icon.png","image":"https://chamainteligente.com/og-2026-11-17.png","email":"info@chamainteligente.com","address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"},"areaServed":"Worldwide","founder":{"@type":"Person","name":"Elliot Himmelfarb"}},{"@type":"WebSite","@id":"https://chamainteligente.com/#website","url":"https://chamainteligente.com/","name":"Chama Inteligente","publisher":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://chamainteligente.com/work/metal-stamping-shop#webpage","url":"https://chamainteligente.com/work/metal-stamping-shop","name":"A metal stamping shop in Toronto | Chama Inteligente","description":"An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets.","isPartOf":{"@id":"https://chamainteligente.com/#website"},"about":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"}]}</script>
 </head>
 <body data-page="work-metal-stamping-shop">
@@ -143,6 +143,9 @@
 .lc-dot { fill: var(--accent); }
 .lc-axis { fill: var(--fg-2); font-size: 13px; }
 .lc-value { fill: var(--fg); font-size: 14px; font-weight: 600; }
+.cs-shots { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s6) var(--s5); }
+.cs-shots figure { margin: 0; display: grid; gap: var(--s3); }
+.cs-shots figcaption { font-size: var(--t-small); color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
 .cs-next { margin-top: var(--s9, calc(var(--s8) * 1.5)); padding-top: var(--s6); border-top: 1px solid var(--line); }
 .cs-next-label { margin: 0; font-size: var(--t-small); color: var(--fg-2); }
 .cs-next a { margin-top: var(--s4); display: grid; gap: var(--s5); text-decoration: none; color: inherit; }
@@ -154,6 +157,8 @@
   .cs-next a:hover .arr { translate: 4px 0; }
 }
 @media (min-width: 760px) {
+  .cs-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-shots[data-odd] > :first-child { grid-column: 1 / -1; }
   .cs-facts { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
   .cs-next a { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: center; }
 }
@@ -186,6 +191,7 @@
     <dl class="cs-facts" style="--n: 4"><div><dt>The shop</dt><dd>88 people, in Toronto</dd></div><div><dt>It replaced</dt><dd>Their old system, a second app and four spreadsheets</dd></div><div><dt>First version</dt><dd>Built on the first day</dd></div><div><dt>A change</dt><dd>Median 30 minutes from request to live</dd></div></dl>
     <div class="cs-body">
       
+      
       <section class="cs-sec" aria-labelledby="cs-0">
   <h2 id="cs-0">What was in the way</h2>
   <div class="cs-text">
@@ -217,7 +223,13 @@
     <p>This is everything it does today.</p>
     <ul><li><em>Customer POs.</em> Purchase orders come in by email, or a morning&#39;s PDFs are dropped in at once, and the app reads every line so nobody types them. A PDF it can&#39;t read waits for a person, with the file beside it. Each line shows the date the customer wants, the date the shop promised, and whether the stock on hand covers it. A revised PO updates the lines it changes.</li><li><em>Work orders.</em> The work order list is the press schedule, in priority order, with when each one should finish and which are late. A work order is raised from the open PO lines it will fill, for only as many pieces as the coil on hand covers, and prints its traveler with a QR code. An operation such as degreasing can go out to a vendor.</li><li><em>The floor.</em> An operator scans the traveler on a tablet, picks their name, and presses Start setup, Start running and Stop. They report good pieces, scrap with its reason, downtime, and pieces put on hold, counted by skid or box if that&#39;s easier. Rework and packaging on finished stock are recorded without a work order.</li><li><em>Health and safety.</em> Each operator checks their machine before they start and leaves a note at the end of the day. A safety problem shows on the machine until someone deals with it.</li><li><em>Production.</em> The daily production report is on screen, with pieces per hour, machine and labour time, and setup on its own line. A 3D model of the shop, made for a TV in the office, shows which machines are running, which have a safety problem, and which run looks like it was left open.</li><li><em>Parts and material.</em> Each part has one page with its prices, bill of material, die, routing, stock and the steel cost of one piece. Each coil shows what&#39;s on hand, allocated, on order and short. Any part can be followed end to end, from the PO to the floor, the truck, the customer&#39;s warehouse and the invoice.</li><li><em>Purchasing.</em> Supplier POs are written, issued, printed and received in the app, for coil or for finished parts, with rejected quantities and split deliveries. A shortages list says what to order. Receiving a delivery creates its bill in QuickBooks, and what&#39;s been paid comes back.</li><li><em>Shipping.</em> The app proposes tomorrow&#39;s load from the PO lines that are due, oldest first, and never more than the shop has in stock. It prints the packing slip and the consignment invoice, fills in the advance shipping notice, and keeps track of what&#39;s still in transit.</li><li><em>Consignment and invoicing.</em> Some customers keep the shop&#39;s parts in their own warehouse and pay for them as they use them. The app shows the shop&#39;s count of that stock next to the customer&#39;s count for the same day, and makes the monthly inventory report. When a customer reports what it used, those invoices come in from its supplier portal through a browser extension and go to QuickBooks.</li><li><em>Every day.</em> The dashboard opens on what&#39;s waiting on you, with the button that clears it. A morning email goes out at 6:30 on weekdays, and another while anything is overdue. There are 14 reports, each as a PDF and a spreadsheet, a search box that finds any record, and each person sees only what their job needs.</li><li><em>Keeping it safe.</em> Every change anyone makes is logged with who made it. The database is backed up every night, and each backup is restored and checked before it&#39;s kept. We review its security and fix what we find.</li><li><em>Feedback.</em> The feedback button is on every page and takes a picture you can mark up. Answers come by email, and a What&#39;s new page lists every change.</li></ul>
   </div>
-</section>
+</section><ul class="cs-shots" data-odd><li><figure>
+  <div class="plate">
+  <div class="plate-lap"><div class="plate-screen"><img src="/assets/work/cases/metal-stamping-shop-dashboard-desk-1080.webp" srcset="/assets/work/cases/metal-stamping-shop-dashboard-desk-640.webp 640w, /assets/work/cases/metal-stamping-shop-dashboard-desk-1080.webp 1080w" sizes="(min-width: 1500px) 1000px, 68vw" alt="A metal stamping shop in Toronto on a laptop" width="1080" height="675" decoding="async" loading="lazy"></div><div class="plate-base"></div></div>
+  <div class="plate-ph"><img src="/assets/work/cases/metal-stamping-shop-dashboard-phone.webp" alt="A metal stamping shop in Toronto on a phone" width="390" height="780" decoding="async" loading="lazy"></div>
+</div>
+  <figcaption>The dashboard: what&#39;s waiting on someone, runs on the floor, and safety problems.</figcaption>
+</figure></li></ul>
     </div>
     <nav class="cs-next" aria-label="Next case study">
       <p class="cs-next-label">Next case study</p>

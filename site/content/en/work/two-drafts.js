@@ -12,6 +12,11 @@ export default {
     { k: "Changes", v: "Unlimited, usually live within the hour" },
     { k: "Ownership", v: "The site and its code are yours" },
   ],
+  shotsAfter: 2,
+  shots: [
+    { file: "ab", caption: "Toraya's two drafts with the circles and notes they left on each, and the site they got." },
+    { file: "okafor", caption: "A sample site Two Drafts made for an invented business, a family garage in Hamilton." },
+  ],
   sections: [
     {
       h2: "Where it came from",

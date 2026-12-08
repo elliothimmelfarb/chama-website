@@ -220,7 +220,8 @@ Fast, clear, and set up for search from the first day.
 
 The tools a team runs on, shaped around how it already works.
 
-- The Hearth: People and companies are coached here in using AI well. What each session teaches stays in the Hearth, so they keep using it between sessions. It's our own product. (https://chamainteligente.com/work/the-hearth)
+- The Hearth for individuals: People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
+- The Hearth for organizations: What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product. (https://chamainteligente.com/work/the-hearth-for-organizations)
 - Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
 - Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour. (https://chamainteligente.com/work/toraya-lisboa)
 - aimade.games: An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it. (https://chamainteligente.com/work/aimade-games)
@@ -239,24 +240,49 @@ We build our own products too, so we know the road from an idea to something peo
 
 ---
 
-## The Hearth (https://chamainteligente.com/work/the-hearth)
+## The Hearth for individuals (https://chamainteligente.com/work/the-hearth)
 
-# The Hearth
+# The Hearth for individuals
 
-It started as the place where our coaching clients book sessions and keep what each one taught them. Now it also helps whole companies get better at AI together.
+Our private coaching clients book their sessions here, get a record of each one, and keep what it taught them between sessions.
 
-Visit the Hearth: https://hearth.chamainteligente.com
+See the Hearth for individuals: https://hearth.chamainteligente.com/for-you
 
-- For: Individuals and companies
+- For: People coached one to one
 - Works with: The AI assistant you already use
 - Coaching clients: Since September 2026
-- Companies: Since December 2026
+- Paying: An invoice after your sessions
 
 ## Where it started
 
 Elliot coaches people one to one on using AI in their work. He needed a way for clients to book time on his calendar, get the summary of each session back, and keep track of what they'd agreed to try before the next one. He also wanted them to be able to hand what they talked about to their own AI, so it could help them remember it and act on it.
 
 So we built the Hearth for that. Clients book a time that suits them, and after each session they get a record of it: what we covered, what they decided, and a list of things to try, with the prompts ready to copy. Their AI can connect to the Hearth and read it all. Later we added billing, so clients get an invoice by email and pay it by card without leaving the Hearth. Clients have thanked us for it more than once.
+
+## How we built it
+
+We built the Hearth for our own coaching clients first. In December we rebuilt it alongside the version for companies, and today both run as one product. A person can have private coaching, a seat at their company, or both, on one account, and their company never sees their private sessions.
+
+The Hearth's page for individuals shows a sample record from a made-up client's session, so you can see what you'd get after yours.
+
+Screenshot: Her sessions: the next one, a calendar to book the one after, and the record of each one before.
+Screenshot: The record of a session, written for her after the call.
+Screenshot: The coach's side: who's coming up this week, who's ready to invoice, and notes clients left on their lists.
+
+---
+
+## The Hearth for organizations (https://chamainteligente.com/work/the-hearth-for-organizations)
+
+# The Hearth for organizations
+
+It takes AI at work from singleplayer to multiplayer. What one person works out with their assistant becomes something everyone at the company can use.
+
+See the Hearth for organizations: https://hearth.chamainteligente.com/for-companies
+
+- For: Companies and their teams
+- Works with: The AI assistant your people already use
+- Companies: Since December 2026
+- Try it: A made-up company you can look around
 
 ## What companies were missing
 
@@ -281,7 +307,12 @@ The Hearth for companies makes it multiplayer. It keeps whatever people choose t
 
 We built the Hearth for our own coaching clients first, then built the company version alongside it. Today both run as one product, and a person can have private coaching, a seat at their company, or both, on one account. Their company never sees their private sessions.
 
-Before we opened it to companies, an automated test used every screen as each kind of person, on a phone and on a laptop, and we fixed what it found. From the Hearth's front page you can look around a made-up company and see it for yourself.
+Before we opened it to companies, an automated test used every screen as each kind of person, on a phone and on a laptop, and we fixed what it found. From the Hearth's page for organizations you can look around a made-up company and see it for yourself.
+
+Screenshot: The company's memory: a coworker's playbook up front, and what other people just shared.
+Screenshot: The same memory as a map, with every playbook and story linked by what it's about.
+Screenshot: The leadership team as a fire, with each person as an ember around it.
+Screenshot: Sessions with the coach: who's coming to the next one, and how many sessions the company has left.
 
 ---
 
@@ -324,6 +355,9 @@ The site is written so Google and AI assistants can read every fact about your b
 ## How we built it
 
 Like most of what we make, it started with a conversation. We talked to Claude, the AI we build with, for about ten minutes about everything Two Drafts needed to do and be, set it to work overnight, and Claude built the first version. We've been refining it since.
+
+Screenshot: Toraya's two drafts with the circles and notes they left on each, and the site they got.
+Screenshot: A sample site Two Drafts made for an invented business, a family garage in Hamilton.
 
 ---
 
@@ -410,6 +444,9 @@ Elliot talked to Claude, the AI we build with, for about ten minutes about what 
 That was the first time we built card payments with Stripe, and our other products now use them too. Players and makers have kept finding the arcade on their own, and it now holds over 200 games.
 
 Next we want anyone to be able to remix a game by asking Claude for the changes they'd like.
+
+Screenshot: A game's page: One More Lane, with its play button and votes.
+Screenshot: The arcade's front page.
 
 ---
 
@@ -502,6 +539,8 @@ This is everything it does today.
 - Every day. The dashboard opens on what's waiting on you, with the button that clears it. A morning email goes out at 6:30 on weekdays, and another while anything is overdue. There are 14 reports, each as a PDF and a spreadsheet, a search box that finds any record, and each person sees only what their job needs.
 - Keeping it safe. Every change anyone makes is logged with who made it. The database is backed up every night, and each backup is restored and checked before it's kept. We review its security and fix what we find.
 - Feedback. The feedback button is on every page and takes a picture you can mark up. Answers come by email, and a What's new page lists every change.
+
+Screenshot: The dashboard: what's waiting on someone, runs on the floor, and safety problems.
 
 Finished pieces reported in the app each week: Finished pieces the floor reported in the app, by week, from 2026-10-05 to 2026-11-29, leaving out reports that were later corrected. 2026-10-05 42701, 2026-10-12 473407, 2026-10-19 766666, 2026-10-26 525189, 2026-11-02 807634, 2026-11-09 536529, 2026-11-16 578960, 2026-11-23 443638
 

@@ -41,6 +41,9 @@ ${TAG_STYLE}
 .lc-dot { fill: var(--accent); }
 .lc-axis { fill: var(--fg-2); font-size: 13px; }
 .lc-value { fill: var(--fg); font-size: 14px; font-weight: 600; }
+.cs-shots { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s6) var(--s5); }
+.cs-shots figure { margin: 0; display: grid; gap: var(--s3); }
+.cs-shots figcaption { font-size: var(--t-small); color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
 .cs-next { margin-top: var(--s9, calc(var(--s8) * 1.5)); padding-top: var(--s6); border-top: 1px solid var(--line); }
 .cs-next-label { margin: 0; font-size: var(--t-small); color: var(--fg-2); }
 .cs-next a { margin-top: var(--s4); display: grid; gap: var(--s5); text-decoration: none; color: inherit; }
@@ -52,6 +55,8 @@ ${TAG_STYLE}
   .cs-next a:hover .arr { translate: 4px 0; }
 }
 @media (min-width: 760px) {
+  .cs-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-shots[data-odd] > :first-child { grid-column: 1 / -1; }
   .cs-facts { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
   .cs-next a { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: center; }
 }
@@ -85,12 +90,18 @@ const chart = (c) => html`<figure class="cs-chart">
   <figcaption>${c.caption}</figcaption>
 </figure>`;
 
+const shots = (c) => html`<ul class="cs-shots"${c.shots.length % 2 ? raw(" data-odd") : ""}>${c.shots.map((s, n) => html`<li><figure>
+  ${plate(`${c.slug}-${s.file}`, { sizes: c.shots.length % 2 && n === 0 ? "(min-width: 1500px) 1000px, 68vw" : "(min-width: 760px) 34vw, 90vw", alt: { laptop: t.onLaptop(c.name), phone: t.onPhone(c.name) } })}
+  <figcaption>${s.caption}</figcaption>
+</figure></li>`)}</ul>`;
+
 export function render(p) {
   const c = caseBySlug(p.case);
   const i = CASES.indexOf(c);
   const next = CASES[(i + 1) % CASES.length];
   const meta = { title: `${c.name} | Chama Inteligente`, description: c.card.replace(/\*|\[|\]\([^)]*\)/g, ""), ogAlt: `${c.name}. Chama Inteligente.` };
   const chartAfter = c.chart ? Math.min(c.chart.after ?? c.sections.length, c.sections.length) : -1;
+  const shotsAfter = c.shots ? Math.min(c.shotsAfter ?? 1, c.sections.length) : -1;
   const main = html`${STYLE}
 <article class="world cs" data-world="paper" data-pin="off" data-fill>
   <div class="wrap">
@@ -105,7 +116,8 @@ export function render(p) {
     ${c.facts && c.facts.length ? html`<dl class="cs-facts" style="--n: ${String(c.facts.length)}">${c.facts.map((f) => html`<div><dt>${f.k}</dt><dd>${inline(f.v)}</dd></div>`)}</dl>` : ""}
     <div class="cs-body">
       ${chartAfter === 0 ? chart(c.chart) : ""}
-      ${c.sections.map((s, n) => html`${section(s, n)}${n + 1 === chartAfter ? chart(c.chart) : ""}`)}
+      ${shotsAfter === 0 ? shots(c) : ""}
+      ${c.sections.map((s, n) => html`${section(s, n)}${n + 1 === chartAfter ? chart(c.chart) : ""}${n + 1 === shotsAfter ? shots(c) : ""}`)}
     </div>
     <nav class="cs-next" aria-label="${t.next}">
       <p class="cs-next-label">${t.next}</p>
@@ -128,6 +140,7 @@ export function text(p) {
     c.link ? `${c.link.label}: ${external(c.link.href) ? c.link.href : SITE.origin + c.link.href}` : "",
     (c.facts || []).map((f) => `- ${f.k}: ${plain(f.v)}`).join("\n"),
     ...c.sections.map((s) => [`## ${s.h2}`, ...(s.body || []).map(plain), (s.list || []).map((l) => `- ${plain(l)}`).join("\n")].filter(Boolean).join("\n\n")),
+    c.shots ? c.shots.map((s) => `Screenshot: ${s.caption}`).join("\n") : "",
     c.chart ? `${c.chart.title}: ${c.chart.caption} ${c.chart.points.map((pt) => `${pt.x} ${pt.y}`).join(", ")}` : "",
   ]
     .filter(Boolean)

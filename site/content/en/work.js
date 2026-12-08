@@ -1,4 +1,5 @@
 import theHearth from "./work/the-hearth.js";
+import theHearthForOrganizations from "./work/the-hearth-for-organizations.js";
 import twoDrafts from "./work/two-drafts.js";
 import torayaLisboa from "./work/toraya-lisboa.js";
 import aimadeGames from "./work/aimade-games.js";
@@ -40,6 +41,7 @@ export const caseCopy = {
 
 export const CASES = [
   theHearth,
+  theHearthForOrganizations,
   twoDrafts,
   torayaLisboa,
   aimadeGames,
