@@ -21,7 +21,7 @@ function at(style, prop, p) {
 const moving = [...FIGURE.matchAll(/<(\w+) class="([^"]+)" data-p[^>]*style="([^"]*)"/g)].map(([, tag, cls, style]) => ({ tag, cls, style: style.replace(/&#39;/g, "'") }));
 
 test("the headline says it gets built, and the page has one loop drawing", () => {
-  assert.match(MAIN, /<h1><span>Tell us what you need\.<\/span> <span>It gets built\.<\/span> <\/h1>/);
+  assert.match(MAIN, /<h1>Tell us what you need\.<br> It gets built\.<\/h1>/);
   assert.equal((MAIN.match(/class="fx-svg loop-svg"/g) || []).length, 1);
   assert.equal((MAIN.match(/<svg class="fx-svg/g) || []).length, 1, "no other drawing");
 });

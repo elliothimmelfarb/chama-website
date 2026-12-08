@@ -11,7 +11,6 @@ const sw = (cls, w) => `
 const STYLE = raw(`<style>
 .hw-eyebrow { margin: 0 0 var(--s4); font-size: var(--t-small); font-weight: 600; color: var(--accent-text); }
 .hw-first h1 { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.5rem); }
-.hw-first h1 > span { display: block; }
 .hw-first .lead { margin-top: var(--s4); max-width: 30ch; }
 .hw-first .talk-field { margin-top: var(--s6); }
 .world.hw-first > .pin > .frame { padding-top: calc(var(--head) + var(--s8)); padding-bottom: var(--s8); }
@@ -89,7 +88,7 @@ export function render(p) {
   <div class="pin"><div class="frame">
     <div class="words">
       <p class="hw-eyebrow">${t.eyebrow}</p>
-      <h1>${t.h1.map((line) => html`<span>${line}</span> `)}</h1>
+      <h1>${t.h1[0]}<br> ${t.h1[1]}</h1>
       <p class="lead">${t.lead}</p>
       ${talkField({ id: "ask-how" })}
     </div>
