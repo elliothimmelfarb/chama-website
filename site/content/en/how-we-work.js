@@ -24,7 +24,7 @@ export const how = {
       },
       { h3: "Within days, your team has a first version to try.", p: "The old system keeps running alongside it, so nothing is at risk while they try it." },
       { h3: "When it's better than what you had, you switch the old one off.", p: "You pay the setup fee that day, and not before.", fee: "Setup fee" },
-      { h3: "From then on, tell us what could be better.", p: "Say what could work better or what you need next, from the feedback button on any page, and we take it from there. Most changes are live in under an hour.", fee: "Monthly fee" },
+      { h3: "From then on, get in touch whenever something could be better or you need something new.", p: "Use the feedback button on any page, and we take it from there. Most changes are live in under an hour.", fee: "Monthly fee" },
     ],
   },
 
