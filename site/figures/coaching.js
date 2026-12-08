@@ -4,14 +4,12 @@
 // JavaScript, low motion, one column, print). Their paint lives in
 // site/pages/coaching.js, beside the frames they sit in.
 import { html, raw } from "../html.js";
-import { n, c, ss, out, poly, place } from "./kit.js";
+import { n, place } from "./kit.js";
 
 const svg = (cls, vb, body) => `<svg class="fx-svg ${cls}" viewBox="${vb.join(" ")}" aria-hidden="true" focusable="false">${body}</svg>`;
 // an HTML label on its part; one that reads --p carries data-p
 const lb = (vb, text, [x, y], style = "", cls = "") =>
   html`<span class="fx-lb${cls ? " " + cls : ""}"${raw(/--p/.test(style) ? " data-p" : "")} style="${place(vb, x, y)}${style ? ";" + style : ""}" aria-hidden="true">${text}</span>`;
-const lit = (id) => `<radialGradient id="${id}" cx="0.36" cy="0.3" r="0.85"><stop offset="0" class="fx-s-light"/><stop offset="0.75" class="fx-s-body"/></radialGradient>`;
-const shade = (id) => `<radialGradient id="${id}"><stop offset="0" class="fx-s-shadow"/><stop offset="1" class="fx-s-clear"/></radialGradient>`;
 
 // The mark's spark (assets/favicon.svg), the flame.
 const SPARK = "M45.04 27.44C48.27 24.22 51.63 24.75 56.33 24.49C54.78 26.84 54.38 28.85 54.18 30.67C55.19 30.46 56.13 30.06 57 29.32C56.46 31.88 55.66 34.16 53.91 35.91C51.16 38.66 47.33 38.73 44.91 36.31C42.49 33.89 42.22 30.26 45.04 27.44Z";
@@ -79,95 +77,5 @@ const GROUPS = [
 ];
 export const whoGlyph = (i) => raw(`<svg class="wf" viewBox="0 0 40 40" aria-hidden="true" focusable="false">${GROUPS[i]}</svg>`);
 
-// ---- C3. Thinking effort, then and now -------------------------------------
-// Two grooves with four notches each. On the older models the ink knob sits
-// at extra high; on the current ones the ember knob leaves a ghost there and
-// slides down to medium, where it lands and the level lights.
-const EV = [0, 0, 560, 372];
-const LEVEL_X = [100, 220, 340, 460];
-const ROWS = [104, 282];
-const KNOB = 15;
-function groove(y) {
-  const notch = LEVEL_X.map((x) => `M${x} ${y + 9}V${y + 17}`).join("");
-  return `<rect class="ef-groove" x="40" y="${y - 4}" width="480" height="8" rx="4"/><path class="ef-notch" d="${notch}"/>`;
-}
-export function effortFigure({ alt, rows, levels }) {
-  // whole by 0.56: on a phone the figure sits under the words and leaves
-  // first, at about 0.7 of the hold
-  const [then, now] = ROWS, from = LEVEL_X[3], to = LEVEL_X[1], go = -(from - to), move = [0.12, 0.44], land = 0.44;
-  const slide = `translate:calc(${go}px * ${ss(...move)}) 0`;
-  const body = `<defs>${shade("ef-floor")}</defs>
-  ${groove(then)}${groove(now)}
-  <ellipse class="fx-floor" fill="url(#ef-floor)" cx="${from}" cy="${then + 19}" rx="17" ry="4"/>
-  <circle class="ef-knob" cx="${from}" cy="${then}" r="${KNOB}"/>
-  <circle class="ef-ghost" data-p cx="${from}" cy="${now}" r="${KNOB}" style="opacity:${c(0.16, 0.24)}"/>
-  <ellipse class="fx-floor" data-p fill="url(#ef-floor)" cx="${from}" cy="${now + 19}" rx="17" ry="4" style="${slide}"/>
-  <circle class="fx-mk ef-now" data-p cx="${from}" cy="${now}" r="${KNOB}" style="${slide};transform-box:fill-box;transform-origin:center;scale:calc(1 + 0.14 * ${c(land - 0.06, land)} - 0.14 * ${out(land, land + 0.1)})"/>`;
-  const names = rows.map((r, i) => lb(EV, r, [40, ROWS[i] - 42], "--tx:0", "is-live"));
-  const scale = ROWS.flatMap((y) => levels.map((l, k) => lb(EV, l, [LEVEL_X[k], y + 36])));
-  return html`<figure class="fx ef" role="img" aria-label="${alt}">
-  ${raw(svg("ef-svg", EV, body))}
-  ${names}${scale}
-  ${lb(EV, levels[1], [to, now + 36], `opacity:calc(0.01 + 0.99 * ${c(land, land + 0.06)})`, "is-hot")}
-</figure>`;
-}
-
-// ---- C4. AI enablement: three layers, enablement on top -----------------
-// Policy, structure and enablement as slabs seen from above, each with a lit
-// top and two shaded sides, on one floor shadow; the top one is ember and
-// warm. Still: its world scrolls.
-const NV = [0, 0, 520, 340];
-const SLAB = { x: 196, w: 156, d: 42, t: 16 };
-function slab(y, hot) {
-  const { x, w, d, t } = SLAB;
-  const top = poly([[x - w, y], [x, y - d], [x + w, y], [x, y + d]]);
-  const left = poly([[x - w, y], [x, y + d], [x, y + d + t], [x - w, y + t]]);
-  const right = poly([[x, y + d], [x + w, y], [x + w, y + t], [x, y + d + t]]);
-  const k = hot ? " en-hot" : "";
-  return `<path class="en-side${k}" d="${left}"/><path class="en-side en-side-r${k}" d="${right}"/><path class="en-top${k}" fill="url(#${hot ? "en-warm" : "en-lit"})" d="${top}"/>`;
-}
-export function enablementFigure({ layers }) {
-  const ys = [244, 160, 76];
-  const body = `<defs>${lit("en-lit")}<radialGradient id="en-warm" cx="0.36" cy="0.3" r="0.85"><stop offset="0" class="fx-s-light"/><stop offset="0.75" class="fx-s-owned"/></radialGradient>${shade("en-floor")}</defs>
-  <ellipse class="fx-floor" fill="url(#en-floor)" cx="${SLAB.x}" cy="${ys[0] + SLAB.d + SLAB.t + 10}" rx="${SLAB.w + 24}" ry="26"/>
-  ${ys.map((y, i) => slab(y, i === ys.length - 1)).join("")}`;
-  const right = SLAB.x + SLAB.w;
-  return html`<figure class="fx en" aria-hidden="true">
-  ${raw(svg("en-svg", NV, body))}
-  ${layers.map((l, i) => html`<span class="fx-lb fx-call" style="${place(NV, right + 6, ys[i] + SLAB.t / 2)};--ang:0deg;--len:18px"></span>${lb(NV, l, [right + 34, ys[i] + SLAB.t / 2], "--tx:0", i === layers.length - 1 ? "is-live" : "")}`)}
-</figure>`;
-}
-
-// ---- C5. The Hearth: sessions, each leaving its record ---------------------
-// Six sessions booked along a line; under each, its record, a paper card
-// that rises onto its own soft shadow as the world is held, the rows
-// alternating so every card has room. The latest session and record are
-// ember and warm.
-const HV = [0, 0, 520, 400];
-const HX = [64, 142, 220, 298, 376, 454];
-const LINE_Y = 44, CARD = { w: 84, h: 104 }, ROW_Y = [92, 236];
-function record(x, i, last) {
-  // whole by 0.44: on a phone the figure sits under the words and leaves first
-  const y = ROW_Y[i % 2], at = 0.04 + i * 0.06, l = x - 28;
-  const lines = `M${l} ${y + 24}H${x + 8}M${l} ${y + 46}H${x + 28}M${l} ${y + 60}H${x + 18}M${l} ${y + 74}H${x + 24}`;
-  // the tie hangs from its session from the start; the card and its lines
-  // rise together (a group of two, for frame cost) onto a shadow that darkens as it comes
-  return `<path class="hf-tie" d="M${x} ${LINE_Y + 10}V${y - 2}"/>
-  <ellipse class="fx-floor" data-p fill="url(#hf-floor)" cx="${x}" cy="${y + CARD.h + 6}" rx="${CARD.w / 2 + 8}" ry="7" style="opacity:calc(0.01 + 0.99 * ${c(at, at + 0.1)})"/>
-  <g class="hf-rec${last ? " hf-hot" : ""}" data-p style="opacity:calc(0.01 + 0.99 * ${c(at, at + 0.08)});translate:0 calc(16px * (1 - ${out(at, at + 0.1)}))"><rect class="hf-card" x="${x - CARD.w / 2}" y="${y}" width="${CARD.w}" height="${CARD.h}" rx="6"${last ? "" : ' fill="url(#hf-paper)"'}/><path class="hf-lines" d="${lines}"/></g>`;
-}
-export function hearthFigure({ sessions, records }) {
-  const last = HX.length - 1;
-  const body = `<defs>${lit("hf-paper")}${shade("hf-floor")}</defs>
-  <path class="fx-hair hf-axis" d="M20 ${LINE_Y}H500"/>
-  ${HX.map((x, i) => record(x, i, i === last)).join("")}
-  ${HX.map((x, i) => `<circle class="${i === last ? "fx-mk" : "hf-dot"}" cx="${x}" cy="${LINE_Y}" r="${i === last ? 7 : 6}"/>`).join("")}`;
-  return html`<figure class="fx hf" aria-hidden="true">
-  ${raw(svg("hf-svg", HV, body))}
-  ${lb(HV, sessions, [500, LINE_Y - 22], "--tx:-100%")}
-  ${lb(HV, records, [22, 376], "--tx:0")}
-</figure>`;
-}
-
 // the viewBox's aspect, for the frame's --ar
-export const ASPECT = { session: SV[2] / SV[3], effort: EV[2] / EV[3], enablement: NV[2] / NV[3], hearth: HV[2] / HV[3] };
+export const ASPECT = { session: SV[2] / SV[3] };
