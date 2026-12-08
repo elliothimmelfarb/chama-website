@@ -32,7 +32,7 @@ export const how = {
     h2: "Questions owners ask",
     items: [
       { q: "What if something happens to you?", a: "You own the code and the data, so you're never locked in. And Elliot always names a backup: someone who runs a business like ours and can take over if anything happens to him." },
-      { q: "How much of my time does it take?", a: "A few conversations at the start, so we understand how the business works. After that, it's up to you: get in touch whenever something can be better or you need something new." },
+      { q: "How much of my time does it take?", a: "A few conversations at the start, so we understand how the business works. After that, it's up to you." },
       { q: "Will it work with what we already use?", a: "Yes. It connects to the tools you want to keep, like QuickBooks, and replaces the spreadsheets and the software you'd rather not use." },
       { q: "Who checks the AI's work?", a: "We do. Every change is tested before it goes live, and anything that touches money waits for Elliot." },
     ],
