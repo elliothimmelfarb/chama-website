@@ -4,6 +4,10 @@
 
 `/built`, `/clients` and every `/simple` address redirect permanently (308) to their new pages (`vercel.json`). `test/site.test.js` checks that each lands on a real page in one step and that every one of them stays permanent. They went live as temporary (307) on 2026-11-16 so a mistake could be undone, and were made permanent on 2026-12-02 because nothing needed undoing.
 
+## /build
+
+`/build` and `/build.html` redirect to `/work` with a temporary 307 since 2026-12-05, when the page was folded into /work, so the change can still be rolled back. Once it is settled, make both permanent. `lib/site-pages.js` keeps `/build` with `live: false`, so the agent never links it.
+
 ## The Hearth
 
 The Hearth is its own product, in the private repo `chama-hearth` (`../chama-hearth`), served by its own Vercel project at https://hearth.chamainteligente.com, which has its own front page. This site holds none of it. The Members links in the header, menu and footer, the Hearth section on `/coaching` and the Hearth's line on `/work` all go straight to https://hearth.chamainteligente.com/.

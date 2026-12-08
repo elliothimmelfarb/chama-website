@@ -1,6 +1,6 @@
 # How the scroll engine works
 
-The engine is `assets/worlds.js`, `assets/worlds.css` and `assets/sky.js`. The code calls each full-screen section of a page a "world", and the background colour scheme behind it a "ground" (paper, grid, tides or ember). `test/engine.test.js` checks most of what follows, and `/test/fixtures/engine.html?theme=dark&motion=low` shows it in a browser.
+The engine is `assets/worlds.js`, `assets/worlds.css`, and `assets/sky.js`. The code calls each full-screen section of a page a "world", and the background colour scheme behind it a "ground" (paper, grid, tides, or ember). `test/engine.test.js` checks most of what follows, and `/test/fixtures/engine.html?theme=dark&motion=low` shows it in a browser.
 
 ## Sections
 
@@ -18,7 +18,7 @@ The engine is `assets/worlds.js`, `assets/worlds.css` and `assets/sky.js`. The c
 
 ## Stages
 
-`[data-stage][data-duration="<seconds>"]` plays its `[data-p]` children over time instead of over scroll. It starts when 60% of it is in view, pauses when it leaves view or the tab is hidden, and never loops. Its buttons use `data-stage-action`, `data-stage-seek` and `data-stage-step`, and arrow keys step through it. In low motion it's a stepper with no autoplay.
+`[data-stage][data-duration="<seconds>"]` plays its `[data-p]` children over time instead of over scroll. It starts when 60% of it is in view, pauses when it leaves view or the tab is hidden, and never loops. Its buttons use `data-stage-action`, `data-stage-seek`, and `data-stage-step`, and arrow keys step through it. In low motion it's a stepper with no autoplay.
 
 ## Theme and motion
 

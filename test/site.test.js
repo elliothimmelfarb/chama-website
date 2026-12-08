@@ -120,7 +120,7 @@ test("each @keyframes name is defined once across the shared stylesheets", () =>
 test("every old address redirects to a page that exists, in one step", () => {
   const pages = new Set(PAGES.map((p) => p.path));
   const sources = new Set(vercel.redirects.filter((r) => !r.has).map((r) => r.source));
-  for (const old of ["/built", "/clients", "/work.html", "/simple", "/simple/coaching", "/simple/about", "/simple/built", "/simple/clients", "/training", "/worlds"]) {
+  for (const old of ["/build", "/built", "/clients", "/work.html", "/simple", "/simple/coaching", "/simple/about", "/simple/built", "/simple/clients", "/training", "/worlds"]) {
     const r = vercel.redirects.find((x) => x.source === old || x.source === old.replace(/\.html$/, ""));
     if (old === "/work.html") continue; // cleanUrls serves /work
     assert.ok(r, `${old} has no redirect`);
@@ -138,6 +138,14 @@ test("the old site's addresses redirect for good, so browsers and search engines
 
 test("the pages the old site served are gone, so nothing serves them before the redirects", () => {
   for (const f of ["built.html", "clients.html", "simple.html", "simple/coaching.html"]) assert.ok(!existsSync(path.join(ROOT, f)), `${f} still exists`);
+});
+
+test("/build sends visitors to /work, for now temporarily, and nothing serves the page", () => {
+  for (const source of ["/build", "/build.html"]) {
+    assert.deepEqual(vercel.redirects.filter((r) => r.source === source), [{ source, destination: "/work", permanent: false }], source);
+  }
+  assert.ok(!existsSync(path.join(ROOT, "build.html")), "build.html would be served before the redirect");
+  assert.ok(!PAGES.some((p) => p.path === "/build"), "/build is a page in site/site.js");
 });
 
 // The Hearth lives at hearth.chamainteligente.com, in its own repo, with its

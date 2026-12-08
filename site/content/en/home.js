@@ -33,7 +33,7 @@ export const home = {
   doors: [
     { id: "engineering-department", title: "Your own engineering department", line: "You get what a big company has, without becoming one." },
     { id: "coaching", title: "AI fluency coaching and training", line: "Time with someone who knows AI deeply and makes it simple." },
-    { id: "build", title: "Websites, apps and products", line: "Websites built to be found." },
+    { id: "build", page: "work", title: "Websites, apps and products", line: "Websites built to be found." },
   ],
   also: "We also partner with founders on new products, and help leadership teams with AI enablement.",
 
@@ -57,6 +57,7 @@ export const home = {
   clients: {
     label: "Who we have worked with",
     ask: "Who have you built for?",
+    projects: ["toraya-lisboa", "metal-stamping-shop", "vsf-lead-automation"],
     logosLabel: "Some of the businesses we have worked with",
   },
 

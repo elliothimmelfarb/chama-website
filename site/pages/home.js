@@ -1,15 +1,23 @@
 import { html, raw } from "../html.js";
-import { pageById } from "../site.js";
+import { pageById, SITE } from "../site.js";
 import { page, talkField, talkClose, ARROW } from "../parts/chrome.js";
 import { home as t } from "../content/en/home.js";
 import { common } from "../content/en/common.js";
 import { GLYPHS } from "../figures/glyphs.js";
 import { stage } from "../figures/stage.js";
 import { logoStrip, CLIENTS } from "../parts/logos.js";
+import { plate, PLATE_STYLE } from "../parts/plate.js";
+import { caseBySlug } from "../content/en/work.js";
+
+const projects = () => html`<ul class="projects">
+  ${t.clients.projects.map(caseBySlug).map(
+    (c) => html`<li class="project"><a href="/work/${c.slug}">${plate(c.slug, { sizes: "(min-width: 900px) min(13vw, 200px), 26vw" })}<span class="project-name">${c.name}${ARROW}</span></a></li>`,
+  )}
+</ul>`;
 
 const doors = () => html`<ul class="doors" data-doors>
   ${t.doors.map(
-    (d) => html`<li class="door" data-door="${d.id}"><a href="${pageById(d.id).path}">${GLYPHS[d.id]}<div><h2>${d.title}</h2><p>${d.line}</p></div>${ARROW}</a></li>`,
+    (d) => html`<li class="door" data-door="${d.id}"><a href="${pageById(d.page || d.id).path}">${GLYPHS[d.id]}<div><h2>${d.title}</h2><p>${d.line}</p></div>${ARROW}</a></li>`,
   )}
 </ul>`;
 
@@ -133,8 +141,29 @@ const STYLE = `
   .goals { grid-template-columns: repeat(5, 1fr); }
   .goal { border-top-width: 2px; padding-top: var(--s4); }
 }
-.home-clients .logos { padding: var(--s2) 0 0; gap: var(--s5) var(--s7); }
-.home-clients .logo { width: calc(var(--lw) * 1.6px); height: calc(var(--lh) * 1.6px); background: color-mix(in srgb, var(--fg) 82%, transparent); }
+${PLATE_STYLE}
+.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.project a { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: center; gap: var(--s4); color: inherit; text-decoration: none; }
+.project .plate { border-radius: var(--r-surface); transition: background-color var(--dur-quick) var(--ease-out); }
+.project .plate-lap, .project .plate-ph { transition: translate 0.5s var(--ease-out); }
+.project-name { font: 500 var(--t-body)/1.3 var(--display); text-wrap: pretty; }
+.project-name .arr { display: inline-block; width: 16px; height: 16px; margin-left: 6px; vertical-align: -2px; color: var(--accent-text); transition: translate var(--dur-quick) var(--ease-spring); }
+.project a:active { scale: 0.99; }
+@media (hover: hover) {
+  .project a { transition: scale var(--dur-press) var(--ease-out); }
+  .project a:hover .plate { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .project a:hover .plate-lap { translate: 0 -4px; }
+  .project a:hover .plate-ph { translate: 0 -8px; }
+  .project a:hover .project-name { color: var(--accent-text); }
+  .project a:hover .arr { translate: 3px 0; }
+}
+:root[data-motion="low"] .project .plate-lap, :root[data-motion="low"] .project .plate-ph { transition: none; translate: none; }
+@media (min-width: 900px) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+  .project a { grid-template-columns: minmax(0, 1fr); gap: var(--s3); align-items: start; }
+}
+.home-clients .logos { padding: var(--s6) 0 0; gap: var(--s5) var(--s6); }
+.home-clients .logo { background: color-mix(in srgb, var(--fg) 70%, transparent); }
 /* real people you can reach: a small round portrait beside the answer */
 .people { display: flex; align-items: center; gap: var(--s5); }
 .portrait { flex: none; width: 128px; height: 128px; border-radius: 50%; object-fit: cover; object-position: 48% 30%; }
@@ -182,6 +211,7 @@ export function render(p) {
   <div class="wrap home-q"><div class="home-q-in">
     <p class="ask">${t.clients.ask}</p>
     <div class="answer">
+      ${projects()}
       <div aria-label="${t.clients.logosLabel}" role="group">${logoStrip(CLIENTS)}</div>
       <a class="more" href="/work">${common.workLink}${ARROW}</a>
     </div>
@@ -233,6 +263,7 @@ export function text() {
     `## ${t.belief.h2}`,
     ...t.belief.reasons.map((r) => `- ${r}`),
     t.clients.ask,
+    t.clients.projects.map(caseBySlug).map((c) => `- ${c.name} (${SITE.origin}/work/${c.slug})`).join("\n"),
     t.approach.ask,
     `## ${t.approach.h2}`,
     t.approach.line,

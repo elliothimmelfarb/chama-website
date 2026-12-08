@@ -18,7 +18,6 @@ export const common = {
   menuLines: {
     "engineering-department": "Software that changes when you do",
     coaching: "AI fluency coaching and training",
-    build: "Websites, apps and products",
     work: "Everything we've built",
     about: "The family behind Chama",
   },
@@ -26,7 +25,6 @@ export const common = {
   navLabels: {
     "engineering-department": "Engineering department",
     coaching: "Coaching",
-    build: "Websites & apps",
     work: "Work",
     about: "About",
   },

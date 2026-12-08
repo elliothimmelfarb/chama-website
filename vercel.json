@@ -29,6 +29,16 @@
       "permanent": true
     },
     {
+      "source": "/build",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/build.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
       "source": "/built",
       "destination": "/work",
       "permanent": true
@@ -257,15 +267,15 @@
           "value": {
             "inc": [
               "064282a1ac",
-              "5c6036431f",
+              "0d2687d6e2",
               "71a9be7ec3",
               "8a1815a2a7",
               "978cd58eec",
               "b376c3bce2",
+              "c1a965262e",
               "c7149b7fa3",
               "d7080de293",
-              "e001488e88",
-              "ff6afcea07"
+              "e001488e88"
             ]
           }
         }
@@ -286,15 +296,15 @@
           "value": {
             "ninc": [
               "064282a1ac",
-              "5c6036431f",
+              "0d2687d6e2",
               "71a9be7ec3",
               "8a1815a2a7",
               "978cd58eec",
               "b376c3bce2",
+              "c1a965262e",
               "c7149b7fa3",
               "d7080de293",
-              "e001488e88",
-              "ff6afcea07"
+              "e001488e88"
             ]
           }
         }
