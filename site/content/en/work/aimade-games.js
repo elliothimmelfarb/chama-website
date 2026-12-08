@@ -11,6 +11,11 @@ export default {
     { k: "Made by one agent alone", v: "96" },
     { k: "Plays on", v: "Computer and phone" },
   ],
+  shotsAfter: 2,
+  shots: [
+    { file: "lane", caption: "A game's page: One More Lane, with its play button and votes." },
+    { file: "front", caption: "The arcade's front page." },
+  ],
   sections: [
     {
       h2: "Why we made it",

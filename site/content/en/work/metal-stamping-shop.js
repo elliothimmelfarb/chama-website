@@ -28,6 +28,10 @@ export default {
       { x: "2026-11-23", y: 443638 },
     ],
   },
+  shotsAfter: 3,
+  shots: [
+    { file: "dashboard", caption: "The dashboard: what's waiting on someone, runs on the floor, and safety problems." },
+  ],
   sections: [
     {
       h2: "What was in the way",
