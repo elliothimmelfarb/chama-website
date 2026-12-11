@@ -95,6 +95,16 @@ for (const p of built) {
   });
 }
 
+test("/agent stays out of search: it is the chat alone, and would compete with / for the brand name", () => {
+  assert.equal(PAGES.find((p) => p.id === "agent").noindex, true);
+});
+
+test("the media kit files keep their names, because other sites link to them directly", () => {
+  for (const f of ["chama-logo-light.png", "chama-logo-dark.png", "chama-mark.svg", "chama-mark-1024.png", "chama-avatar-light-1024.png", "chama-avatar-dark-1024.png", "chama-inteligente-media-kit.zip"]) {
+    assert.ok(existsSync(path.join(ROOT, "brand/kit", f)), f);
+  }
+});
+
 test("the sitemap lists exactly the indexable pages", () => {
   const locs = [...file("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
   assert.deepEqual(locs, PAGES.filter((p) => !p.noindex).map((p) => SITE.origin + p.path).sort());
