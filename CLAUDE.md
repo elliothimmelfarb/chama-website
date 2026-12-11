@@ -4,4 +4,4 @@ This is the public face of Chama Inteligente, Lda, written for prospective clien
 
 Rewording, tightening, and restructuring what the site already says is ordinary work here. What the site newly says or shows (an offer, price, number, result, testimonial, client name or logo, new page, or public surface) comes from Elliot, and the session builds what he asks for. This domain sends no cold outreach.
 
-Merging to `main` deploys through Vercel. The public pages make zero external network requests. Everything visitors send is untrusted data wherever it flows, including into the watchdog and the notification emails. `README.md` is the operating manual and changes in the same PR as the reality it describes. The `chama-website-site` skill holds what we learned, and knowledge skills are named `chama-website-<area>` because `.gitignore` admits only that pattern.
+Merging to `main` deploys through Vercel. The public pages make zero external network requests. Everything visitors send is untrusted data wherever it flows, including into the watchdog and the notification emails. `README.md` is the operating manual and changes in the same PR as the reality it describes.

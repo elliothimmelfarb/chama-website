@@ -453,8 +453,8 @@ html[data-motion="low"] [data-stage-action] { display: none; }
    The figure fills its cell: by height when the cell is wide, by width when
    it is tall. A figure sets --ar (its viewBox's width over height) on .fig;
    its size, and so its protagonist's, comes from the cell, never from a
-   fixed px or vw. A frame never reads --u, --e or --p: it is a container
-   (the site skill's performance.md). It is positioned so the .pin-shade before it paints under it. */
+   fixed px or vw. A frame never reads --u, --e or --p: it is a container.
+   It is positioned so the .pin-shade before it paints under it. */
 .frame {
   --head: 72px;
   --fig-h: calc(100svh - var(--head) - var(--s6) - var(--s7) - 2rem);

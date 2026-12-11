@@ -10,7 +10,6 @@ Read the section you need, then the file it points to:
 | Old addresses, redirects, or links to the Hearth | [docs/redirects.md](docs/redirects.md) |
 | Why scripts carry `?v=`, cache headers, or DNS records | [docs/caching-and-dns.md](docs/caching-and-dns.md) |
 | What the site is for and what Elliot has decided about its design | [docs/DESIGN.md](docs/DESIGN.md) |
-| The scroll engine, figures, layout traps or the site's words | the `chama-website-site` skill |
 
 ## Where things are
 
@@ -72,6 +71,8 @@ Storage and email are Vercel resources: the private Blob store `chama-inteligent
 - The sitemap is generated from `PAGES`.
 - `llms.txt` and `llms-full.txt` come from the same copy as the pages. Their opening summary is `SUMMARY` in `site/machine.js`, and it must name both software and coaching.
 - Every page carries the same JSON-LD from `site/parts/chrome.js`. After changing it, check a live URL at `validator.schema.org`.
+- `/agent` is the full-page chat and is `noindex` on purpose, so Search Console listing it as excluded is expected.
+- Other sites hotlink the media kit files in `brand/kit/`, so their names stay as they are.
 - After a change worth announcing, send it to IndexNow. A `202` means it was accepted. Google doesn't take IndexNow, so use Request indexing in Search Console (the Domain property on `elliot@chamainteligente.com`).
 
 ```bash
