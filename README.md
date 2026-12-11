@@ -10,7 +10,6 @@ Read the section you need, then the file it points to:
 | Old addresses, redirects, or links to the Hearth | [docs/redirects.md](docs/redirects.md) |
 | Why scripts carry `?v=`, cache headers, or DNS records | [docs/caching-and-dns.md](docs/caching-and-dns.md) |
 | What the site is for and what Elliot has decided about its design | [docs/DESIGN.md](docs/DESIGN.md) |
-| The scroll engine, figures, layout traps or the site's words | the `chama-website-site` skill |
 
 ## Where things are
 

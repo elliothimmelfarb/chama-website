@@ -94,8 +94,8 @@ for (const [id, doc] of Object.entries(html)) {
   });
 
   // This counts the parts that read --p. The whole figure box restyles too
-  // whenever its world's --u changes (it is a .fig.r), which only the frame
-  // cost rig in the site skill's performance.md measures.
+  // whenever its world's --u changes (it is a .fig.r), which this test
+  // does not measure.
   test(`each figure on /${id} has at most 24 parts that read --p`, () => {
     const figs = [...main(doc).matchAll(/<figure\b[\s\S]*?<\/figure>/g)].map((m) => m[0]);
     assert.ok(figs.length >= 1);

@@ -74,7 +74,7 @@ He'll know it's working when first conversations start with more trust, sales an
 | The backgrounds | `assets/sky.js` |
 | Each page's sections and words | `site/pages/`, `site/content/en/` |
 | The figures | `site/figures/`, starting with `kit.js` |
-| How sections stick, arrive and leave | `assets/worlds.js`, `assets/worlds.css`, and the site skill |
+| How sections stick, arrive and leave | `assets/worlds.js`, `assets/worlds.css` |
 | What each round looked like and what Elliot chose | `docs/reports/` |
 
 The longer design spec this file replaced is in git history at commit `c5fae67`.
