@@ -13,7 +13,7 @@
 | Contributions | GitHub's contribution calendar, up to today | `github-stats.js` |
 | Vercel Wrapped | Vercel Wrapped 2026 | resume data |
 
-Every series covers the 60 days up to today; the calendar starts at its first day of data. Nothing is drawn past today.
+Every series covers the same 60 days, ending today, and every 60-day total is the sum of its daily series over those days (`statsFrom()` in the resume's `src/build.js`), so a number shown twice is the same number, on the page and in the PDF. Lines of code count code files only; added plus removed equals the total. The calendar starts at its first day of data. Nothing is drawn past today.
 
 ## How the numbers get here
 
@@ -24,9 +24,9 @@ launchd, hourly ──> collect.mjs ──POST /api/stats (Bearer STATS_INGEST_S
 ```
 
 - `scripts/stats/collect.mjs` runs on the Mac every hour (`com.chamainteligente.stats`, installed by `scripts/stats/install.sh`, which copies it and `numbers.js` to `~/Library/Application Support/chama-stats/bin`). Rerun the installer after changing either. It runs the five resume scanners (a failing one keeps its last data), loads them with `loadStats()`, and builds the snapshot. Its log and caches are in that folder; `snapshot.json` there is exactly what was sent.
-- The snapshot is built by `toSnapshot()` in `scripts/stats/numbers.js`, tested by `numbers.test.js`. It holds aggregates only. A repository is named only when it is public on GitHub (checked with `gh`, cached a day); every other one is "Private repository".
+- The snapshot is built by `toSnapshot()` in `scripts/stats/numbers.js`, tested by `numbers.test.js`. It holds aggregates only. Projects are labelled from `~/code/resume/data/project-labels.json`, which stays on the Mac because it holds private repo names: Chama products by name, client work as "Client project", plus game prototypes and internal tools. A public repo without a label shows its own name; a private one without a label shows as "Side project", and the collector logs it. LA Metal is always "Client project". When a new repo appears, add it to the labels file.
 - Cloud routine runs have no API a script can call, so the desktop scheduled task "Stats: read cloud routine runs" calls `RemoteTrigger list_runs` every 4 hours. The collector reads those raw results from the transcripts and adds runs newer than the last count to the resume's `data/cloud.json`.
-- `api/stats.js` accepts a snapshot only with the secret (in the Keychain as `chama-stats-ingest`, and in Vercel's env), and keeps only the fields, labels and shapes it knows; anything else is dropped or the snapshot is refused.
+- `api/stats.js` accepts a snapshot only with the secret (in the Keychain as `chama-stats-ingest`, and in Vercel's env), and keeps only the fields, labels and shapes it knows; anything else is dropped. It refuses a snapshot whose totals don't equal the sum of their daily series.
 - Each source carries its own "as of" time, which the page lists in its footer.
 
 To run it by hand: `node scripts/stats/collect.mjs` (`--dry-run` skips sending, `--no-scan` reuses the scanners' last data).

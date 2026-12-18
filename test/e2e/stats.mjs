@@ -83,12 +83,12 @@ await check("the page loads with today's numbers and six 60-day totals", async (
   assert.match(await page.locator("h1").innerText(), /ships/);
   for (const k of ["prsMerged", "deploys", "commits", "codeLines", "testsWritten", "sessions"]) await stat(page, k).waitFor();
   if (f) {
-    await settled(page, metric("prsMerged"), "1,467");
+    await settled(page, metric("prsMerged"), "1,455");
     await settled(page, metric("deploys"), "1,551");
-    await settled(page, metric("commits"), "2,990");
+    await settled(page, metric("commits"), "2,974");
     await settled(page, metric("codeLines"), "1.2M");
-    await settled(page, metric("testsWritten"), "10,040");
-    await settled(page, metric("sessions"), "1,881");
+    await settled(page, metric("testsWritten"), "10,043");
+    await settled(page, metric("sessions"), "1,875");
     await settled(page, '[data-today="merged"] [data-value]', "22");
     await settled(page, '[data-today="deploys"] [data-value]', "79");
     assert.match(await page.locator("[data-today-date]").innerText(), /18 Dec 2026/);
@@ -131,6 +131,31 @@ await check("no series runs past today, and the chart ends on today", async () =
   await ctx.close();
 });
 
+await check("a number shown twice is the same number: tiles match the chart's totals, and today matches the chart's last day", async () => {
+  const { ctx, page, problems } = await open({ motion: "low" });
+  await page.locator('[data-stats][data-state="live"]').waitFor();
+  const num = (t) => Number(t.replace(/[^0-9]/g, ""));
+  const footer = await page.locator("[data-readout] span").allInnerTexts();
+  const total = (label) => num(footer.find((t) => t.endsWith(` ${label}`)) ?? "");
+  assert.equal(total("commits"), num(await stat(page, "commits").innerText()));
+  assert.equal(total("pull requests merged"), num(await stat(page, "prsMerged").innerText()));
+  assert.equal(total("deploys"), num(await stat(page, "deploys").innerText()));
+  assert.equal(total("agent sessions"), num(await stat(page, "sessions").innerText()));
+  const chart = page.locator('[data-chart="daily"]');
+  await chart.focus();
+  await page.keyboard.press("End");
+  const today = await page.locator("[data-readout]").innerText();
+  for (const [key, label] of [["commits", "commits"], ["merged", "pull requests merged"], ["deploys", "deploys"], ["sessions", "agent sessions"]]) {
+    const shown = (await page.locator(`[data-today="${key}"] [data-value]`).innerText()).trim();
+    assert.match(today, new RegExp(`${shown} ${label}`), `${key}: today says ${shown}`);
+  }
+  const extra = await page.locator('[data-metric="codeLines"] [data-extra]').innerText();
+  if (f) assert.equal(f.totals.codeAdded + f.totals.codeDeleted, f.totals.codeLines);
+  assert.match(extra, /added/);
+  assert.deepEqual(problems, []);
+  await ctx.close();
+});
+
 await check("the day buttons zoom the chart, and the legend hides a series", async () => {
   const { ctx, page, problems } = await open();
   await stat(page, "deploys").waitFor();
@@ -139,7 +164,7 @@ await check("the day buttons zoom the chart, and the legend hides a series", asy
   assert.equal(await d14.getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator('[data-range="d60"]').getAttribute("aria-pressed"), "false");
   assert.equal(await page.locator('[data-chart="daily"] rect').count(), 14);
-  if (f) assert.match(await page.locator("[data-readout]").innerText(), /Last 14 days\s+313 commits/);
+  if (f) assert.match(await page.locator("[data-readout]").innerText(), /Last 14 days\s+316 commits/);
   const commits = page.locator('[data-series="commits"]');
   await commits.click();
   assert.equal(await commits.getAttribute("aria-pressed"), "false");
@@ -160,7 +185,7 @@ await check("hovering the chart reads that day's values", async () => {
   const text = await page.locator("[data-readout]").innerText();
   if (f) {
     assert.match(text, /18 Dec 2026/);
-    assert.match(text, /42 commits/);
+    assert.match(text, /45 commits/);
     assert.match(text, /22 pull requests merged/);
     assert.match(text, /79 deploys/);
   } else assert.match(text, /\d{1,2} [A-Z][a-z]{2} \d{4}/);
@@ -197,7 +222,7 @@ await check("in low motion the numbers are there at once", async () => {
   await stat(page, "prsMerged").waitFor();
   if (f) {
     await page.waitForTimeout(150);
-    assert.equal((await stat(page, "prsMerged").innerText()).trim(), "1,467");
+    assert.equal((await stat(page, "prsMerged").innerText()).trim(), "1,455");
     assert.equal((await page.locator('[data-all="sessions"] [data-value]').innerText()).trim(), "3,293");
   }
   assert.deepEqual(problems, []);

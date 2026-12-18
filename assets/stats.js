@@ -137,9 +137,9 @@
     prsMerged: { color: "--c1", series: "merged", unit: "merged", fmt: full, sub: (t) => `${full(t.prsOpened)} opened, in ${t.prRepos} repos` },
     deploys: { color: "--c4", series: "deploys", unit: "deploys", fmt: full, sub: (t) => `${full(t.prodDeploys)} to production, ${t.vercelProjects} projects` },
     commits: { color: "--c2", series: "commits", unit: "commits", fmt: full, sub: (t) => `in ${t.repos} repos` },
-    codeLines: { color: "--c3", series: "code", unit: "lines of code", fmt: short, sub: (t) => `+${short(t.linesAdded)} added, −${short(t.linesDeleted)} removed` },
+    codeLines: { color: "--c3", series: "code", unit: "lines of code", fmt: short, sub: (t) => `+${short(t.codeAdded)} added, −${short(t.codeDeleted)} removed` },
     testsWritten: { color: "--c5", series: "testRuns", unit: "test runs", fmt: full, sub: (t) => `${full(t.testFilesAdded)} new test files` },
-    sessions: { color: "--accent", series: "agents", unit: "agent sessions", fmt: full, sub: (t) => `plus ${full(t.subagents)} subagents` },
+    sessions: { color: "--accent", series: "sessions", unit: "agent sessions", fmt: full, sub: (t) => `plus ${full(t.subagents)} subagents` },
   };
 
   function drawSparks(animate) {
@@ -250,7 +250,7 @@
         [S.daily.commits[at], "commits"],
         [S.daily.merged[at], "pull requests merged"],
         [S.daily.deploys[at], "deploys"],
-        [S.daily.agents[at], "agent sessions"],
+        [S.daily.sessions[at], "agent sessions"],
         [S.daily.code[at], "lines of code"],
       ]);
     };
@@ -263,7 +263,7 @@
         [sum("commits"), "commits"],
         [sum("merged"), "pull requests merged"],
         [sum("deploys"), "deploys"],
-        [sum("agents"), "agent sessions"],
+        [sum("sessions"), "agent sessions"],
       ]);
     };
     plot.onpointermove = plot.onpointerdown = (e) => {
@@ -483,9 +483,9 @@
     key($('[data-list="languages"]'), items, (l) => l.lines, total);
     const lines = $("[data-lines]");
     const a = el("span");
-    a.append(el("b", {}, `+${short(S.totals.linesAdded)}`), ` ${W.languages.added}`);
+    a.append(el("b", {}, `+${short(S.totals.codeAdded)}`), ` ${W.languages.added}`);
     const d = el("span");
-    d.append(el("b", {}, `−${short(S.totals.linesDeleted)}`), ` ${W.languages.deleted}`);
+    d.append(el("b", {}, `−${short(S.totals.codeDeleted)}`), ` ${W.languages.deleted}`);
     lines.replaceChildren(a, d);
     onShow($('[data-panel="languages"]'), (anim) => anim && segs.forEach((s, i) => s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: i * 120, fill: "backwards" })));
   }
@@ -534,21 +534,26 @@
     return out;
   }
 
+  const KIND_COLOR = { product: "--c1", client: "--c4", open: "--c2", prototype: "--c5", internal: "--c3", other: "--c0" };
+
   function projects(animate) {
     const box = $('[data-chart="projects"]');
     const w = width(box);
     const h = box.clientHeight || 300;
     const items = S.projects.filter((p) => p.commits > 0).map((p) => ({ ...p, v: p.commits }));
     const cells = squarify(items, 0, 0, w, h);
-    const maxTests = Math.max(1, ...items.map((p) => p.tests));
     const tiles = cells.map((c) => {
-      const mix = Math.round(35 + 65 * Math.sqrt(c.tests / maxTests));
-      const tone = c.name ? `color-mix(in srgb, var(--c2) ${mix}%, var(--data-ground))` : `color-mix(in srgb, var(--c1) ${Math.round(mix * 0.55)}%, var(--data-ground))`;
-      const d = el("div", { style: `left:${c.x + 1.5}px;top:${c.y + 1.5}px;width:${Math.max(0, c.w - 3)}px;height:${Math.max(0, c.h - 3)}px;--mc:${tone}` });
-      if (c.w > 70 && c.h > 36) d.append(el("b", {}, c.name ?? W.projects.private), el("span", {}, `${full(c.commits)} commits`));
-      hoverable(d, () => [c.name ?? W.projects.private, `${full(c.commits)} commits`, `${full(c.tests)} tests`, c.ciRuns ? `${c.ciPassed} of ${c.ciRuns} CI runs passed` : "No CI runs"]);
+      const d = el("div", { style: `left:${c.x + 1.5}px;top:${c.y + 1.5}px;width:${Math.max(0, c.w - 3)}px;height:${Math.max(0, c.h - 3)}px;--mc:var(${KIND_COLOR[c.kind] ?? "--c0"})`, "data-kind": c.kind });
+      if (c.w > 70 && c.h > 36) d.append(el("b", {}, c.name), el("span", {}, `${full(c.commits)} commits`));
+      hoverable(d, () => [c.name, `${full(c.commits)} commits`, `${full(c.tests)} tests`, c.ciRuns ? `${c.ciPassed} of ${c.ciRuns} CI runs passed` : "No CI runs"]);
       return d;
     });
+    const kinds = [...new Set(items.map((p) => p.kind))].sort((a, b) => Object.keys(KIND_COLOR).indexOf(a) - Object.keys(KIND_COLOR).indexOf(b));
+    $('[data-list="kinds"]').replaceChildren(...kinds.map((k) => {
+      const li = el("li", { style: `--kc:var(${KIND_COLOR[k] ?? "--c0"})` });
+      li.append(el("i"), el("span", {}, W.projects.kinds[k] ?? k), el("b", {}, full(items.filter((p) => p.kind === k).reduce((n, p) => n + p.commits, 0))));
+      return li;
+    }));
     box.replaceChildren(...tiles);
     if (animate) tiles.forEach((t, i) => t.animate([{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: i * 22, easing: ease, fill: "backwards" }));
   }
@@ -626,7 +631,7 @@
   function valid(s) {
     if (s?.v !== 2 || !s.daily || !s.totals || !s.peak || !Array.isArray(s.hours)) return false;
     const n = Math.round((Date.parse(s.end) - Date.parse(s.start)) / DAY) + 1;
-    return n > 0 && ["commits", "merged", "deploys", "agents", "code", "parallel", "testRuns"].every((k) => Array.isArray(s.daily[k]) && s.daily[k].length === n);
+    return n > 0 && ["commits", "merged", "deploys", "agents", "sessions", "code", "parallel", "testRuns"].every((k) => Array.isArray(s.daily[k]) && s.daily[k].length === n);
   }
 
   function draw() {

@@ -36,11 +36,20 @@ const stats = {
   prsDaily: [3, 4, 5],
   deploysDaily: [6, 7, 8],
   agentsDaily: [9, 10, 11],
+  sessionsDaily: [5, 6, 7],
+  commitsDaily: [9, 0, 21],
+  mergedDaily: [0, 0, 4],
+  testRunsDaily: [0, 5, 6],
+  ciRunsDaily: [0, 3, 0],
+  ciPassedDaily: [0, 3, 0],
+  promptsDaily: [0, 2, 3],
+  actionsDaily: [0, 40, 60],
+  tokensDaily: [0, 900, 100],
   parallelDaily: [2, 3, 4],
   calendar: [{ date: "2026-12-13", count: 1 }, { date: "2026-12-18", count: 9 }],
   contributions: 9849,
   prsMerged: 11, prsOpened: 12, prRepos: 3, deploys: 21, prodDeploys: 9, vercelProjects: 2, commits: 30, repos: 4,
-  codeLines: 600, testsWritten: 40, testFilesAdded: 5, testsNow: 400, testRuns: 50, ciRuns: 10, ciPassed: 9, ciRepos: 2,
+  codeLines: 600, codeAdded: 450, codeDeleted: 150, testsWritten: 40, testFilesAdded: 5, testsNow: 400, testRuns: 50, ciRuns: 10, ciPassed: 9, ciRepos: 2,
   sessions: 30, cloudSessions: 10, subagents: 7, prompts: 8, toolCalls: 200, filesTouched: 70, projects: 6,
   peakAgents: { peak: 44, at: "2026-11-17T09:26:18.502Z" },
   peakSessions: { peak: 14, at: "2026-11-17T09:26:39.112Z" },
@@ -102,7 +111,10 @@ test("the snapshot carries the resume's numbers, aligned to the same days, endin
   assert.equal(s.totals.prsMerged, 11);
   assert.equal(s.totals.sessions, 30);
   assert.equal(s.totals.cachePct, 97.6);
-  assert.equal(s.totals.linesAdded, 500);
+  assert.equal(s.totals.codeAdded, 450);
+  assert.equal(s.totals.codeDeleted, 150);
+  assert.equal(s.totals.codeAdded + s.totals.codeDeleted, s.totals.codeLines);
+  assert.deepEqual(s.daily.sessions, [5, 6, 7]);
   assert.equal(s.totals.reposPushed, 34);
   assert.deepEqual(s.peak, { agents: 44, agentsAt: "2026-11-17T09:26:18.502Z", sessions: 14, sessionsAt: "2026-11-17T09:26:39.112Z" });
   assert.equal(s.hours.length, 7);
@@ -112,13 +124,28 @@ test("the snapshot carries the resume's numbers, aligned to the same days, endin
   assert.equal(s.allTime.since, "2026-06-28");
 });
 
-test("the snapshot names only public repos, never LA Metal, and drops the email the Wrapped figures came from", () => {
-  const s = toSnapshot({ stats, raw, publicRepos: new Set(["chama-website", "la-metal"]) });
+const labels = { "chama-hearth": ["The Hearth", "product"], "la-metal": ["Client project", "client"] };
+
+test("every project gets a label: products by name, client work as client work, public repos by name", () => {
+  const withMore = { ...raw, git: { ...raw.git, perRepo: [...raw.git.perRepo, { repo: "some-new-thing", commits: 3, testCasesNow: 0 }] } };
+  const s = toSnapshot({ stats, raw: withMore, publicRepos: new Set(["chama-website", "la-metal"]), labels });
   assert.deepEqual(s.projects, [
-    { name: null, commits: 399, tests: 1263, ciRuns: 18, ciPassed: 18 },
-    { name: null, commits: 285, tests: 3529, ciRuns: 4, ciPassed: 3 },
-    { name: "chama-website", commits: 279, tests: 362, ciRuns: 0, ciPassed: 0 },
+    { name: "The Hearth", kind: "product", commits: 399, tests: 1263, ciRuns: 18, ciPassed: 18 },
+    { name: "Client project", kind: "client", commits: 285, tests: 3529, ciRuns: 4, ciPassed: 3 },
+    { name: "chama-website", kind: "open", commits: 279, tests: 362, ciRuns: 0, ciPassed: 0 },
+    { name: "Side project", kind: "other", commits: 3, tests: 0, ciRuns: 0, ciPassed: 0 },
   ]);
+});
+
+test("a product split across repos shows as one project", () => {
+  const split = { ...raw, git: { ...raw.git, perRepo: [{ repo: "ai-made-games", commits: 88, testCasesNow: 10 }, { repo: "aimade-drops", commits: 2, testCasesNow: 1 }] }, ci: { ...raw.ci, perRepo: [{ repo: "aimade-drops", runs: 2, passed: 2 }] } };
+  const s = toSnapshot({ stats, raw: split, publicRepos: new Set(), labels: { "ai-made-games": ["aimade.games", "product"], "aimade-drops": ["aimade.games", "product"] } });
+  assert.deepEqual(s.projects, [{ name: "aimade.games", kind: "product", commits: 90, tests: 11, ciRuns: 2, ciPassed: 2 }]);
+});
+
+test("LA Metal is never named, even if its repo turns public with no label, and the Wrapped email is dropped", () => {
+  const s = toSnapshot({ stats, raw, publicRepos: new Set(["chama-website", "la-metal"]), labels: {} });
+  assert.equal(s.projects[1].name, "Client project");
   const text = JSON.stringify(s);
   assert.doesNotMatch(text, /la-metal|LA Metal|VSF|Hearth engineering|@/);
   assert.deepEqual(s.routines, [

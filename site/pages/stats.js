@@ -3,7 +3,7 @@ import { page, talkClose } from "../parts/chrome.js";
 import { stats as t } from "../content/en/stats.js";
 
 const TILES = ["prsMerged", "deploys", "commits", "codeLines", "testsWritten", "sessions"];
-const TODAY = ["merged", "deploys", "commits", "agents"];
+const TODAY = ["merged", "deploys", "commits", "sessions"];
 
 const STYLE = raw(`<style>
 .cc { --c1: var(--data-1); --c2: var(--data-2); --c3: var(--data-3); --c4: var(--data-4); --c5: var(--data-5); --c0: var(--line-strong); --panel: var(--surface); --track: color-mix(in srgb, var(--fg) 8%, transparent); padding-top: calc(var(--head, 56px) + var(--s7)); padding-bottom: var(--s9); }
@@ -84,6 +84,9 @@ const STYLE = raw(`<style>
 .cc-ratio { display: flex; gap: var(--s4); margin-top: var(--s4); font-size: var(--t-small); color: var(--fg-2); }
 .cc-ratio b { color: var(--fg); font-variant-numeric: tabular-nums; }
 
+.cc-kinds { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s3); }
+.cc-kinds li { grid-template-columns: 10px auto auto; }
+.cc-kinds b { font-weight: 400; color: var(--fg-2); }
 .cc-map { position: relative; height: 300px; margin-top: var(--s4); }
 .cc-map > div { position: absolute; border-radius: 6px; padding: 6px 8px; overflow: hidden; font-size: var(--t-fine); line-height: 1.2; color: var(--data-ink); background: var(--mc); }
 .cc-map > div b { display: block; font-size: var(--t-small); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -184,7 +187,7 @@ export function render(p) {
       ${panel("tests", "s4", t.tests.h, "", html`<div class="cc-row"><svg data-ring viewBox="0 0 120 120" width="112" height="112" aria-hidden="true" focusable="false"></svg><div class="cc-stats" data-ci style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div></div><div class="cc-stats" data-tests></div>`)}
       ${panel("languages", "s4", t.languages.h, "", html`<div class="cc-row"><svg data-donut viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false"></svg><ul class="cc-key" data-list="languages"></ul></div><div class="cc-ratio" data-lines></div>`)}
       ${panel("models", "s4", t.models.h, "", html`<div class="cc-split" data-split="models"></div><ul class="cc-key" data-list="models" style="margin-top: var(--s3)"></ul><div class="cc-split" data-split="tokens"></div><p class="cc-foot" data-tokens></p>`)}
-      ${panel("projects", "s8", t.projects.h, t.projects.sub, html`<div class="cc-map" data-chart="projects"></div>`)}
+      ${panel("projects", "s8", t.projects.h, t.projects.sub, html`<ul class="cc-key cc-kinds" data-list="kinds"></ul><div class="cc-map" data-chart="projects"></div>`)}
       ${panel("routines", "s4", t.routines.h, "", html`<p class="cc-foot" data-routines-total></p><div class="cc-split" data-split="routines"></div><ul class="cc-key" data-list="routines" style="margin-top: var(--s3)"></ul>`)}
       ${panel("calendar", "s8", t.calendar.h, "", html`<div class="cc-cal" data-chart="calendar"></div>`)}
       <section class="cc-p s4 cc-wrapped" aria-label="${t.wrapped.kicker}">

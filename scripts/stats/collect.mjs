@@ -147,7 +147,11 @@ export async function collect({ dryRun = false, scan = true } = {}) {
   const raw = {};
   for (const k of ["claude", "git", "github", "ci", "vercel", "cloud"]) raw[k] = await readJson(join(RESUME, `data/${k}.json`), null);
   const repos = new Set([...(raw.git?.perRepo ?? []), ...(raw.ci?.perRepo ?? [])].map((r) => r.repo));
-  const snapshot = toSnapshot({ stats, raw, publicRepos: await publicRepos(repos) });
+  const labels = await readJson(join(RESUME, "data/project-labels.json"), {});
+  const visible = await publicRepos(repos);
+  const unlabelled = [...repos].filter((r) => !(r in labels) && !visible.has(r)).length;
+  if (unlabelled) log(`${unlabelled} private repos have no label in project-labels.json; they show as side projects`);
+  const snapshot = toSnapshot({ stats, raw, publicRepos: visible, labels });
   await writeFile(join(STATE_DIR, "snapshot.json"), JSON.stringify(snapshot, null, 2));
   if (!dryRun) {
     await send(snapshot);

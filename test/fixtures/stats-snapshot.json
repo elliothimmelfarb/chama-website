@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "generatedAt": "2026-12-18T17:08:55.806Z",
+  "generatedAt": "2026-12-18T17:28:28.817Z",
   "start": "2026-10-20",
   "end": "2026-12-18",
   "daily": {
@@ -64,7 +64,7 @@
       34694,
       6379,
       5802,
-      5196
+      5382
     ],
     "prs": [
       35,
@@ -314,6 +314,68 @@
       57,
       50
     ],
+    "sessions": [
+      40,
+      34,
+      53,
+      19,
+      13,
+      14,
+      24,
+      41,
+      34,
+      24,
+      37,
+      24,
+      28,
+      36,
+      49,
+      39,
+      33,
+      54,
+      25,
+      46,
+      39,
+      28,
+      29,
+      28,
+      27,
+      21,
+      26,
+      54,
+      51,
+      30,
+      41,
+      39,
+      25,
+      36,
+      36,
+      31,
+      27,
+      47,
+      35,
+      25,
+      26,
+      37,
+      36,
+      42,
+      20,
+      18,
+      38,
+      12,
+      22,
+      29,
+      17,
+      26,
+      24,
+      13,
+      14,
+      20,
+      21,
+      32,
+      51,
+      35
+    ],
     "parallel": [
       10,
       7,
@@ -436,7 +498,7 @@
       26,
       32,
       41,
-      42
+      45
     ],
     "ciRuns": [
       0,
@@ -812,8 +874,8 @@
     ]
   },
   "totals": {
-    "prsOpened": 1490,
-    "prsMerged": 1467,
+    "prsOpened": 1478,
+    "prsMerged": 1455,
     "prRepos": 24,
     "deploys": 1551,
     "prodDeploys": 916,
@@ -821,27 +883,27 @@
     "daysDeployed": 47,
     "busiestDeployDay": "2026-11-26",
     "busiestDeploys": 166,
-    "commits": 2990,
+    "commits": 2974,
     "repos": 33,
     "reposPushed": 34,
-    "codeLines": 1197802,
-    "linesAdded": 1753291,
-    "linesDeleted": 471989,
-    "testsWritten": 10040,
+    "codeLines": 1195693,
+    "codeAdded": 974920,
+    "codeDeleted": 220773,
+    "testsWritten": 10043,
     "testFilesAdded": 1150,
-    "testsNow": 14876,
-    "testRuns": 14357,
+    "testsNow": 14887,
+    "testRuns": 14322,
     "ciRuns": 173,
     "ciPassed": 171,
     "ciRepos": 10,
-    "sessions": 1881,
+    "sessions": 1875,
     "cloudSessions": 835,
-    "subagents": 2331,
-    "prompts": 9561,
-    "actions": 227076,
+    "subagents": 2330,
+    "prompts": 9546,
+    "actions": 226574,
     "filesTouched": 7097,
     "projects": 48,
-    "tokens": 41376982010,
+    "tokens": 41286926270,
     "cachePct": 97.7,
     "contributions": 9849
   },
@@ -1078,7 +1140,7 @@
   "languages": [
     {
       "label": "TypeScript",
-      "lines": 690694
+      "lines": 690880
     },
     {
       "label": "JavaScript",
@@ -1103,126 +1165,144 @@
   ],
   "projects": [
     {
-      "name": null,
-      "commits": 399,
-      "tests": 1263,
+      "name": "The Hearth",
+      "kind": "product",
+      "commits": 400,
+      "tests": 1265,
       "ciRuns": 18,
       "ciPassed": 18
     },
     {
-      "name": null,
+      "name": "Battle of Mogadishu",
+      "kind": "product",
       "commits": 398,
       "tests": 1420,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Client project",
+      "kind": "client",
       "commits": 285,
-      "tests": 3529,
+      "tests": 3537,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": "chama-website",
+      "name": "Chama website",
+      "kind": "product",
       "commits": 279,
       "tests": 362,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Client project",
+      "kind": "client",
       "commits": 264,
       "tests": 706,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "keeoss",
+      "kind": "product",
       "commits": 219,
       "tests": 1701,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "ShopIntake",
+      "kind": "product",
       "commits": 191,
       "tests": 857,
       "ciRuns": 12,
       "ciPassed": 11
     },
     {
-      "name": null,
+      "name": "View the Place",
+      "kind": "product",
       "commits": 173,
       "tests": 229,
       "ciRuns": 4,
       "ciPassed": 4
     },
     {
-      "name": null,
+      "name": "Chama company wiki",
+      "kind": "product",
       "commits": 169,
       "tests": 73,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Client project",
+      "kind": "client",
       "commits": 100,
       "tests": 439,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Client project",
+      "kind": "client",
       "commits": 94,
       "tests": 58,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
-      "commits": 88,
-      "tests": 1270,
-      "ciRuns": 0,
-      "ciPassed": 0
+      "name": "aimade.games",
+      "kind": "product",
+      "commits": 92,
+      "tests": 1271,
+      "ciRuns": 2,
+      "ciPassed": 2
     },
     {
-      "name": null,
+      "name": "Two Drafts",
+      "kind": "product",
       "commits": 86,
       "tests": 189,
       "ciRuns": 8,
       "ciPassed": 8
     },
     {
-      "name": null,
+      "name": "Client project",
+      "kind": "client",
       "commits": 56,
       "tests": 291,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Game prototype",
+      "kind": "prototype",
       "commits": 45,
       "tests": 0,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Client project",
+      "kind": "client",
       "commits": 39,
       "tests": 259,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Chama Games",
+      "kind": "product",
       "commits": 11,
       "tests": 18,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Internal tool",
+      "kind": "internal",
       "commits": 11,
       "tests": 0,
       "ciRuns": 0,
@@ -1230,13 +1310,15 @@
     },
     {
       "name": "elliothimmelfarb",
+      "kind": "open",
       "commits": 11,
       "tests": 8,
       "ciRuns": 4,
       "ciPassed": 4
     },
     {
-      "name": null,
+      "name": "Internal tool",
+      "kind": "internal",
       "commits": 10,
       "tests": 0,
       "ciRuns": 0,
@@ -1244,6 +1326,7 @@
     },
     {
       "name": "draft-only-google-mcp",
+      "kind": "open",
       "commits": 10,
       "tests": 37,
       "ciRuns": 0,
@@ -1251,13 +1334,15 @@
     },
     {
       "name": "shared-account-guard",
+      "kind": "open",
       "commits": 9,
       "tests": 80,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Internal tool",
+      "kind": "internal",
       "commits": 8,
       "tests": 22,
       "ciRuns": 0,
@@ -1265,6 +1350,7 @@
     },
     {
       "name": "claude-code-guardrails",
+      "kind": "open",
       "commits": 8,
       "tests": 35,
       "ciRuns": 0,
@@ -1272,6 +1358,7 @@
     },
     {
       "name": "remote-mcp-oauth",
+      "kind": "open",
       "commits": 6,
       "tests": 112,
       "ciRuns": 0,
@@ -1279,6 +1366,7 @@
     },
     {
       "name": "mcp-relay",
+      "kind": "open",
       "commits": 5,
       "tests": 59,
       "ciRuns": 0,
@@ -1286,6 +1374,7 @@
     },
     {
       "name": "godot-steam-kit",
+      "kind": "open",
       "commits": 4,
       "tests": 35,
       "ciRuns": 0,
@@ -1293,6 +1382,7 @@
     },
     {
       "name": "llm-company-wiki",
+      "kind": "open",
       "commits": 4,
       "tests": 47,
       "ciRuns": 0,
@@ -1300,34 +1390,31 @@
     },
     {
       "name": "skills-as-memory",
+      "kind": "open",
       "commits": 3,
       "tests": 7,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": "aimade-drops",
-      "commits": 2,
-      "tests": 0,
-      "ciRuns": 2,
-      "ciPassed": 2
-    },
-    {
-      "name": null,
+      "name": "Game prototype",
+      "kind": "prototype",
       "commits": 1,
       "tests": 819,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Game prototype",
+      "kind": "prototype",
       "commits": 1,
       "tests": 526,
       "ciRuns": 0,
       "ciPassed": 0
     },
     {
-      "name": null,
+      "name": "Client project",
+      "kind": "client",
       "commits": 1,
       "tests": 425,
       "ciRuns": 0,
@@ -1580,11 +1667,11 @@
       "what": "Claude Code transcripts on Elliot's Mac: sessions, subagents, prompts, actions, tokens, models, hours"
     },
     "cloud": {
-      "asOf": "2026-12-18T16:29:32.187Z",
+      "asOf": "2026-12-18T17:17:22.228Z",
       "what": "Cloud routine runs, from the routines API"
     },
     "git": {
-      "asOf": "2026-12-18T16:58:06.561Z",
+      "asOf": "2026-12-18T17:27:53.079Z",
       "what": "Git history of each repo's default branch: commits, code lines, tests"
     },
     "github": {

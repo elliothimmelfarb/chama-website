@@ -41,21 +41,31 @@ function foldModels(models) {
   return out;
 }
 
-export function toSnapshot({ stats: s, raw, publicRepos }) {
+function projectLabel(repo, publicRepos, labels) {
+  if (NEVER_NAMED.test(repo)) return { name: "Client project", kind: "client" };
+  const known = labels[repo];
+  if (known) return { name: known[0], kind: known[1] };
+  if (publicRepos.has(repo)) return { name: repo, kind: "open" };
+  return { name: "Side project", kind: "other" };
+}
+
+export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
   const days = s.days;
-  const along = (list, field) => {
-    const m = new Map((list ?? []).map((d) => [d.date, d]));
-    return days.map((d) => (m.has(d) ? field(m.get(d)) ?? 0 : 0));
-  };
   const ci = new Map((raw.ci?.perRepo ?? []).map((r) => [r.repo, r]));
   const projects = (raw.git?.perRepo ?? [])
     .map((r) => ({
-      name: publicRepos.has(r.repo) && !NEVER_NAMED.test(r.repo) ? r.repo : null,
+      ...projectLabel(r.repo, publicRepos, labels),
       commits: r.commits,
       tests: r.testCasesNow ?? 0,
       ciRuns: ci.get(r.repo)?.runs ?? 0,
       ciPassed: ci.get(r.repo)?.passed ?? 0,
     }))
+    .reduce((out, p) => {
+      const same = p.kind === "product" && out.find((o) => o.kind === "product" && o.name === p.name);
+      if (!same) return [...out, p];
+      for (const k of ["commits", "tests", "ciRuns", "ciPassed"]) same[k] += p[k];
+      return out;
+    }, [])
     .sort((a, b) => b.commits - a.commits);
 
   const kinds = new Map();
@@ -76,17 +86,18 @@ export function toSnapshot({ stats: s, raw, publicRepos }) {
     daily: {
       code: s.codeDaily,
       prs: s.prsDaily,
-      merged: along(raw.github?.daily, (d) => d.merged),
+      merged: s.mergedDaily,
       deploys: s.deploysDaily,
       agents: s.agentsDaily,
+      sessions: s.sessionsDaily,
       parallel: s.parallelDaily,
-      commits: along(raw.git?.daily, (d) => d.commits),
-      ciRuns: along(raw.ci?.daily, (d) => d.runs),
-      ciPassed: along(raw.ci?.daily, (d) => d.passed),
-      testRuns: along(raw.claude?.daily, (d) => d.testRuns),
-      prompts: along(raw.claude?.daily, (d) => d.prompts),
-      actions: along(raw.claude?.daily, (d) => d.toolCalls),
-      tokens: along(raw.claude?.daily, (d) => d.totalTokens),
+      commits: s.commitsDaily,
+      ciRuns: s.ciRunsDaily,
+      ciPassed: s.ciPassedDaily,
+      testRuns: s.testRunsDaily,
+      prompts: s.promptsDaily,
+      actions: s.actionsDaily,
+      tokens: s.tokensDaily,
     },
     totals: {
       prsOpened: s.prsOpened,
@@ -102,8 +113,8 @@ export function toSnapshot({ stats: s, raw, publicRepos }) {
       repos: s.repos,
       reposPushed: raw.ci?.reposPushed ?? 0,
       codeLines: s.codeLines,
-      linesAdded: raw.git?.linesAdded ?? 0,
-      linesDeleted: raw.git?.linesDeleted ?? 0,
+      codeAdded: s.codeAdded,
+      codeDeleted: s.codeDeleted,
       testsWritten: s.testsWritten,
       testFilesAdded: s.testFilesAdded,
       testsNow: s.testsNow,
