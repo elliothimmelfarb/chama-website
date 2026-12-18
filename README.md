@@ -10,6 +10,7 @@ Read the section you need, then the file it points to:
 | Old addresses, redirects, or links to the Hearth | [docs/redirects.md](docs/redirects.md) |
 | Why scripts carry `?v=`, cache headers, or DNS records | [docs/caching-and-dns.md](docs/caching-and-dns.md) |
 | What the site is for and what Elliot has decided about its design | [docs/DESIGN.md](docs/DESIGN.md) |
+| `/stats`, its numbers and the sync on Elliot's Mac | [docs/stats.md](docs/stats.md) |
 
 ## Where things are
 
@@ -64,7 +65,7 @@ The words are in `site/content/en/`, written in the brand language in the privat
 
 Merging to `main` deploys through Vercel's GitHub integration (project `chama-inteligente/chama-inteligente`), and every PR gets a preview URL. Don't run `vercel deploy` by hand. `.vercelignore` keeps `docs/`, `evals/`, `scripts/`, `site/` and `test/` out of every deploy.
 
-Storage and email are Vercel resources: the private Blob store `chama-inteligente-intake` in Paris, and the Resend integration `chama-inteligente-email`. Their keys live only in Vercel. Two crons run: the contact-request cleanup daily at 03:15 UTC, and the chat watchdog at `:05` and `:35` past each hour.
+Storage and email are Vercel resources: the private Blob store `chama-inteligente-intake` in Paris, and the Resend integration `chama-inteligente-email`. Their keys live only in Vercel. Two crons run: the contact-request cleanup daily at 03:15 UTC, and the chat watchdog at `:05` and `:35` past each hour. The `/stats` numbers live in the same store at `stats/snapshot.json`, sent hourly from Elliot's Mac (see [docs/stats.md](docs/stats.md)).
 
 ## Search
 

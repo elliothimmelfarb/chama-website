@@ -128,6 +128,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chamainteligente.com/about"/>
   </url>
   <url>
+    <loc>https://chamainteligente.com/stats</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chamainteligente.com/stats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chamainteligente.com/stats"/>
+  </url>
+  <url>
     <loc>https://chamainteligente.com/privacy</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.3</priority>
