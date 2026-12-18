@@ -1,0 +1,31 @@
+export const stats = {
+  title: "Live shipping stats | Chama Inteligente",
+  description: "How much Elliot Himmelfarb ships with AI agents, updated on its own: deploys, pull requests, Claude Code sessions and tokens, each with its source.",
+  ogAlt: "Live shipping stats: deploys, pull requests, Claude Code sessions and tokens.",
+
+  kicker: "Elliot Himmelfarb · Chama Inteligente",
+  h1: "One engineer, a team of agents, shipping every day.",
+  lede: "Live numbers from Vercel, GitHub and Claude Code. Each one updates on its own and says where it comes from.",
+  ranges: { d60: "60 days", year: "This year", all: "All time" },
+  rangeLabel: "Range",
+  metrics: {
+    deploys: { label: "Deploys", note: "he triggered on Vercel" },
+    prs: { label: "Pull requests", note: "he authored on GitHub" },
+    sessions: { label: "Claude Code sessions", note: "on his Mac and in cloud routines" },
+    tokens: { label: "Tokens", note: "input, output and cache" },
+  },
+  more: {
+    subagents: "subagents",
+    merged: "merged",
+    production: "to production",
+    repos: "repositories",
+  },
+  updated: "Updated",
+  readHint: "Point at the chart, or touch it, to read any day.",
+  sourcesLabel: "Where the numbers come from",
+  asOf: "as of",
+  wrappedNote: "January to November deploys come from Vercel Wrapped 2026, which put Elliot in the top 1% of Vercel deployers. The daily chart starts where Vercel's own records do.",
+  unavailable: "The numbers are being refreshed. Try again in a minute.",
+  noscript: "These numbers are drawn live, so they need JavaScript.",
+  close: "Want this much shipped for your business?",
+};

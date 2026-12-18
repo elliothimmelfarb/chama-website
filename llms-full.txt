@@ -779,6 +779,14 @@ Chama Inteligente is Portuguese for intelligent flame. It is said "Shama".
 
 ---
 
+## Live shipping stats (https://chamainteligente.com/stats)
+
+One engineer, a team of agents, shipping every day.
+
+Live numbers from Vercel, GitHub and Claude Code. Each one updates on its own and says where it comes from. Deploys he triggered on Vercel, pull requests he authored on GitHub, Claude Code sessions (on his Mac and in cloud routines), subagents and tokens, over the last 60 days, this year and all time.
+
+---
+
 ## Privacy (https://chamainteligente.com/privacy)
 
 # Privacy, in plain language.
