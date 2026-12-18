@@ -74,7 +74,7 @@ test("it closes on the line, the chat, and a person reading every conversation",
 
 test("the header reads Work, How we work, Coaching, About", () => {
   const nav = /<nav class="nav"[\s\S]*?<\/nav>/.exec(HTML)[0];
-  assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]), ["Work", "How we work", "Coaching", "About"]);
+  assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]), ["Work", "How we work", "Coaching", "About", "Live stats"]);
 });
 
 test("the old address sends people here, and Home's first door opens this page", () => {

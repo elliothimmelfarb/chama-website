@@ -248,3 +248,16 @@ test("every media kit file linked from /brand and llms.txt exists", () => {
   const links = [...new Set((html.brand + file("llms.txt")).match(/\/brand\/kit\/[\w.-]+/g) || [])];
   for (const link of links) assert.ok(existsSync(path.join(ROOT, link)), `${link} is missing`);
 });
+
+test("the live stats page is one click away: from every page's header, phone menu and footer, and from Elliot's section on About", () => {
+  for (const p of built.filter((p) => p.id !== "agent")) {
+    const nav = html[p.id].match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    assert.match(nav, /href="\/about"[^>]*>About<\/a>\s*<a class="nav-link" href="\/stats"/, `${p.file} header has no Live stats link after About`);
+    assert.match(html[p.id].match(/<ul class="menu-pages">[\s\S]*?<\/ul>/)?.[0] ?? "", /href="\/stats"/, `${p.file} phone menu has no link to /stats`);
+    assert.equal((html[p.id].match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0].match(/href="\/stats"/g) ?? []).length, 1, `${p.file} footer should link to /stats once`);
+    const foot = html[p.id].match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0] ?? "";
+    assert.match(foot, /<a href="\/stats">[^<]+<\/a>/, `${p.file} footer has no link to /stats`);
+  }
+  const elliot = html.about.match(/<section class="world ab-elliot[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(elliot, /<a [^>]*href="\/stats"/, "About's Elliot section has no link to /stats");
+});

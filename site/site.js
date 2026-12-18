@@ -36,7 +36,7 @@ export const PAGES = [
   { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-12-08", ogImage: "/og-coaching-2026-12-05b.png" },
   ...CASE_PAGES,
   { id: "about", path: "/about", file: "about.html", nav: "About", inRouter: true, priority: "0.6", lastmod: "2026-11-17" },
-  { id: "stats", path: "/stats", file: "stats.html", nav: null, inRouter: false, priority: "0.5", lastmod: "2026-12-18", ogImage: "/og-stats-2026-12-18.png" },
+  { id: "stats", path: "/stats", file: "stats.html", nav: "Live stats", inRouter: false, priority: "0.5", lastmod: "2026-12-18", ogImage: "/og-stats-2026-12-18.png" },
   { id: "privacy", path: "/privacy", file: "privacy.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-12-01" },
   { id: "brand", path: "/brand", file: "brand/index.html", nav: null, inRouter: false, priority: "0.3", lastmod: "2026-11-16" },
   { id: "agent", path: "/agent", file: "agent.html", nav: null, inRouter: false, noindex: true, lastmod: "2026-11-16" },

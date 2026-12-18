@@ -27,6 +27,7 @@ export const about = {
       // Ends here. Since 2026-11-19 no page says "Every new AI capability is ours on day one."; home's stage beat "When AI can do something new, so can you." carries it.
       "Engineers who learned the craft before AI, weren't afraid of it, and mastered it, can now build anything, fast.",
     ],
+    stats: "See what he's shipping, live",
     // the timeline beside the paragraph: its own facts, in a few words each
     timeline: [
       { when: "2016", what: "Software engineer" },
