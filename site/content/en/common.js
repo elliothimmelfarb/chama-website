@@ -45,6 +45,7 @@ export const common = {
     where: "Based in Lisbon, working worldwide.",
     legal: "Chama Inteligente, Lda. NIPC 519425235.",
     email: "info@chamainteligente.com",
+    stats: "Live stats",
     brand: "Brand",
     privacy: "Privacy",
   },

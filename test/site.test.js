@@ -248,3 +248,12 @@ test("every media kit file linked from /brand and llms.txt exists", () => {
   const links = [...new Set((html.brand + file("llms.txt")).match(/\/brand\/kit\/[\w.-]+/g) || [])];
   for (const link of links) assert.ok(existsSync(path.join(ROOT, link)), `${link} is missing`);
 });
+
+test("the live stats page is one click away: from every page's footer, and from Elliot's section on About", () => {
+  for (const p of built.filter((p) => p.id !== "agent")) {
+    const foot = html[p.id].match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0] ?? "";
+    assert.match(foot, /<a href="\/stats">[^<]+<\/a>/, `${p.file} footer has no link to /stats`);
+  }
+  const elliot = html.about.match(/<section class="world ab-elliot[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(elliot, /<a [^>]*href="\/stats"/, "About's Elliot section has no link to /stats");
+});

@@ -1,5 +1,5 @@
 import { html, raw } from "../html.js";
-import { page, talkClose } from "../parts/chrome.js";
+import { page, talkClose, ARROW } from "../parts/chrome.js";
 import { about as t } from "../content/en/about.js";
 import { logo, PARTNERS } from "../parts/logos.js";
 import { markDraw, STAGE_BUTTONS_CSS } from "../figures/about.js";
@@ -113,7 +113,7 @@ export function render(p) {
         <h2>${t.elliot.h2}</h2>
         ${timeline(t.elliot.timeline)}
       </div>
-      <div class="ab-text">${t.elliot.paras.map((x) => html`<p>${x}</p>`)}</div>
+      <div class="ab-text">${t.elliot.paras.map((x) => html`<p>${x}</p>`)}<a class="more" href="/stats">${t.elliot.stats}${ARROW}</a></div>
     </div>
     <div class="frame" data-layout="split">
       <div class="words">
