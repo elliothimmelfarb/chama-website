@@ -2,21 +2,24 @@
   const root = document.querySelector("[data-stats]");
   if (!root) return;
   const DAY = 86400000;
-  const KEYS = ["deploys", "prs", "sessions", "tokens"];
-  const low = () => document.documentElement.dataset.motion === "low";
+  const NS = "http://www.w3.org/2000/svg";
+  const W = JSON.parse(document.getElementById("stats-words").textContent);
   const $ = (s, el = root) => el.querySelector(s);
   const $$ = (s, el = root) => [...el.querySelectorAll(s)];
-  const words = JSON.parse($("#stats-words").textContent);
+  const low = () => document.documentElement.dataset.motion === "low";
+  const ease = "cubic-bezier(0.23, 1, 0.32, 1)";
 
-  const fmt = (n, key) => {
-    if (key === "tokens") {
-      if (n >= 1e9) return `${(n / 1e9).toFixed(n >= 1e11 ? 0 : 1)}B`;
-      if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`;
-      if (n >= 1e3) return `${Math.round(n / 1e3)}K`;
-    }
-    return Math.round(n).toLocaleString("en-US");
+  const full = (n) => Math.round(n).toLocaleString("en-US");
+  const short = (n) => {
+    const a = Math.abs(n);
+    if (a >= 1e9) return `${(n / 1e9).toFixed(a >= 1e11 ? 0 : 1)}B`;
+    if (a >= 1e6) return `${(n / 1e6).toFixed(a >= 1e8 ? 0 : 1)}M`;
+    if (a >= 1e4) return `${Math.round(n / 1e3)}K`;
+    return full(n);
   };
-  const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const pct = (x) => `${x >= 10 ? Math.round(x) : x.toFixed(1)}%`;
+  const dayName = (iso, year = true) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), timeZone: "UTC" });
   const stamp = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
   const ago = (iso) => {
     const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -25,159 +28,652 @@
     const h = Math.round(m / 60);
     return h < 48 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
   };
+  const el = (tag, attrs = {}, text) => {
+    const e = tag.startsWith("svg:") ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const svg = (name, attrs) => el(`svg:${name}`, attrs);
 
-  function valid(s) {
-    if (s?.v !== 1 || !s.series || !s.totals?.d60 || !s.sources) return false;
-    const n = (Date.parse(s.end) - Date.parse(s.start)) / DAY + 1;
-    return KEYS.every((k) => Array.isArray(s.series[k]) && s.series[k].length === n);
-  }
+  const tip = $("[data-tip]");
+  const showTip = (x, y, lines) => {
+    tip.replaceChildren(...lines.map((l, i) => (i ? el("div", {}, l) : el("b", {}, l))));
+    tip.classList.add("on");
+    const r = tip.getBoundingClientRect();
+    const left = Math.min(window.innerWidth - r.width - 8, Math.max(8, x - r.width / 2));
+    const top = y - r.height - 14 < 8 ? y + 18 : y - r.height - 14;
+    tip.style.transform = `translate(${left}px, ${top}px)`;
+  };
+  const hideTip = () => tip.classList.remove("on");
+  const hoverable = (node, lines) => {
+    const show = (e) => showTip(e.clientX, e.clientY, lines());
+    node.addEventListener("pointerenter", show);
+    node.addEventListener("pointermove", show);
+    node.addEventListener("pointerdown", show);
+    node.addEventListener("pointerleave", hideTip);
+  };
 
-  function slice(s, range) {
-    const n = s.series.deploys.length;
-    let from = 0;
-    if (range === "d60") from = Math.max(0, n - 60);
-    if (range === "year") from = Math.max(0, (Date.parse(`${s.end.slice(0, 4)}-01-01`) - Date.parse(s.start)) / DAY);
-    if (range === "all") {
-      const firsts = KEYS.filter((k) => k !== "prs").map((k) => s.series[k].findIndex((v) => v > 0)).filter((i) => i >= 0);
-      from = firsts.length ? Math.max(0, Math.min(...firsts) - 30) : 0;
-    }
-    const dates = [];
-    for (let i = from; i < n; i++) dates.push(new Date(Date.parse(s.start) + i * DAY).toISOString().slice(0, 10));
-    return { dates, series: Object.fromEntries(KEYS.map((k) => [k, s.series[k].slice(from)])) };
-  }
-
-  function count(el, to, key) {
-    const from = Number(el.dataset.n || 0);
-    el.dataset.n = to;
+  function count(node, to, fmt = full) {
+    const from = Number(node.dataset.n || 0);
+    node.dataset.n = to;
     if (low() || from === to) {
-      el.textContent = fmt(to, key);
+      node.textContent = fmt(to);
       return;
     }
     const t0 = performance.now();
-    const ms = from === 0 ? 1400 : 700;
+    const ms = from === 0 ? 1400 : 600;
     const tick = (t) => {
       const p = Math.min(1, (t - t0) / ms);
-      el.textContent = fmt(from + (to - from) * (1 - (1 - p) ** 4), key);
+      node.textContent = fmt(from + (to - from) * (1 - (1 - p) ** 4));
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
 
-  let snap = null;
-  let range = "d60";
-  let cur = null;
-  const chart = $("[data-chart]");
-  const readout = $("[data-readout]");
-
-  function render() {
-    for (const b of $$("[data-range]")) b.setAttribute("aria-pressed", String(b.dataset.range === range));
-    cur = slice(snap, range);
-    const t = snap.totals[range] ?? {};
-    for (const k of KEYS) count($(`[data-metric="${k}"] [data-value]`), t[k] ?? 0, k);
-    const extra = {
-      deploys: range === "d60" && t.production != null ? `${fmt(t.production)} ${words.more.production}` : "",
-      prs: t.merged != null ? `${fmt(t.merged)} ${words.more.merged}` : "",
-      sessions: t.subagents != null ? `+ ${fmt(t.subagents)} ${words.more.subagents}` : "",
-      tokens: "",
-    };
-    for (const k of KEYS) $(`[data-metric="${k}"] [data-extra]`).textContent = extra[k];
-    $("[data-span]").textContent = `${day(cur.dates[0])} – ${day(cur.dates.at(-1))}`;
-    window.StatsChart.draw(chart, cur, { animate: !low() });
-    idle();
-  }
-
-  function idle() {
-    readout.hidden = true;
-    window.StatsChart.mark(chart, null);
-  }
-
-  function read(i) {
-    readout.hidden = false;
-    readout.replaceChildren();
-    const d = document.createElement("b");
-    d.textContent = day(cur.dates[i]);
-    readout.append(d);
-    for (const k of KEYS) {
-      const span = document.createElement("span");
-      const v = document.createElement("strong");
-      v.textContent = fmt(cur.series[k][i], k);
-      span.append(`${words.metrics[k].label} `, v);
-      readout.append(span);
-    }
-    window.StatsChart.mark(chart, i);
-  }
-
-  const indexAt = (x) => {
-    const box = window.StatsChart.plot(chart).getBoundingClientRect();
-    const f = Math.min(1, Math.max(0, (x - box.left) / box.width));
-    return Math.min(cur.dates.length - 1, Math.round(f * (cur.dates.length - 1)));
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.isIntersecting) {
+          io.unobserve(e.target);
+          e.target.dispatchEvent(new Event("cc:show"));
+        }
+    },
+    { threshold: 0.2 },
+  );
+  const onShow = (node, fn) => {
+    if (low()) return fn(false);
+    node.addEventListener("cc:show", () => fn(true), { once: true });
+    io.observe(node);
   };
-  const onLane = (e) => cur && e.target.closest?.("[data-lane]");
-  chart.addEventListener("pointermove", (e) => onLane(e) ? read(indexAt(e.clientX)) : e.pointerType === "mouse" && cur && idle());
-  chart.addEventListener("pointerdown", (e) => onLane(e) && read(indexAt(e.clientX)));
-  chart.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && cur && idle());
-  chart.addEventListener("keydown", (e) => {
-    if (!cur || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
-    e.preventDefault();
-    const at = Number(chart.dataset.at ?? cur.dates.length - 1);
-    const next = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: cur.dates.length - 1 }[e.key];
-    const i = Math.min(cur.dates.length - 1, Math.max(0, next));
-    chart.dataset.at = i;
-    read(i);
-  });
-  chart.addEventListener("blur", idle);
+  const grow = (nodes, prop = "scaleX", spread = 40) =>
+    nodes.forEach((n, i) => n.animate([{ transform: `${prop}(0)` }, { transform: `${prop}(1)` }], { duration: 900, delay: i * spread, easing: ease, fill: "backwards" }));
+  const draw1 = (path, ms = 1400) => path?.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: ms, easing: ease, fill: "backwards" });
 
-  for (const b of $$("[data-range]"))
-    b.addEventListener("click", () => {
-      if (!snap || range === b.dataset.range) return;
-      range = b.dataset.range;
-      delete chart.dataset.at;
-      render();
+  let S;
+  const dates = [];
+  const width = (node) => Math.max(200, Math.round(node.clientWidth));
+  const cssVar = (name) => getComputedStyle(root).getPropertyValue(name).trim() || "currentColor";
+
+  function header() {
+    $("[data-updated]").textContent = `· ${W.updated} ${ago(S.generatedAt)}`;
+    $("[data-today-date]").textContent = dayName(S.end);
+    for (const li of $$("[data-today]")) count($("[data-value]", li), S.daily[li.dataset.today].at(-1));
+    $("[data-span]").textContent = `${dayName(S.start)} to ${dayName(S.end)}`;
+  }
+
+  function spark(node, vals, color, label) {
+    const w = width(node);
+    const h = 44;
+    node.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const max = Math.max(1, ...vals);
+    const x = (i) => (i / Math.max(1, vals.length - 1)) * w;
+    const y = (v) => h - 2 - (v / max) * (h - 8);
+    const d = vals.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+    const area = svg("path", { d: `${d}L${w} ${h}L0 ${h}Z`, fill: color, "fill-opacity": "0.14" });
+    const line = svg("path", { d, fill: "none", stroke: color, "stroke-width": "1.75", "stroke-linejoin": "round", pathLength: "1", "stroke-dasharray": "1" });
+    const dot = svg("circle", { r: "3.5", fill: color, cx: x(vals.length - 1), cy: y(vals.at(-1)) });
+    const hit = svg("rect", { x: 0, y: -10, width: w, height: h + 10, fill: "transparent" });
+    node.replaceChildren(area, line, dot, hit);
+    const rest = () => {
+      dot.setAttribute("cx", x(vals.length - 1));
+      dot.setAttribute("cy", y(vals.at(-1)));
+    };
+    hit.addEventListener("pointermove", (e) => {
+      const r = node.getBoundingClientRect();
+      const i = Math.max(0, Math.min(vals.length - 1, Math.round(((e.clientX - r.left) / r.width) * (vals.length - 1))));
+      dot.setAttribute("cx", x(i));
+      dot.setAttribute("cy", y(vals[i]));
+      showTip(e.clientX, r.top, [dayName(dates[i]), `${full(vals[i])} ${label}`]);
     });
+    hit.addEventListener("pointerleave", () => {
+      hideTip();
+      rest();
+    });
+    return line;
+  }
+
+  const TILE = {
+    prsMerged: { color: "--c1", series: "merged", unit: "merged", fmt: full, sub: (t) => `${full(t.prsOpened)} opened, in ${t.prRepos} repos` },
+    deploys: { color: "--c4", series: "deploys", unit: "deploys", fmt: full, sub: (t) => `${full(t.prodDeploys)} to production, ${t.vercelProjects} projects` },
+    commits: { color: "--c2", series: "commits", unit: "commits", fmt: full, sub: (t) => `in ${t.repos} repos` },
+    codeLines: { color: "--c3", series: "code", unit: "lines of code", fmt: short, sub: (t) => `+${short(t.linesAdded)} added, −${short(t.linesDeleted)} removed` },
+    testsWritten: { color: "--c5", series: "testRuns", unit: "test runs", fmt: full, sub: (t) => `${full(t.testFilesAdded)} new test files` },
+    sessions: { color: "--accent", series: "agents", unit: "agent sessions", fmt: full, sub: (t) => `plus ${full(t.subagents)} subagents` },
+  };
+
+  function drawSparks(animate) {
+    for (const tile of $$("[data-metric]")) {
+      const c = TILE[tile.dataset.metric];
+      const line = spark($("[data-spark]", tile), S.daily[c.series], cssVar(c.color), c.unit);
+      if (animate) draw1(line, 1300);
+    }
+  }
+
+  function tiles() {
+    for (const tile of $$("[data-metric]")) {
+      const k = tile.dataset.metric;
+      const c = TILE[k];
+      tile.style.setProperty("--tc", `var(${c.color})`);
+      $("[data-extra]", tile).textContent = c.sub(S.totals);
+      onShow(tile, () => count($("[data-value]", tile), S.totals[k], c.fmt));
+    }
+    drawSparks(false);
+    onShow($(".cc-tiles"), (anim) => anim && drawSparks(true));
+  }
+
+  const SERIES = { commits: { color: "--c2", kind: "bar" }, merged: { color: "--c1", kind: "line" }, deploys: { color: "--c4", kind: "area" } };
+  const daily = { range: 60, on: new Set(Object.keys(SERIES)), at: null };
+
+  function drawDaily(animate) {
+    const plot = $('[data-chart="daily"]');
+    const node = $("svg", plot);
+    const n = Math.min(daily.range, dates.length);
+    const from = dates.length - n;
+    const w = width(plot);
+    const h = w < 520 ? 210 : 270;
+    const pad = { l: 34, r: 6, t: 8, b: 22 };
+    const iw = w - pad.l - pad.r;
+    const ih = h - pad.t - pad.b;
+    node.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    node.setAttribute("width", w);
+    node.setAttribute("height", h);
+    const on = [...daily.on];
+    const vals = (k) => S.daily[k].slice(from);
+    const rawMax = Math.max(1, ...on.flatMap((k) => vals(k)));
+    const mag = 10 ** Math.floor(Math.log10(rawMax));
+    const step = rawMax / mag > 5 ? 2 * mag : rawMax / mag > 2 ? mag : mag / 2;
+    const max = Math.ceil(rawMax / step) * step;
+    const x = (i) => pad.l + (i + 0.5) * (iw / n);
+    const y = (v) => pad.t + ih - (v / max) * ih;
+    const kids = [];
+    for (let v = 0; v <= max + 1e-9; v += step) {
+      kids.push(svg("line", { x1: pad.l, x2: w - pad.r, y1: y(v), y2: y(v), stroke: "var(--line)" }));
+      const t = svg("text", { x: pad.l - 6, y: y(v) + 4, "text-anchor": "end" });
+      t.textContent = short(v);
+      kids.push(t);
+    }
+    const color = (k) => `var(${SERIES[k].color})`;
+    const bars = [];
+    if (daily.on.has("commits")) {
+      const bw = Math.max(2, (iw / n) * 0.62);
+      vals("commits").forEach((v, i) => {
+        const b = svg("rect", { x: x(i) - bw / 2, y: y(v), width: bw, height: Math.max(0, y(0) - y(v)), rx: Math.min(3, bw / 2), fill: color("commits"), "fill-opacity": "0.8", style: `transform-origin: 0 ${y(0)}px` });
+        bars.push(b);
+        kids.push(b);
+      });
+    }
+    const pathOf = (vs) => vs.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+    let area;
+    if (daily.on.has("deploys")) {
+      const d = pathOf(vals("deploys"));
+      area = svg("g", {});
+      area.append(svg("path", { d: `${d}L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z`, fill: color("deploys"), "fill-opacity": "0.2" }), svg("path", { d, fill: "none", stroke: color("deploys"), "stroke-width": "1.5" }));
+      kids.push(area);
+    }
+    let line;
+    if (daily.on.has("merged")) {
+      line = svg("path", { d: pathOf(vals("merged")), fill: "none", stroke: color("merged"), "stroke-width": "2.5", "stroke-linejoin": "round", pathLength: "1", "stroke-dasharray": "1" });
+      kids.push(line);
+    }
+    for (const i of [...new Set([0, Math.floor((n - 1) / 2), n - 1])]) {
+      const t = svg("text", { x: x(i), y: h - 4, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle" });
+      t.textContent = i === n - 1 ? "Today" : dayName(dates[from + i], false);
+      kids.push(t);
+    }
+    const hair = svg("line", { y1: pad.t, y2: pad.t + ih, stroke: "var(--fg)", "stroke-opacity": "0" });
+    const dots = on.filter((k) => SERIES[k].kind !== "bar").map((k) => svg("circle", { r: "4.5", fill: color(k), stroke: "var(--panel)", "stroke-width": "2", opacity: "0", "data-k": k }));
+    kids.push(hair, ...dots);
+    node.replaceChildren(...kids);
+
+    const out = $("[data-readout]");
+    const line1 = (title, parts) => {
+      out.replaceChildren(el("b", {}, title));
+      for (const [v, label] of parts) {
+        const s = el("span");
+        s.append(el("strong", {}, full(v)), ` ${label}`);
+        out.append(s);
+      }
+    };
+    const read = (i) => {
+      daily.at = i;
+      const at = from + i;
+      hair.setAttribute("x1", x(i));
+      hair.setAttribute("x2", x(i));
+      hair.setAttribute("stroke-opacity", "0.5");
+      for (const d of dots) {
+        d.setAttribute("cx", x(i));
+        d.setAttribute("cy", y(S.daily[d.dataset.k][at]));
+        d.setAttribute("opacity", "1");
+      }
+      line1(dayName(dates[at]), [
+        [S.daily.commits[at], "commits"],
+        [S.daily.merged[at], "pull requests merged"],
+        [S.daily.deploys[at], "deploys"],
+        [S.daily.agents[at], "agent sessions"],
+        [S.daily.code[at], "lines of code"],
+      ]);
+    };
+    const idle = () => {
+      daily.at = null;
+      hair.setAttribute("stroke-opacity", "0");
+      for (const d of dots) d.setAttribute("opacity", "0");
+      const sum = (k) => S.daily[k].slice(from).reduce((a, b) => a + b, 0);
+      line1(`Last ${n} days`, [
+        [sum("commits"), "commits"],
+        [sum("merged"), "pull requests merged"],
+        [sum("deploys"), "deploys"],
+        [sum("agents"), "agent sessions"],
+      ]);
+    };
+    plot.onpointermove = plot.onpointerdown = (e) => {
+      const r = node.getBoundingClientRect();
+      read(Math.max(0, Math.min(n - 1, Math.floor((((e.clientX - r.left) / r.width) * w - pad.l) / (iw / n)))));
+    };
+    plot.onpointerleave = (e) => e.pointerType === "mouse" && idle();
+    plot.onkeydown = (e) => {
+      const keys = { ArrowLeft: -1, ArrowRight: 1 };
+      if (!(e.key in keys) && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      const cur = daily.at ?? n - 1;
+      read(e.key === "Home" ? 0 : e.key === "End" ? n - 1 : Math.max(0, Math.min(n - 1, cur + keys[e.key])));
+    };
+    plot.onblur = idle;
+    daily.at != null && daily.at < n ? read(daily.at) : idle();
+    if (animate) {
+      grow(bars, "scaleY", 600 / n);
+      draw1(line);
+      area?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 300, easing: "ease-out", fill: "backwards" });
+    }
+  }
+
+  function dailyPanel() {
+    for (const b of $$("[data-range]"))
+      b.addEventListener("click", () => {
+        daily.range = Number(b.dataset.range.slice(1));
+        daily.at = null;
+        for (const o of $$("[data-range]")) o.setAttribute("aria-pressed", String(o === b));
+        drawDaily(!low());
+      });
+    for (const b of $$("[data-series]"))
+      b.addEventListener("click", () => {
+        const k = b.dataset.series;
+        if (daily.on.has(k) && daily.on.size === 1) return;
+        daily.on.has(k) ? daily.on.delete(k) : daily.on.add(k);
+        b.setAttribute("aria-pressed", String(daily.on.has(k)));
+        drawDaily(false);
+      });
+    drawDaily(false);
+    onShow($('[data-panel="daily"]'), (anim) => anim && drawDaily(true));
+  }
+
+  function drawParallel(animate) {
+    const mini = $('[data-chart="parallel"]');
+    const vals = S.daily.parallel;
+    const w = width(mini.parentElement);
+    const h = 56;
+    mini.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    mini.setAttribute("width", w);
+    mini.setAttribute("height", h);
+    const max = Math.max(1, ...vals);
+    const bw = w / vals.length;
+    const bars = vals.map((v, i) => {
+      const bh = Math.max(1, (v / max) * h);
+      const b = svg("rect", { x: i * bw + bw * 0.15, width: Math.max(1, bw * 0.7), y: h - bh, height: bh, rx: 1.5, fill: v === max ? "var(--accent)" : "var(--c0)", style: `transform-origin: 0 ${h}px` });
+      hoverable(b, () => [dayName(dates[i]), `${v} agents at once, at most`]);
+      return b;
+    });
+    mini.replaceChildren(...bars);
+    if (animate) grow(bars, "scaleY", 12);
+  }
+
+  function gauge() {
+    const node = $("[data-gauge]");
+    const peak = S.peak.agents;
+    const top = Math.max(10, Math.ceil((peak * 1.15) / 10) * 10);
+    const cx = 120;
+    const cy = 124;
+    const r = 100;
+    const pt = (f, rr = r) => [cx - rr * Math.cos(Math.PI * f), cy - rr * Math.sin(Math.PI * f)];
+    const arc = (f) => {
+      const [x, y] = pt(f);
+      return `M${cx - r} ${cy}A${r} ${r} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}`;
+    };
+    const kids = [svg("path", { d: arc(1), fill: "none", stroke: "var(--track)", "stroke-width": "16", "stroke-linecap": "round" })];
+    const val = svg("path", { d: arc(peak / top), fill: "none", stroke: "var(--accent)", "stroke-width": "16", "stroke-linecap": "round", pathLength: "1", "stroke-dasharray": "1" });
+    kids.push(val);
+    for (let i = 0; i <= 5; i++) {
+      const v = (top / 5) * i;
+      const [x1, y1] = pt(i / 5, r - 14);
+      const [x2, y2] = pt(i / 5, r - 20);
+      kids.push(svg("line", { x1, y1, x2, y2, stroke: "var(--fg-2)", "stroke-width": "1.5" }));
+      const [tx, ty] = pt(i / 5, r - 32);
+      const t = svg("text", { x: tx, y: ty + 4, "text-anchor": "middle" });
+      t.textContent = v;
+      kids.push(t);
+    }
+    node.replaceChildren(...kids);
+    $("[data-peak-note]").textContent = `${S.peak.sessions} sessions and their subagents, ${dayName(S.peak.agentsAt.slice(0, 10))}`;
+    onShow($('[data-panel="gauge"]'), (anim) => {
+      count($("[data-peak]"), peak);
+      if (anim) draw1(val, 1600);
+      drawParallel(anim);
+    });
+  }
+
+  function hours(animate) {
+    const box = $('[data-chart="hours"]');
+    const w = width(box);
+    const lab = 34;
+    const cell = (w - lab) / 24;
+    const rh = Math.max(cell, 20);
+    const h = 7 * rh + 22;
+    const node = svg("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h });
+    const max = Math.max(1, ...S.hours.flat());
+    const dots = [];
+    S.hours.forEach((row, d) => {
+      const t = svg("text", { x: 0, y: d * rh + rh / 2 + 4 });
+      t.textContent = W.hours.days[d];
+      node.append(t);
+      row.forEach((v, hr) => {
+        const rr = v ? Math.max(1.5, Math.sqrt(v / max) * Math.min(cell, rh) * 0.5) : 1;
+        const c = svg("circle", { cx: lab + hr * cell + cell / 2, cy: d * rh + rh / 2, r: rr.toFixed(2), fill: v ? "var(--accent)" : "var(--c0)", "fill-opacity": v ? (0.3 + 0.7 * (v / max)).toFixed(2) : "0.6" });
+        hoverable(c, () => [`${W.hours.days[d]} ${String(hr).padStart(2, "0")}:00`, `${full(v)} actions`]);
+        dots.push(c);
+        node.append(c);
+      });
+    });
+    for (let hr = 0; hr < 24; hr += 3) {
+      const t = svg("text", { x: lab + hr * cell + cell / 2, y: h - 4, "text-anchor": "middle" });
+      t.textContent = `${String(hr).padStart(2, "0")}h`;
+      node.append(t);
+    }
+    box.replaceChildren(node);
+    if (animate) dots.forEach((c, i) => c.animate([{ r: 0 }, { r: c.getAttribute("r") }], { duration: 700, delay: (i % 24) * 18 + Math.floor(i / 24) * 30, easing: ease, fill: "backwards" }));
+  }
+
+  function bars(list, items, value, colors, fmtv = short) {
+    const max = Math.max(1, ...items.map(value));
+    const fills = [];
+    list.replaceChildren(
+      ...items.map((it, i) => {
+        const li = el("li");
+        const tr = el("span", { class: "tr" });
+        const fl = el("span", { class: "fl", style: `width:${(value(it) / max) * 100}%;--bc:var(${colors[i % colors.length]})` });
+        fills.push(fl);
+        tr.append(fl);
+        li.append(el("span", {}, it.label), tr, el("b", {}, fmtv(value(it))));
+        hoverable(li, () => [it.label, `${full(value(it))} in 60 days`]);
+        return li;
+      }),
+    );
+    return fills;
+  }
+
+  function actions() {
+    const fills = bars($('[data-list="actions"]'), S.actions, (a) => a.count, ["--c1"]);
+    $("[data-actions-foot]").replaceChildren(el("b", {}, short(S.totals.actions)), ` ${W.actions.total} · `, el("b", {}, String(Math.round(S.totals.actions / Math.max(1, S.totals.prompts)))), ` ${W.actions.per}`);
+    onShow($('[data-panel="actions"]'), (anim) => anim && grow(fills, "scaleX", 70));
+  }
+
+  function tests() {
+    const t = S.totals;
+    const f = t.ciPassed / Math.max(1, t.ciRuns);
+    const node = $("[data-ring]");
+    const r = 50;
+    const c = 2 * Math.PI * r;
+    const v = svg("circle", { cx: 60, cy: 60, r, fill: "none", stroke: "var(--c4)", "stroke-width": "12", "stroke-linecap": "round", "stroke-dasharray": `${c * f} ${c}`, transform: "rotate(-90 60 60)" });
+    const label = svg("text", { x: 60, y: 67, "text-anchor": "middle", style: "font-size:21px;font-weight:600;fill:var(--fg)" });
+    label.textContent = pct(f * 100);
+    node.replaceChildren(svg("circle", { cx: 60, cy: 60, r, fill: "none", stroke: "var(--track)", "stroke-width": "12" }), v, label);
+    const one = (n, text) => {
+      const d = el("div");
+      d.append(el("b", {}, n), el("span", {}, text));
+      return d;
+    };
+    $("[data-ci]").replaceChildren(one(`${full(t.ciPassed)}/${full(t.ciRuns)}`, `${W.tests.ci}, ${t.ciRepos} repos`));
+    $("[data-tests]").replaceChildren(one(full(t.testsNow), W.tests.now), one(full(t.testsWritten), W.tests.written), one(full(t.testFilesAdded), W.tests.files), one(full(t.testRuns), W.tests.runs));
+    onShow($('[data-panel="tests"]'), (anim) => anim && v.animate([{ strokeDasharray: `0 ${c}` }, { strokeDasharray: `${c * f} ${c}` }], { duration: 1400, easing: ease }));
+  }
+
+  const PALETTE = ["--c1", "--c2", "--c3", "--c4", "--c5"];
+  const colorFor = (label, i) => (label === "Other" ? "--c0" : PALETTE[i % PALETTE.length]);
+  const nameOf = (it) => it.label ?? it.kind;
+
+  function key(list, items, value, total) {
+    list.replaceChildren(
+      ...items.map((it, i) => {
+        const li = el("li", { style: `--kc:var(${it.color ?? colorFor(nameOf(it), i)})` });
+        li.append(el("i"), el("span", {}, nameOf(it)), el("b", {}, pct((value(it) / total) * 100)));
+        hoverable(li, () => [nameOf(it), full(value(it))]);
+        return li;
+      }),
+    );
+  }
+
+  function split(node, items, value, total, tipLine) {
+    const segs = items.map((it, i) => {
+      const s = el("i", { style: `flex:${value(it) / total};--kc:var(${it.color ?? colorFor(nameOf(it), i)})` });
+      hoverable(s, () => [nameOf(it), tipLine(it)]);
+      return s;
+    });
+    node.replaceChildren(...segs);
+    return segs;
+  }
+
+  function languages() {
+    const items = S.languages.filter((l) => l.lines > 0);
+    const total = items.reduce((a, l) => a + l.lines, 0) || 1;
+    const node = $("[data-donut]");
+    const r = 46;
+    const c = 2 * Math.PI * r;
+    let off = 0;
+    const segs = items.map((l, i) => {
+      const len = (l.lines / total) * c;
+      const s = svg("circle", { cx: 60, cy: 60, r, fill: "none", stroke: `var(${colorFor(l.label, i)})`, "stroke-width": "18", "stroke-dasharray": `${Math.max(0.5, len - 2)} ${c}`, "stroke-dashoffset": -off, transform: "rotate(-90 60 60)" });
+      off += len;
+      hoverable(s, () => [l.label, `${short(l.lines)} lines, ${pct((l.lines / total) * 100)}`]);
+      return s;
+    });
+    const t = svg("text", { x: 60, y: 60, "text-anchor": "middle", style: "font-size:18px;font-weight:600;fill:var(--fg)" });
+    t.textContent = pct((items[0].lines / total) * 100);
+    const t2 = svg("text", { x: 60, y: 76, "text-anchor": "middle" });
+    t2.textContent = items[0].label;
+    node.replaceChildren(...segs, t, t2);
+    key($('[data-list="languages"]'), items, (l) => l.lines, total);
+    const lines = $("[data-lines]");
+    const a = el("span");
+    a.append(el("b", {}, `+${short(S.totals.linesAdded)}`), ` ${W.languages.added}`);
+    const d = el("span");
+    d.append(el("b", {}, `−${short(S.totals.linesDeleted)}`), ` ${W.languages.deleted}`);
+    lines.replaceChildren(a, d);
+    onShow($('[data-panel="languages"]'), (anim) => anim && segs.forEach((s, i) => s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: i * 120, fill: "backwards" })));
+  }
+
+  function models() {
+    const total = S.models.reduce((a, m) => a + m.count, 0) || 1;
+    const a = split($('[data-split="models"]'), S.models, (m) => m.count, total, (m) => `${pct((m.count / total) * 100)} of replies`);
+    key($('[data-list="models"]'), S.models, (m) => m.count, total);
+    const t = S.totals;
+    const cache = Math.round((t.tokens * t.cachePct) / 100);
+    const b = split($('[data-split="tokens"]'), [{ label: W.models.cached, n: cache, color: "--c3" }, { label: W.models.fresh, n: t.tokens - cache, color: "--c2" }], (x) => x.n, t.tokens || 1, (x) => `${short(x.n)} tokens`);
+    $("[data-tokens]").replaceChildren(el("b", {}, short(t.tokens)), ` ${W.models.tokens}, ${pct(t.cachePct)} ${W.models.cache}`);
+    onShow($('[data-panel="models"]'), (anim) => anim && grow([...a, ...b], "scaleX", 90));
+  }
+
+  function squarify(items, x, y, w, h) {
+    const total = items.reduce((a, it) => a + it.v, 0) || 1;
+    const out = [];
+    let rest = items.map((it) => ({ ...it, a: (it.v * w * h) / total }));
+    while (rest.length) {
+      const side = Math.min(w, h);
+      const worst = (r) => {
+        const s = r.reduce((a, it) => a + it.a, 0);
+        return Math.max(...r.map((it) => Math.max((side * side * it.a) / (s * s), (s * s) / (side * side * it.a))));
+      };
+      const row = [rest[0]];
+      let i = 1;
+      while (i < rest.length && worst([...row, rest[i]]) <= worst(row)) row.push(rest[i++]);
+      const s = row.reduce((a, it) => a + it.a, 0);
+      const thick = s / side;
+      let off = 0;
+      for (const it of row) {
+        const len = it.a / thick;
+        out.push(w >= h ? { ...it, x, y: y + off, w: thick, h: len } : { ...it, x: x + off, y, w: len, h: thick });
+        off += len;
+      }
+      if (w >= h) {
+        x += thick;
+        w -= thick;
+      } else {
+        y += thick;
+        h -= thick;
+      }
+      rest = rest.slice(i);
+    }
+    return out;
+  }
+
+  function projects(animate) {
+    const box = $('[data-chart="projects"]');
+    const w = width(box);
+    const h = box.clientHeight || 300;
+    const items = S.projects.filter((p) => p.commits > 0).map((p) => ({ ...p, v: p.commits }));
+    const cells = squarify(items, 0, 0, w, h);
+    const maxTests = Math.max(1, ...items.map((p) => p.tests));
+    const tiles = cells.map((c) => {
+      const mix = Math.round(35 + 65 * Math.sqrt(c.tests / maxTests));
+      const tone = c.name ? `color-mix(in srgb, var(--c2) ${mix}%, var(--data-ground))` : `color-mix(in srgb, var(--c1) ${Math.round(mix * 0.55)}%, var(--data-ground))`;
+      const d = el("div", { style: `left:${c.x + 1.5}px;top:${c.y + 1.5}px;width:${Math.max(0, c.w - 3)}px;height:${Math.max(0, c.h - 3)}px;--mc:${tone}` });
+      if (c.w > 70 && c.h > 36) d.append(el("b", {}, c.name ?? W.projects.private), el("span", {}, `${full(c.commits)} commits`));
+      hoverable(d, () => [c.name ?? W.projects.private, `${full(c.commits)} commits`, `${full(c.tests)} tests`, c.ciRuns ? `${c.ciPassed} of ${c.ciRuns} CI runs passed` : "No CI runs"]);
+      return d;
+    });
+    box.replaceChildren(...tiles);
+    if (animate) tiles.forEach((t, i) => t.animate([{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: i * 22, easing: ease, fill: "backwards" }));
+  }
+
+  function routines() {
+    const total = S.routines.reduce((a, r) => a + r.runs, 0) || 1;
+    $("[data-routines-total]").replaceChildren(el("b", {}, full(S.totals.cloudSessions)), ` ${W.routines.sub}`);
+    const segs = split($('[data-split="routines"]'), S.routines, (r) => r.runs, total, (r) => `${full(r.runs)} runs`);
+    key($('[data-list="routines"]'), S.routines, (r) => r.runs, total);
+    onShow($('[data-panel="routines"]'), (anim) => anim && grow(segs, "scaleX", 90));
+  }
+
+  function calendar(animate) {
+    const box = $('[data-chart="calendar"]');
+    const counts = S.calendar.counts;
+    const start = Date.parse(`${S.calendar.start}T00:00:00Z`);
+    const firstDow = (new Date(start).getUTCDay() + 6) % 7;
+    const weeks = Math.ceil((counts.length + firstDow) / 7);
+    const w = width(box);
+    const gap = 3;
+    const size = Math.max(6, Math.min(26, (w - 30) / weeks - gap));
+    const node = svg("svg", { width: Math.min(w, 30 + weeks * (size + gap)), height: 7 * (size + gap) + 18 });
+    const max = Math.max(1, ...counts);
+    const cells = [];
+    let lastMonth = "";
+    counts.forEach((v, i) => {
+      const t = start + i * DAY;
+      const pos = i + firstDow;
+      const col = Math.floor(pos / 7);
+      const row = pos % 7;
+      const iso = new Date(t).toISOString().slice(0, 10);
+      const month = new Date(t).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+      if (month !== lastMonth && (row === 0 || i === 0)) {
+        lastMonth = month;
+        const lbl = svg("text", { x: 30 + col * (size + gap), y: 10 });
+        lbl.textContent = month;
+        node.append(lbl);
+      }
+      const c = svg("rect", { x: 30 + col * (size + gap), y: 16 + row * (size + gap), width: size, height: size, rx: 2.5, fill: v ? "var(--accent)" : "var(--track)", "fill-opacity": v ? (0.25 + 0.75 * Math.sqrt(v / max)).toFixed(2) : "1" });
+      hoverable(c, () => [dayName(iso), `${full(v)} contributions`]);
+      cells.push(c);
+      node.append(c);
+    });
+    for (const [row, label] of [[0, "Mon"], [2, "Wed"], [4, "Fri"]]) {
+      const t = svg("text", { x: 0, y: 16 + row * (size + gap) + size - 1 });
+      t.textContent = label;
+      node.append(t);
+    }
+    box.replaceChildren(node);
+    if (animate) cells.forEach((c, i) => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: Math.floor(i / 7) * 22, fill: "backwards" }));
+  }
+
+  function wrapped() {
+    $('[data-wrapped="deployments"]').textContent = full(S.wrapped.deployments);
+    $('[data-wrapped="streak"]').textContent = full(S.wrapped.longestStreakDays);
+  }
+
+  function allTime() {
+    const a = S.allTime;
+    $("[data-since]").textContent = a.since ? `${W.allTime.since} ${dayName(a.since)}` : "";
+    const v = { sessions: a.sessions, subagents: a.subagents, prs: a.prsOpened, tokens: a.tokens, testRuns: a.testRuns, projects: a.projects };
+    for (const d of $$("[data-all]")) onShow(d, () => count($("[data-value]", d), v[d.dataset.all], d.dataset.all === "tokens" ? short : full));
+  }
 
   function sources() {
-    const list = $("[data-sources]");
-    list.replaceChildren();
-    for (const s of Object.values(snap.sources)) {
-      const li = document.createElement("li");
-      li.dataset.source = "";
-      const what = document.createElement("span");
-      what.textContent = s.what;
-      const when = document.createElement("time");
-      if (s.asOf) when.dateTime = s.asOf;
-      when.textContent = s.asOf ? `${words.asOf} ${stamp(s.asOf)}` : "";
-      li.append(what, when);
-      list.append(li);
-    }
-    const w = snap.wrapped;
-    if (w) {
-      const li = document.createElement("li");
-      li.dataset.source = "";
-      const what = document.createElement("span");
-      what.textContent = `${w.what}: ${fmt(w.deployments)} deploys, ${day(w.from)} – ${day(w.to)}, ${w.percentile}`;
-      const when = document.createElement("time");
-      when.dateTime = w.asOf;
-      when.textContent = `${words.asOf} ${day(w.asOf)}`;
-      li.append(what, when);
-      list.append(li);
-    }
-    $("[data-updated]").textContent = `${words.updated} ${ago(snap.generatedAt)}`;
+    $("[data-sources]").replaceChildren(
+      ...Object.values(S.sources).map((s) => {
+        const li = el("li", { "data-source": "" });
+        li.append(el("span", {}, s.what), el("time", s.asOf ? { datetime: s.asOf } : {}, s.asOf ? `${W.asOf} ${stamp(s.asOf)}` : ""));
+        return li;
+      }),
+    );
   }
 
-  function unavailable() {
-    root.dataset.state = "unavailable";
-    $("[data-unavailable]").hidden = false;
+  function valid(s) {
+    if (s?.v !== 2 || !s.daily || !s.totals || !s.peak || !Array.isArray(s.hours)) return false;
+    const n = Math.round((Date.parse(s.end) - Date.parse(s.start)) / DAY) + 1;
+    return n > 0 && ["commits", "merged", "deploys", "agents", "code", "parallel", "testRuns"].every((k) => Array.isArray(s.daily[k]) && s.daily[k].length === n);
+  }
+
+  function draw() {
+    header();
+    tiles();
+    dailyPanel();
+    gauge();
+    hours(false);
+    onShow($('[data-panel="hours"]'), (anim) => anim && hours(true));
+    actions();
+    tests();
+    languages();
+    models();
+    projects(false);
+    onShow($('[data-panel="projects"]'), (anim) => anim && projects(true));
+    routines();
+    calendar(false);
+    onShow($('[data-panel="calendar"]'), (anim) => anim && calendar(true));
+    wrapped();
+    allTime();
+    sources();
+    let lastW = root.clientWidth;
+    new ResizeObserver(() => {
+      if (Math.abs(root.clientWidth - lastW) < 8) return;
+      lastW = root.clientWidth;
+      drawDaily(false);
+      drawSparks(false);
+      drawParallel(false);
+      hours(false);
+      projects(false);
+      calendar(false);
+    }).observe(root);
+    setInterval(() => ($("[data-updated]").textContent = `· ${W.updated} ${ago(S.generatedAt)}`), 30000);
   }
 
   fetch("/api/stats", { headers: { accept: "application/json" } })
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null)
     .then((s) => {
-      if (!valid(s)) return unavailable();
-      snap = s;
+      if (!valid(s)) {
+        root.dataset.state = "unavailable";
+        $("[data-unavailable]").hidden = false;
+        return;
+      }
+      S = s;
+      for (let t = Date.parse(`${s.start}T00:00:00Z`); t <= Date.parse(`${s.end}T00:00:00Z`); t += DAY) dates.push(new Date(t).toISOString().slice(0, 10));
       root.dataset.state = "live";
-      sources();
-      render();
-      setInterval(() => ($("[data-updated]").textContent = `${words.updated} ${ago(snap.generatedAt)}`), 30000);
+      draw();
     });
 })();

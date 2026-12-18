@@ -1,114 +1,147 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readTranscript, claudeDays, claudeTotals, cloudRunsFrom, mergeLedger, deployTotals, prTotals, buildSnapshot } from "./numbers.js";
+import { cloudRunsFrom, routineKind, toSnapshot } from "./numbers.js";
 
-const NOW = new Date("2026-12-18T12:00:00Z");
-
-const line = (o) => JSON.stringify(o);
-const assistant = (id, ts, u) => line({ type: "assistant", timestamp: ts, message: { id, usage: u } });
-
-test("a transcript counts each assistant message once, with input, output and both caches as tokens", () => {
-  const text = [
-    line({ type: "user", timestamp: "2026-12-01T10:00:00Z" }),
-    assistant("m1", "2026-12-01T10:00:05Z", { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 100, cache_creation_input_tokens: 20 }),
-    assistant("m1", "2026-12-01T10:00:06Z", { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 100, cache_creation_input_tokens: 20 }),
-    "not json",
-  ].join("\n");
-  const t = readTranscript(text);
-  assert.equal(t.start, "2026-12-01T10:00:00Z");
-  assert.deepEqual(t.messages, [{ id: "m1", ts: "2026-12-01T10:00:05Z", output: 5, total: 135 }]);
-});
-
-const transcripts = [
-  { kind: "session", start: "2026-10-01T09:00:00Z", messages: [{ id: "a", ts: "2026-10-01T09:01:00Z", output: 1, total: 10 }] },
-  { kind: "session", start: "2026-12-10T09:00:00Z", messages: [{ id: "b", ts: "2026-12-10T09:01:00Z", output: 2, total: 20 }] },
-  { kind: "subagent", start: "2026-12-10T09:02:00Z", messages: [{ id: "c", ts: "2026-12-11T00:00:00Z", output: 3, total: 30 }, { id: "b", ts: "2026-12-10T09:01:00Z", output: 2, total: 20 }] },
-  { kind: "session", start: null, messages: [] },
-];
-
-test("Claude Code days put a session on the day it started and tokens on the day they were spent", () => {
-  assert.deepEqual(claudeDays(transcripts), {
-    "2026-10-01": { sessions: 1, subagents: 0, tokens: 10 },
-    "2026-12-10": { sessions: 1, subagents: 1, tokens: 20 },
-    "2026-12-11": { sessions: 0, subagents: 0, tokens: 30 },
-  });
-});
-
-test("Claude Code totals use the resume's cutoff: now minus the window, to the millisecond", () => {
-  const t = claudeTotals(transcripts, NOW);
-  assert.deepEqual(t.d60, { sessions: 1, subagents: 1, tokens: 50 });
-  assert.deepEqual(t.year, { sessions: 2, subagents: 1, tokens: 60 });
-  assert.deepEqual(t.all, { sessions: 2, subagents: 1, tokens: 60 });
-});
-
-test("cloud runs are read from RemoteTrigger list_runs results, inline or persisted", () => {
-  const body = { trigger_id: "trig_1", data: [{ id: "cse_1", created_at: "2026-12-17T19:15:20Z" }, { id: "cse_2", created_at: "2026-12-16T08:00:00Z" }], next_cursor: "x" };
+test("cloud runs are read from RemoteTrigger list_runs results, with the routine's name from the run title", () => {
+  const body = {
+    trigger_id: "trig_1",
+    data: [
+      { id: "cse_1", title: "⚡ Hearth engineering", created_at: "2026-12-17T19:15:20Z" },
+      { id: "cse_2", title: "⚡ Hearth engineering", created_at: "2026-12-16T08:00:00Z" },
+    ],
+    next_cursor: "x",
+  };
   const result = `HTTP 200\n${JSON.stringify(body)}\n\n→ older runs exist: pass cursor="x"`;
   assert.deepEqual(cloudRunsFrom(result), [
-    { id: "cse_1", date: "2026-12-17" },
-    { id: "cse_2", date: "2026-12-16" },
+    { id: "cse_1", at: "2026-12-17T19:15:20Z", date: "2026-12-17", routine: "Hearth engineering" },
+    { id: "cse_2", at: "2026-12-16T08:00:00Z", date: "2026-12-16", routine: "Hearth engineering" },
   ]);
-  assert.deepEqual(cloudRunsFrom("HTTP 200\n{\"data\":[{\"id\":\"trig_1\"}]}"), []);
+  assert.deepEqual(cloudRunsFrom('HTTP 200\n{"data":[{"id":"trig_1"}]}'), []);
   assert.deepEqual(cloudRunsFrom("something else"), []);
 });
 
-test("the ledger never forgets a day, and keeps the larger count when a source loses history", () => {
-  const old = { "2026-10-01": 5, "2026-10-02": 3 };
-  const fresh = { "2026-10-02": 1, "2026-10-03": 7 };
-  assert.deepEqual(mergeLedger(old, fresh), { "2026-10-01": 5, "2026-10-02": 3, "2026-10-03": 7 });
+test("routines are shown by the kind of job, never by the client they run for", () => {
+  assert.equal(routineKind("LA Metal feedback"), "Feedback");
+  assert.equal(routineKind("Hearth engineering"), "Engineering");
+  assert.equal(routineKind("LA Metal weekly security review"), "Security review");
+  assert.equal(routineKind("VSF weekly bot check-up"), "Check-ups");
+  assert.equal(routineKind("Arcade drop"), "Other");
 });
 
-const wrapped = { from: "2026-01-01", to: "2026-11-30", deployments: 3311 };
+const days = ["2026-12-16", "2026-12-17", "2026-12-18"];
+const stats = {
+  asOf: new Date("2026-12-18T17:00:00Z"),
+  days,
+  codeDaily: [100, 200, 300],
+  prsDaily: [3, 4, 5],
+  deploysDaily: [6, 7, 8],
+  agentsDaily: [9, 10, 11],
+  parallelDaily: [2, 3, 4],
+  calendar: [{ date: "2026-12-13", count: 1 }, { date: "2026-12-18", count: 9 }],
+  contributions: 9849,
+  prsMerged: 11, prsOpened: 12, prRepos: 3, deploys: 21, prodDeploys: 9, vercelProjects: 2, commits: 30, repos: 4,
+  codeLines: 600, testsWritten: 40, testFilesAdded: 5, testsNow: 400, testRuns: 50, ciRuns: 10, ciPassed: 9, ciRepos: 2,
+  sessions: 30, cloudSessions: 10, subagents: 7, prompts: 8, toolCalls: 200, filesTouched: 70, projects: 6,
+  peakAgents: { peak: 44, at: "2026-11-17T09:26:18.502Z" },
+  peakSessions: { peak: 14, at: "2026-11-17T09:26:39.112Z" },
+  tokens: 1000, cacheHitRate: 0.976,
+  hours: Array.from({ length: 7 }, (_, d) => Array.from({ length: 24 }, (_, h) => d + h)),
+  tools: [{ label: "Ran commands", count: 150 }, { label: "Read files", count: 50 }],
+  models: [{ name: "claude-opus-5-5", count: 93 }, { name: "claude-fable-5-2", count: 6 }, { name: "claude-opus-4-6", count: 1 }],
+  languages: [{ label: "TypeScript", lines: 500 }, { label: "Other", lines: 100 }],
+  wrapped: {
+    source: "Vercel Wrapped 2026 email to someone@example.com",
+    period: "2026-01-01..2026-11-30 (UTC)",
+    deployments: 3311,
+    percentile: "top 1% of Vercel deployers",
+    projectsCreated: 48,
+    busiestMonth: { month: "2026-11", deployments: 1619 },
+    longestStreakDays: 43,
+    daysDeployed: 110,
+    requestsServed: 4100000,
+  },
+};
+const raw = {
+  claude: {
+    generatedAt: "2026-12-18T16:52:37Z",
+    since: "2026-06-28T15:49:48Z",
+    allTime: { sessions: 2237, subagents: 6346, totalTokens: 63e9, prompts: 17620, toolCalls: 388029, commits: 10237, prsCreated: 2233, projects: 74, testRuns: 20539 },
+    daily: [
+      { date: "2026-12-17", testRuns: 5, prompts: 2, toolCalls: 40, totalTokens: 900 },
+      { date: "2026-12-18", testRuns: 6, prompts: 3, toolCalls: 60, totalTokens: 100 },
+    ],
+  },
+  git: {
+    generatedAt: "2026-12-18T16:58:06Z",
+    linesAdded: 500, linesDeleted: 100,
+    perRepo: [
+      { repo: "chama-hearth", commits: 399, testCasesNow: 1263 },
+      { repo: "la-metal", commits: 285, testCasesNow: 3529 },
+      { repo: "chama-website", commits: 279, testCasesNow: 362 },
+    ],
+    daily: [{ date: "2026-12-16", commits: 9 }, { date: "2026-12-18", commits: 21 }],
+  },
+  github: { generatedAt: "2026-12-18T16:57:25Z", allTime: { opened: 2146, merged: 2113, repos: 38 }, daily: [{ date: "2026-12-18", opened: 5, merged: 4 }] },
+  ci: { generatedAt: "2026-12-18T16:55:53Z", reposPushed: 34, daily: [{ date: "2026-12-17", runs: 3, passed: 3 }], perRepo: [{ repo: "chama-hearth", runs: 18, passed: 18 }, { repo: "la-metal", runs: 4, passed: 3 }] },
+  vercel: { generatedAt: "2026-12-18T17:02:46Z", daysDeployed: 47, busiestDay: ["2026-11-26", 166] },
+  cloud: { generatedAt: "2026-12-18T16:21:52Z", byTrigger: { "LA Metal feedback": 769, "VSF feedback": 47, "Hearth engineering": 20, "Arcade drop": 142 } },
+};
 
-test("deploys: 60 days from the API, the year and all time from Wrapped plus every day after it", () => {
-  const deploys = [
-    { created: Date.parse("2026-12-01T00:00:00Z"), target: "production", project: "a" },
-    { created: Date.parse("2026-12-17T00:00:00Z"), target: "preview", project: "b" },
-    { created: Date.parse("2026-10-01T00:00:00Z"), target: "preview", project: "a" },
-  ];
-  const ledger = { "2025-11-12": 2, "2026-10-01": 1, "2026-12-01": 1, "2026-12-17": 1 };
-  const t = deployTotals(deploys, ledger, wrapped, NOW);
-  assert.deepEqual(t.d60, { deploys: 2, production: 1, projects: 2 });
-  assert.deepEqual(t.year, { deploys: 3313 });
-  assert.deepEqual(t.all, { deploys: 3315 });
+test("the snapshot carries the resume's numbers, aligned to the same days, ending today", () => {
+  const s = toSnapshot({ stats, raw, publicRepos: new Set(["chama-website", "la-metal"]) });
+  assert.equal(s.v, 2);
+  assert.equal(s.start, "2026-12-16");
+  assert.equal(s.end, "2026-12-18");
+  assert.deepEqual(s.daily.code, [100, 200, 300]);
+  assert.deepEqual(s.daily.prs, [3, 4, 5]);
+  assert.deepEqual(s.daily.merged, [0, 0, 4]);
+  assert.deepEqual(s.daily.commits, [9, 0, 21]);
+  assert.deepEqual(s.daily.ciRuns, [0, 3, 0]);
+  assert.deepEqual(s.daily.testRuns, [0, 5, 6]);
+  assert.deepEqual(s.daily.tokens, [0, 900, 100]);
+  assert.equal(s.totals.prsMerged, 11);
+  assert.equal(s.totals.sessions, 30);
+  assert.equal(s.totals.cachePct, 97.6);
+  assert.equal(s.totals.linesAdded, 500);
+  assert.equal(s.totals.reposPushed, 34);
+  assert.deepEqual(s.peak, { agents: 44, agentsAt: "2026-11-17T09:26:18.502Z", sessions: 14, sessionsAt: "2026-11-17T09:26:39.112Z" });
+  assert.equal(s.hours.length, 7);
+  assert.equal(s.hours[0].length, 24);
+  assert.deepEqual(s.calendar, { start: "2026-12-13", counts: [1, 9] });
+  assert.equal(s.allTime.sessions, 2237 + 978);
+  assert.equal(s.allTime.since, "2026-06-28");
 });
 
-test("PRs: authored, by creation time, with merged and repos", () => {
-  const prs = [
-    { createdAt: "2026-12-01T00:00:00Z", mergedAt: "2026-12-01T01:00:00Z", repo: "x/a" },
-    { createdAt: "2026-11-01T00:00:00Z", mergedAt: null, repo: "x/b" },
-    { createdAt: "2025-03-01T00:00:00Z", mergedAt: "2025-03-02T00:00:00Z", repo: "x/a" },
-  ];
-  const t = prTotals(prs, NOW);
-  assert.deepEqual(t.d60, { prs: 2, merged: 1, repos: 2 });
-  assert.deepEqual(t.year, { prs: 2, merged: 1, repos: 2 });
-  assert.deepEqual(t.all, { prs: 3, merged: 2, repos: 2 });
+test("the snapshot names only public repos, never LA Metal, and drops the email the Wrapped figures came from", () => {
+  const s = toSnapshot({ stats, raw, publicRepos: new Set(["chama-website", "la-metal"]) });
+  assert.deepEqual(s.projects, [
+    { name: null, commits: 399, tests: 1263, ciRuns: 18, ciPassed: 18 },
+    { name: null, commits: 285, tests: 3529, ciRuns: 4, ciPassed: 3 },
+    { name: "chama-website", commits: 279, tests: 362, ciRuns: 0, ciPassed: 0 },
+  ]);
+  const text = JSON.stringify(s);
+  assert.doesNotMatch(text, /la-metal|LA Metal|VSF|Hearth engineering|@/);
+  assert.deepEqual(s.routines, [
+    { kind: "Feedback", runs: 816 },
+    { kind: "Other", runs: 142 },
+    { kind: "Engineering", runs: 20 },
+  ]);
+  assert.deepEqual(s.wrapped, { deployments: 3311, percentile: "top 1% of Vercel deployers", from: "2026-01-01", to: "2026-11-30", longestStreakDays: 43, daysDeployed: 110, busiestMonth: "2026-11", busiestMonthDeploys: 1619, projectsCreated: 48 });
 });
 
-test("the snapshot carries only counts, aligned daily series, and each source's time", () => {
-  const snap = buildSnapshot({
-    now: NOW,
-    ledgers: {
-      deploys: { "2026-12-16": 4 },
-      prs: { "2026-12-15": 2 },
-      sessions: { "2026-12-17": 3 },
-      cloud: { "2026-12-17": 1 },
-      subagents: {},
-      tokens: { "2026-12-17": 900 },
-    },
-    totals: {
-      d60: { deploys: 4, production: 1, projects: 1, prs: 2, merged: 2, repos: 1, sessions: 4, subagents: 0, tokens: 900 },
-      year: { deploys: 4, prs: 2, merged: 2, repos: 1, sessions: 4, subagents: 0, tokens: 900 },
-      all: { deploys: 4, prs: 2, merged: 2, repos: 1, sessions: 4, subagents: 0, tokens: 900 },
-    },
-    sources: { vercel: "2026-12-18T11:00:00Z", github: "2026-12-18T11:00:00Z", claude: "2026-12-18T11:00:00Z", cloud: "2026-12-18T08:00:00Z" },
-    wrapped: { ...wrapped, percentile: "top 1%", asOf: "2026-12-17" },
-  });
-  assert.equal(snap.start, "2026-12-15");
-  assert.equal(snap.end, "2026-12-18");
-  assert.deepEqual(snap.series.deploys, [0, 4, 0, 0]);
-  assert.deepEqual(snap.series.sessions, [0, 0, 4, 0]);
-  assert.deepEqual(snap.series.tokens, [0, 0, 900, 0]);
-  assert.equal(snap.sources.cloud.asOf, "2026-12-18T08:00:00Z");
-  assert.equal(snap.wrapped.deployments, 3311);
+test("models are shown by family and version, and the tiny ones fold into Other", () => {
+  const s = toSnapshot({ stats, raw, publicRepos: new Set() });
+  assert.deepEqual(s.models, [
+    { label: "Opus 5.5", count: 93 },
+    { label: "Fable 5.2", count: 6 },
+    { label: "Other", count: 1 },
+  ]);
+});
+
+test("each source keeps its own time", () => {
+  const s = toSnapshot({ stats, raw, publicRepos: new Set() });
+  assert.equal(s.sources.git.asOf, "2026-12-18T16:58:06Z");
+  assert.equal(s.sources.vercel.asOf, "2026-12-18T17:02:46Z");
+  assert.equal(s.sources.cloud.asOf, "2026-12-18T16:21:52Z");
+  assert.ok(Object.values(s.sources).every((x) => typeof x.what === "string" && x.what.length > 10));
 });

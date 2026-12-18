@@ -86,6 +86,13 @@
   --on-accent: #141412;
   --scrim-sheet: rgb(20 20 18 / 0.32);
   --shadow-float: 0 18px 48px -24px rgb(20 20 18 / 0.35), 0 2px 6px -2px rgb(20 20 18 / 0.12);
+  --data-1: #e4521b;
+  --data-2: #3d6fb5;
+  --data-3: #b07c0c;
+  --data-4: #0b8f84;
+  --data-5: #8e55a6;
+  --data-ground: #2a2622;
+  --data-ink: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -101,6 +108,11 @@
     --on-accent: #141412;
     --scrim-sheet: rgb(0 0 0 / 0.5);
     --shadow-float: 0 18px 48px -20px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(243 240 232 / 0.06);
+    --data-1: #ec5a22;
+    --data-2: #6f9ee0;
+    --data-3: #c08f22;
+    --data-4: #25a296;
+    --data-5: #b47ccd;
   }
 }
 :root[data-theme="dark"] {
@@ -116,6 +128,11 @@
   --on-accent: #141412;
   --scrim-sheet: rgb(0 0 0 / 0.5);
   --shadow-float: 0 18px 48px -20px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(243 240 232 / 0.06);
+  --data-1: #ec5a22;
+  --data-2: #6f9ee0;
+  --data-3: #c08f22;
+  --data-4: #25a296;
+  --data-5: #b47ccd;
 }
 
 /* ---- 3. Grounds ------------------------------------------------------

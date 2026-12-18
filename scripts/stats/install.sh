@@ -9,7 +9,7 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 NODE=$(command -v node)
 
 mkdir -p "$BIN" "$HOME/Library/LaunchAgents"
-cp "$HERE/collect.mjs" "$HERE/numbers.js" "$HERE/wrapped-2026.json" "$BIN/"
+cp "$HERE/collect.mjs" "$HERE/numbers.js" "$BIN/"
 
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>

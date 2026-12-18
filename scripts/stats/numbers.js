@@ -1,169 +1,168 @@
-const DAY = 86400000;
-export const WINDOW_DAYS = 60;
-
 const day = (ts) => ts.slice(0, 10);
-const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
-const cutoffOf = (now) => new Date(now.getTime() - WINDOW_DAYS * DAY).toISOString();
-const yearStartOf = (now) => `${now.getUTCFullYear()}-01-01`;
-
-export function readTranscript(text) {
-  let start = null;
-  const seen = new Map();
-  for (const line of text.split("\n")) {
-    if (!line.includes('"timestamp"')) continue;
-    let row;
-    try {
-      row = JSON.parse(line);
-    } catch {
-      continue;
-    }
-    if (!row.timestamp) continue;
-    if (row.type === "user" || row.type === "assistant") start ??= row.timestamp;
-    const m = row.message;
-    if (row.type !== "assistant" || !m?.usage || !m.id || seen.has(m.id)) continue;
-    const u = m.usage;
-    const output = u.output_tokens ?? 0;
-    const total = (u.input_tokens ?? 0) + output + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
-    seen.set(m.id, { id: m.id, ts: row.timestamp, output, total });
-  }
-  return { start, messages: [...seen.values()] };
-}
-
-function eachCounted(transcripts, onTranscript, onMessage) {
-  const seen = new Set();
-  for (const t of transcripts) {
-    if (!t.start || t.messages.length === 0) continue;
-    onTranscript(t, t.kind === "session" ? "sessions" : "subagents");
-    for (const m of t.messages) {
-      if (seen.has(m.id)) continue;
-      seen.add(m.id);
-      onMessage(m);
-    }
-  }
-}
-
-export function claudeDays(transcripts) {
-  const days = {};
-  const at = (d) => (days[d] ??= { sessions: 0, subagents: 0, tokens: 0 });
-  eachCounted(
-    transcripts,
-    (t, key) => at(day(t.start))[key]++,
-    (m) => (at(day(m.ts)).tokens += m.total),
-  );
-  return Object.fromEntries(Object.entries(days).sort(([a], [b]) => a.localeCompare(b)));
-}
-
-export function claudeTotals(transcripts, now) {
-  const from = { d60: cutoffOf(now), year: yearStartOf(now), all: "" };
-  const totals = Object.fromEntries(Object.keys(from).map((k) => [k, { sessions: 0, subagents: 0, tokens: 0 }]));
-  eachCounted(
-    transcripts,
-    (t, key) => {
-      for (const k in from) if (t.start >= from[k]) totals[k][key]++;
-    },
-    (m) => {
-      for (const k in from) if (m.ts >= from[k]) totals[k].tokens += m.total;
-    },
-  );
-  return totals;
-}
 
 export function cloudRunsFrom(result) {
   if (typeof result !== "string" || !result.startsWith("HTTP 200\n")) return [];
-  const body = result.slice(9).split("\n")[0];
   let parsed;
   try {
-    parsed = JSON.parse(body);
+    parsed = JSON.parse(result.slice(9).split("\n")[0]);
   } catch {
     return [];
   }
   if (typeof parsed?.trigger_id !== "string" || !Array.isArray(parsed.data)) return [];
   return parsed.data
     .filter((r) => typeof r?.id === "string" && typeof r.created_at === "string")
-    .map((r) => ({ id: r.id, date: day(r.created_at) }));
+    .map((r) => ({ id: r.id, at: r.created_at, date: day(r.created_at), routine: String(r.title ?? "").replace(/^\W+/u, "").trim() }));
 }
 
-export function mergeLedger(old = {}, fresh = {}) {
-  const out = { ...old };
-  for (const [d, n] of Object.entries(fresh)) out[d] = Math.max(out[d] ?? 0, n);
-  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+export function routineKind(name) {
+  if (/feedback/i.test(name)) return "Feedback";
+  if (/engineering/i.test(name)) return "Engineering";
+  if (/security/i.test(name)) return "Security review";
+  if (/check-?up/i.test(name)) return "Check-ups";
+  return "Other";
 }
 
-const sumDays = (ledger, test) => Object.entries(ledger).reduce((n, [d, v]) => (test(d) ? n + v : n), 0);
+const NEVER_NAMED = /la-?metal/i;
 
-export function deployTotals(deploys, ledger, wrapped, now) {
-  const cutoff = now.getTime() - WINDOW_DAYS * DAY;
-  const recent = deploys.filter((d) => d.created >= cutoff);
-  const outside = (d) => d < wrapped.from || d > wrapped.to;
-  const span = (from) => sumDays(ledger, (d) => d >= from && outside(d)) + (wrapped.from >= from ? wrapped.deployments : 0);
-  return {
-    d60: {
-      deploys: recent.length,
-      production: recent.filter((d) => d.target === "production").length,
-      projects: new Set(recent.map((d) => `${d.team}/${d.project}`)).size,
-    },
-    year: { deploys: span(yearStartOf(now)) },
-    all: { deploys: span("") },
-  };
+function modelLabel(id) {
+  const m = /^claude-([a-z]+)-(\d+)-(\d+)/.exec(id);
+  return m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}.${m[3]}` : "Other";
 }
 
-export function prTotals(prs, now) {
-  const tally = (list) => ({
-    prs: list.length,
-    merged: list.filter((p) => p.mergedAt).length,
-    repos: new Set(list.map((p) => p.repo)).size,
-  });
-  return {
-    d60: tally(prs.filter((p) => p.createdAt >= cutoffOf(now))),
-    year: tally(prs.filter((p) => p.createdAt >= yearStartOf(now))),
-    all: tally(prs),
-  };
-}
-
-export const countByDay = (dates) => {
-  const out = {};
-  for (const d of dates) out[d] = (out[d] ?? 0) + 1;
+function foldModels(models) {
+  const total = models.reduce((n, m) => n + m.count, 0) || 1;
+  const out = [];
+  let other = 0;
+  for (const m of [...models].sort((a, b) => b.count - a.count)) {
+    if (m.count / total < 0.02) other += m.count;
+    else out.push({ label: modelLabel(m.name), count: m.count });
+  }
+  if (other) out.push({ label: "Other", count: other });
   return out;
-};
+}
 
-export const SERIES = ["deploys", "prs", "sessions", "subagents", "tokens"];
+export function toSnapshot({ stats: s, raw, publicRepos }) {
+  const days = s.days;
+  const along = (list, field) => {
+    const m = new Map((list ?? []).map((d) => [d.date, d]));
+    return days.map((d) => (m.has(d) ? field(m.get(d)) ?? 0 : 0));
+  };
+  const ci = new Map((raw.ci?.perRepo ?? []).map((r) => [r.repo, r]));
+  const projects = (raw.git?.perRepo ?? [])
+    .map((r) => ({
+      name: publicRepos.has(r.repo) && !NEVER_NAMED.test(r.repo) ? r.repo : null,
+      commits: r.commits,
+      tests: r.testCasesNow ?? 0,
+      ciRuns: ci.get(r.repo)?.runs ?? 0,
+      ciPassed: ci.get(r.repo)?.passed ?? 0,
+    }))
+    .sort((a, b) => b.commits - a.commits);
 
-export function buildSnapshot({ now, ledgers, totals, sources, wrapped }) {
-  const sessions = mergeSum(ledgers.sessions, ledgers.cloud);
-  const byName = { deploys: ledgers.deploys, prs: ledgers.prs, sessions, subagents: ledgers.subagents, tokens: ledgers.tokens };
-  const firsts = SERIES.map((k) => Object.keys(byName[k] ?? {})[0]).filter(Boolean).sort();
-  const start = firsts[0] ?? dayOf(now.getTime());
-  const end = dayOf(now.getTime());
-  const days = [];
-  for (let t = Date.parse(start); t <= Date.parse(end); t += DAY) days.push(dayOf(t));
-  const series = Object.fromEntries(SERIES.map((k) => [k, days.map((d) => byName[k]?.[d] ?? 0)]));
-  const asOf = (k) => ({ asOf: sources[k] ?? null });
+  const kinds = new Map();
+  for (const [name, runs] of Object.entries(raw.cloud?.byTrigger ?? {})) kinds.set(routineKind(name), (kinds.get(routineKind(name)) ?? 0) + runs);
+  const routines = [...kinds].map(([kind, runs]) => ({ kind, runs })).sort((a, b) => b.runs - a.runs);
+  const cloudAll = routines.reduce((n, r) => n + r.runs, 0);
+
+  const w = s.wrapped ?? {};
+  const [wFrom, wTo] = (w.period ?? "").slice(0, 22).split("..");
+  const at = (x) => x?.generatedAt ?? null;
+  const ca = raw.claude?.allTime ?? {};
+
   return {
-    v: 1,
-    generatedAt: now.toISOString(),
-    start,
-    end,
-    series,
-    totals,
-    sources: {
-      vercel: { ...asOf("vercel"), what: "Deployments Elliot created, from the Vercel API" },
-      github: { ...asOf("github"), what: "Pull requests Elliot authored, from GitHub search" },
-      claude: { ...asOf("claude"), what: "Claude Code sessions, subagents and tokens, from the transcripts on Elliot's Mac" },
-      cloud: { ...asOf("cloud"), what: "Claude Code routine runs in the cloud, from the routines API" },
+    v: 2,
+    generatedAt: new Date(s.asOf).toISOString(),
+    start: days[0],
+    end: days.at(-1),
+    daily: {
+      code: s.codeDaily,
+      prs: s.prsDaily,
+      merged: along(raw.github?.daily, (d) => d.merged),
+      deploys: s.deploysDaily,
+      agents: s.agentsDaily,
+      parallel: s.parallelDaily,
+      commits: along(raw.git?.daily, (d) => d.commits),
+      ciRuns: along(raw.ci?.daily, (d) => d.runs),
+      ciPassed: along(raw.ci?.daily, (d) => d.passed),
+      testRuns: along(raw.claude?.daily, (d) => d.testRuns),
+      prompts: along(raw.claude?.daily, (d) => d.prompts),
+      actions: along(raw.claude?.daily, (d) => d.toolCalls),
+      tokens: along(raw.claude?.daily, (d) => d.totalTokens),
+    },
+    totals: {
+      prsOpened: s.prsOpened,
+      prsMerged: s.prsMerged,
+      prRepos: s.prRepos,
+      deploys: s.deploys,
+      prodDeploys: s.prodDeploys,
+      vercelProjects: s.vercelProjects,
+      daysDeployed: raw.vercel?.daysDeployed ?? 0,
+      busiestDeployDay: raw.vercel?.busiestDay?.[0] ?? null,
+      busiestDeploys: raw.vercel?.busiestDay?.[1] ?? 0,
+      commits: s.commits,
+      repos: s.repos,
+      reposPushed: raw.ci?.reposPushed ?? 0,
+      codeLines: s.codeLines,
+      linesAdded: raw.git?.linesAdded ?? 0,
+      linesDeleted: raw.git?.linesDeleted ?? 0,
+      testsWritten: s.testsWritten,
+      testFilesAdded: s.testFilesAdded,
+      testsNow: s.testsNow,
+      testRuns: s.testRuns,
+      ciRuns: s.ciRuns,
+      ciPassed: s.ciPassed,
+      ciRepos: s.ciRepos,
+      sessions: s.sessions,
+      cloudSessions: s.cloudSessions,
+      subagents: s.subagents,
+      prompts: s.prompts,
+      actions: s.toolCalls,
+      filesTouched: s.filesTouched,
+      projects: s.projects,
+      tokens: s.tokens,
+      cachePct: Math.round(s.cacheHitRate * 1000) / 10,
+      contributions: s.contributions,
+    },
+    peak: { agents: s.peakAgents.peak, agentsAt: s.peakAgents.at, sessions: s.peakSessions.peak, sessionsAt: s.peakSessions.at },
+    hours: s.hours,
+    actions: s.tools.map((t) => ({ label: t.label, count: t.count })),
+    models: foldModels(s.models),
+    languages: s.languages.map((l) => ({ label: l.label, lines: l.lines })),
+    projects,
+    routines,
+    calendar: { start: s.calendar[0]?.date ?? days[0], counts: s.calendar.map((d) => d.count) },
+    allTime: {
+      since: raw.claude?.since ? day(raw.claude.since) : null,
+      sessions: (ca.sessions ?? 0) + cloudAll,
+      subagents: ca.subagents ?? 0,
+      tokens: ca.totalTokens ?? 0,
+      prompts: ca.prompts ?? 0,
+      actions: ca.toolCalls ?? 0,
+      commits: ca.commits ?? 0,
+      testRuns: ca.testRuns ?? 0,
+      projects: ca.projects ?? 0,
+      prsOpened: raw.github?.allTime?.opened ?? 0,
+      prsMerged: raw.github?.allTime?.merged ?? 0,
+      prRepos: raw.github?.allTime?.repos ?? 0,
     },
     wrapped: {
-      from: wrapped.from,
-      to: wrapped.to,
-      deployments: wrapped.deployments,
-      percentile: wrapped.percentile,
-      asOf: wrapped.asOf,
-      what: "Vercel Wrapped 2026",
+      deployments: w.deployments,
+      percentile: w.percentile,
+      from: wFrom,
+      to: wTo,
+      longestStreakDays: w.longestStreakDays,
+      daysDeployed: w.daysDeployed,
+      busiestMonth: w.busiestMonth?.month,
+      busiestMonthDeploys: w.busiestMonth?.deployments,
+      projectsCreated: w.projectsCreated,
+    },
+    sources: {
+      claude: { asOf: at(raw.claude), what: "Claude Code transcripts on Elliot's Mac: sessions, subagents, prompts, actions, tokens, models, hours" },
+      cloud: { asOf: at(raw.cloud), what: "Cloud routine runs, from the routines API" },
+      git: { asOf: at(raw.git), what: "Git history of each repo's default branch: commits, code lines, tests" },
+      github: { asOf: at(raw.github), what: "GitHub: pull requests Elliot authored, contributions" },
+      ci: { asOf: at(raw.ci), what: "GitHub Actions runs on Elliot's repos" },
+      vercel: { asOf: at(raw.vercel), what: "Vercel deployments Elliot created" },
+      wrapped: { asOf: "2026-12-17T00:00:00.000Z", what: "Vercel Wrapped 2026" },
     },
   };
-}
-
-function mergeSum(a = {}, b = {}) {
-  const out = { ...a };
-  for (const [d, n] of Object.entries(b)) out[d] = (out[d] ?? 0) + n;
-  return Object.fromEntries(Object.entries(out).sort(([x], [y]) => x.localeCompare(y)));
 }

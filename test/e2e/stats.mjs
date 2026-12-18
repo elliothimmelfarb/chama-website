@@ -10,40 +10,9 @@ const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Conte
 const args = process.argv.slice(2);
 const baseArg = args.includes("--base") ? args[args.indexOf("--base") + 1].replace(/\/$/, "") : null;
 
-const DAY = 86400000;
+const FIXTURE = fs.readFileSync(path.join(ROOT, "test/fixtures/stats-snapshot.json"), "utf8");
 function fixture() {
-  const start = "2026-10-01", end = "2026-12-18";
-  const n = (Date.parse(end) - Date.parse(start)) / DAY + 1;
-  const series = {
-    deploys: Array.from({ length: n }, (_, i) => (i * 7) % 41),
-    prs: Array.from({ length: n }, (_, i) => (i * 5) % 23),
-    sessions: Array.from({ length: n }, (_, i) => 10 + (i % 17)),
-    subagents: Array.from({ length: n }, (_, i) => i % 9),
-    tokens: Array.from({ length: n }, (_, i) => 1e8 + i * 3e6),
-  };
-  series.deploys[n - 1] = 166;
-  series.prs[n - 1] = 44;
-  series.sessions[n - 1] = 61;
-  series.tokens[n - 1] = 1234500000;
-  return {
-    v: 1,
-    generatedAt: new Date(Date.now() - 12 * 60000).toISOString(),
-    start,
-    end,
-    series,
-    totals: {
-      d60: { deploys: 1518, production: 899, projects: 18, prs: 1480, merged: 1459, repos: 24, sessions: 1881, cloudSessions: 835, subagents: 2330, tokens: 41324067969 },
-      year: { deploys: 3882, prs: 2100, merged: 2072, repos: 30, sessions: 3294, cloudSessions: 1057, subagents: 6345, tokens: 63099485307 },
-      all: { deploys: 3886, prs: 2136, merged: 2105, repos: 38, sessions: 3294, cloudSessions: 1057, subagents: 6345, tokens: 63099485307 },
-    },
-    sources: {
-      vercel: { asOf: "2026-12-18T16:32:00.000Z", what: "Deployments Elliot created, from the Vercel API" },
-      github: { asOf: "2026-12-18T16:32:00.000Z", what: "Pull requests Elliot authored, from GitHub search" },
-      claude: { asOf: "2026-12-18T16:32:00.000Z", what: "Claude Code sessions, subagents and tokens, from the transcripts on Elliot's Mac" },
-      cloud: { asOf: "2026-12-18T16:29:00.000Z", what: "Claude Code routine runs in the cloud, from the routines API" },
-    },
-    wrapped: { from: "2026-01-01", to: "2026-11-30", deployments: 3311, percentile: "top 1% of Vercel deployers", asOf: "2026-12-17", what: "Vercel Wrapped 2026" },
-  };
+  return { ...JSON.parse(FIXTURE), generatedAt: new Date(Date.now() - 12 * 60000).toISOString() };
 }
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webp": "image/webp" };
@@ -99,20 +68,30 @@ async function open({ width = 1440, height = 900, motion = null, mobile = false 
 }
 
 const stat = (page, key) => page.locator(`[data-metric="${key}"] [data-value]`);
-const settled = (page, key, text) => page.waitForFunction(([k, t]) => document.querySelector(`[data-metric="${k}"] [data-value]`)?.textContent.trim() === t, [key, text], { timeout: 5000 });
+const settled = (page, sel, text) => page.waitForFunction(([q, t]) => document.querySelector(q)?.textContent.trim() === t, [sel, text], { timeout: 6000 });
+const metric = (k) => `[data-metric="${k}"] [data-value]`;
+const scrollThrough = async (page) => {
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < h; y += 500) await page.evaluate((v) => scrollTo(0, v), y), await page.waitForTimeout(60);
+};
 
 const live = !!baseArg;
-const want = live ? null : fixture().totals;
+const f = live ? null : fixture();
 
-await check("the page loads with its heading and the four headline numbers", async () => {
+await check("the page loads with today's numbers and six 60-day totals", async () => {
   const { ctx, page, problems } = await open();
-  assert.match(await page.locator("h1").innerText(), /\S/);
-  for (const k of ["deploys", "prs", "sessions", "tokens"]) await stat(page, k).waitFor();
-  if (want) {
-    await settled(page, "deploys", "1,518");
-    await settled(page, "prs", "1,480");
-    await settled(page, "sessions", "1,881");
-    await settled(page, "tokens", "41.3B");
+  assert.match(await page.locator("h1").innerText(), /ships/);
+  for (const k of ["prsMerged", "deploys", "commits", "codeLines", "testsWritten", "sessions"]) await stat(page, k).waitFor();
+  if (f) {
+    await settled(page, metric("prsMerged"), "1,467");
+    await settled(page, metric("deploys"), "1,551");
+    await settled(page, metric("commits"), "2,990");
+    await settled(page, metric("codeLines"), "1.2M");
+    await settled(page, metric("testsWritten"), "10,040");
+    await settled(page, metric("sessions"), "1,881");
+    await settled(page, '[data-today="merged"] [data-value]', "22");
+    await settled(page, '[data-today="deploys"] [data-value]', "79");
+    assert.match(await page.locator("[data-today-date]").innerText(), /18 Dec 2026/);
   } else {
     await page.waitForFunction(() => /\d/.test(document.querySelector('[data-metric="deploys"] [data-value]')?.textContent ?? ""), null, { timeout: 8000 });
   }
@@ -120,39 +99,70 @@ await check("the page loads with its heading and the four headline numbers", asy
   await ctx.close();
 });
 
-await check("the range buttons switch every number between 60 days, the year and all time", async () => {
+await check("every panel of the control center draws", async () => {
   const { ctx, page, problems } = await open();
-  await page.locator('[data-metric="deploys"] [data-value]').waitFor();
-  const year = page.locator('[data-range="year"]');
-  await year.click();
-  assert.equal(await year.getAttribute("aria-pressed"), "true");
-  assert.equal(await page.locator('[data-range="d60"]').getAttribute("aria-pressed"), "false");
-  if (want) {
-    await settled(page, "deploys", "3,882");
-    await settled(page, "prs", "2,100");
+  await stat(page, "deploys").waitFor();
+  await scrollThrough(page);
+  for (const sel of ['[data-chart="daily"] rect', "[data-gauge] path", '[data-chart="parallel"] rect', '[data-chart="hours"] circle', '[data-list="actions"] li', "[data-ring] circle", "[data-donut] circle", '[data-split="models"] i', '[data-chart="projects"] div', '[data-split="routines"] i', '[data-chart="calendar"] rect'])
+    assert.ok((await page.locator(sel).count()) > 0, `nothing drawn for ${sel}`);
+  if (f) {
+    await settled(page, "[data-peak]", "44");
+    assert.match(await page.locator('[data-panel="tests"]').innerText(), /171\/173/);
+    assert.equal(await page.locator('[data-chart="projects"] div').count(), f.projects.filter((p) => p.commits > 0).length);
+    await settled(page, '[data-all="sessions"] [data-value]', "3,293");
   }
-  await page.locator('[data-range="all"]').click();
-  if (want) await settled(page, "prs", "2,136");
-  await page.locator('[data-range="d60"]').click();
-  if (want) await settled(page, "prs", "1,480");
+  const panels = (await page.locator(".cc-hero, .cc-tiles, .cc-grid, .cc-all").allInnerTexts()).join(" ");
+  assert.doesNotMatch(panels, /authored|on (his|Elliot's) Mac/i);
+  assert.doesNotMatch(await page.locator("body").innerText(), /la-?metal/i);
+  assert.deepEqual(problems, []);
+  await ctx.close();
+});
+
+await check("no series runs past today, and the chart ends on today", async () => {
+  const { ctx, page } = await open();
+  await stat(page, "deploys").waitFor();
+  const days = await page.evaluate(() => [...document.querySelectorAll('[data-chart="daily"] rect')].length);
+  if (f) assert.equal(days, f.daily.commits.length);
+  assert.match(await page.locator('[data-chart="daily"]').innerText(), /Today/);
+  if (f) {
+    const cells = await page.locator('[data-chart="calendar"] rect').count();
+    assert.equal(cells, f.calendar.counts.length);
+  }
+  await ctx.close();
+});
+
+await check("the day buttons zoom the chart, and the legend hides a series", async () => {
+  const { ctx, page, problems } = await open();
+  await stat(page, "deploys").waitFor();
+  const d14 = page.locator('[data-range="d14"]');
+  await d14.click();
+  assert.equal(await d14.getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator('[data-range="d60"]').getAttribute("aria-pressed"), "false");
+  assert.equal(await page.locator('[data-chart="daily"] rect').count(), 14);
+  if (f) assert.match(await page.locator("[data-readout]").innerText(), /Last 14 days\s+313 commits/);
+  const commits = page.locator('[data-series="commits"]');
+  await commits.click();
+  assert.equal(await commits.getAttribute("aria-pressed"), "false");
+  assert.equal(await page.locator('[data-chart="daily"] rect').count(), 0);
+  await commits.click();
   assert.deepEqual(problems, []);
   await ctx.close();
 });
 
 await check("hovering the chart reads that day's values", async () => {
   const { ctx, page, problems } = await open();
-  const chart = page.locator("[data-lane]").first();
-  await chart.waitFor();
+  const chart = page.locator('[data-chart="daily"]');
+  await page.locator('[data-stats][data-state="live"]').waitFor();
+  await chart.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
   const box = await chart.boundingBox();
-  await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2);
-  const readout = page.locator("[data-readout]");
-  await readout.waitFor({ state: "visible" });
-  const text = await readout.innerText();
-  if (want) {
+  await page.mouse.move(box.x + box.width - 3, box.y + box.height / 2);
+  const text = await page.locator("[data-readout]").innerText();
+  if (f) {
     assert.match(text, /18 Dec 2026/);
-    assert.match(text, /166/);
-    assert.match(text, /44/);
-    assert.match(text, /61/);
+    assert.match(text, /42 commits/);
+    assert.match(text, /22 pull requests merged/);
+    assert.match(text, /79 deploys/);
   } else assert.match(text, /\d{1,2} [A-Z][a-z]{2} \d{4}/);
   assert.deepEqual(problems, []);
   await ctx.close();
@@ -162,24 +172,21 @@ await check("every source says where its numbers come from and when", async () =
   const { ctx, page } = await open();
   await page.locator("[data-source]").first().waitFor();
   const sources = await page.locator("[data-source]").allInnerTexts();
-  assert.ok(sources.length >= 4, `only ${sources.length} sources`);
-  for (const s of sources) assert.match(s, /as of|Wrapped/i, s);
-  assert.match(sources.join(" "), /Vercel/);
-  assert.match(sources.join(" "), /GitHub/);
-  assert.match(sources.join(" "), /Claude Code/);
+  assert.ok(sources.length >= 6, `only ${sources.length} sources`);
+  for (const s of sources) assert.match(s, /as of/i, s);
   await ctx.close();
 });
 
 await check("on a phone it fits the width, and a touch on the chart reads a day", async () => {
   const { ctx, page, problems } = await open({ width: 364, height: 610, mobile: true });
-  await page.locator('[data-metric="deploys"] [data-value]').waitFor();
+  await stat(page, "deploys").waitFor();
+  await scrollThrough(page);
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   assert.ok(over <= 0, `overflows by ${over}px`);
-  const chart = page.locator("[data-lane]").first();
+  const chart = page.locator('[data-chart="daily"]');
   await chart.scrollIntoViewIfNeeded();
   const box = await chart.boundingBox();
   await page.touchscreen.tap(box.x + box.width * 0.5, box.y + box.height / 2);
-  await page.locator("[data-readout]").waitFor({ state: "visible" });
   assert.match(await page.locator("[data-readout]").innerText(), /\d{4}/);
   assert.deepEqual(problems, []);
   await ctx.close();
@@ -187,10 +194,11 @@ await check("on a phone it fits the width, and a touch on the chart reads a day"
 
 await check("in low motion the numbers are there at once", async () => {
   const { ctx, page, problems } = await open({ motion: "low" });
-  await page.locator('[data-metric="prs"] [data-value]').waitFor();
-  if (want) {
+  await stat(page, "prsMerged").waitFor();
+  if (f) {
     await page.waitForTimeout(150);
-    assert.equal((await stat(page, "prs").innerText()).trim(), "1,480");
+    assert.equal((await stat(page, "prsMerged").innerText()).trim(), "1,467");
+    assert.equal((await page.locator('[data-all="sessions"] [data-value]').innerText()).trim(), "3,293");
   }
   assert.deepEqual(problems, []);
   await ctx.close();

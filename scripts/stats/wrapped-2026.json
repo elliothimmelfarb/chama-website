@@ -1,7 +1,0 @@
-{
-  "from": "2026-01-01",
-  "to": "2026-11-30",
-  "deployments": 3311,
-  "percentile": "top 1% of Vercel deployers",
-  "asOf": "2026-12-17"
-}

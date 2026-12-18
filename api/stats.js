@@ -3,14 +3,17 @@ import { timingSafeEqual } from "node:crypto";
 
 export const STATS_KEY = "stats/snapshot.json";
 
-const SERIES = ["deploys", "prs", "sessions", "subagents", "tokens"];
-const TOTALS = {
-  d60: ["deploys", "production", "projects", "prs", "merged", "repos", "sessions", "cloudSessions", "subagents", "tokens"],
-  year: ["deploys", "prs", "merged", "repos", "sessions", "cloudSessions", "subagents", "tokens"],
-  all: ["deploys", "prs", "merged", "repos", "sessions", "cloudSessions", "subagents", "tokens"],
-};
-const SOURCES = ["vercel", "github", "claude", "cloud"];
-const MAX_DAYS = 5000;
+const DAILY = ["code", "prs", "merged", "deploys", "agents", "parallel", "commits", "ciRuns", "ciPassed", "testRuns", "prompts", "actions", "tokens"];
+const TOTALS = ["prsOpened", "prsMerged", "prRepos", "deploys", "prodDeploys", "vercelProjects", "daysDeployed", "busiestDeploys", "commits", "repos", "reposPushed", "codeLines", "linesAdded", "linesDeleted", "testsWritten", "testFilesAdded", "testsNow", "testRuns", "ciRuns", "ciPassed", "ciRepos", "sessions", "cloudSessions", "subagents", "prompts", "actions", "filesTouched", "projects", "tokens", "contributions"];
+const ALL_TIME = ["sessions", "subagents", "tokens", "prompts", "actions", "commits", "testRuns", "projects", "prsOpened", "prsMerged", "prRepos"];
+const WRAPPED = ["deployments", "longestStreakDays", "daysDeployed", "busiestMonthDeploys", "projectsCreated"];
+const SOURCES = ["claude", "cloud", "git", "github", "ci", "vercel", "wrapped"];
+const ACTIONS = new Set(["Ran commands", "Started subagents", "Wrote and edited code", "Read files", "Drove a browser", "Searched the web"]);
+const LANGUAGES = new Set(["TypeScript", "HTML", "JavaScript", "CSS", "Python", "Other"]);
+const KINDS = new Set(["Feedback", "Engineering", "Security review", "Check-ups", "Other"]);
+const MODEL = /^(Opus|Sonnet|Haiku|Fable) \d{1,2}\.\d{1,2}$|^Other$/;
+const REPO = /^[a-z0-9][a-z0-9._-]{0,59}$/;
+const MAX_DAYS = 400;
 const DAY_MS = 86400000;
 
 const isCount = (n) => Number.isSafeInteger(n) && n >= 0;
@@ -18,38 +21,69 @@ const isDay = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !
 const isTime = (t) => typeof t === "string" && t.length <= 40 && !Number.isNaN(Date.parse(t));
 const isText = (t) => typeof t === "string" && t.length <= 200;
 
-export function cleanSnapshot(s) {
-  if (s?.v !== 1 || !isTime(s.generatedAt) || !isDay(s.start) || !isDay(s.end)) return null;
-  const days = (Date.parse(s.end) - Date.parse(s.start)) / DAY_MS + 1;
-  if (!Number.isInteger(days) || days < 1 || days > MAX_DAYS) return null;
+class Bad extends Error {}
+const must = (ok) => {
+  if (!ok) throw new Bad();
+};
+const counts = (o, keys) => Object.fromEntries(keys.map((k) => (must(isCount(o?.[k])), [k, o[k]])));
+const list = (v, max, item) => (must(Array.isArray(v) && v.length <= max), v.map(item));
 
-  const series = {};
-  for (const k of SERIES) {
-    const v = s.series?.[k];
-    if (!Array.isArray(v) || v.length !== days || !v.every(isCount)) return null;
-    series[k] = v;
-  }
-  const totals = {};
-  for (const [range, keys] of Object.entries(TOTALS)) {
-    totals[range] = {};
-    for (const k of keys) {
-      const n = s.totals?.[range]?.[k];
-      if (n === undefined) continue;
-      if (!isCount(n)) return null;
-      totals[range][k] = n;
-    }
-  }
-  const sources = {};
-  for (const k of SOURCES) {
-    const src = s.sources?.[k];
-    if (!src || !isText(src.what) || !(src.asOf === null || isTime(src.asOf))) return null;
-    sources[k] = { asOf: src.asOf, what: src.what };
-  }
+function clean(s) {
+  must(s?.v === 2 && isTime(s.generatedAt) && isDay(s.start) && isDay(s.end));
+  const n = (Date.parse(s.end) - Date.parse(s.start)) / DAY_MS + 1;
+  must(Number.isInteger(n) && n >= 1 && n <= MAX_DAYS);
+  const daily = Object.fromEntries(
+    DAILY.map((k) => (must(Array.isArray(s.daily?.[k]) && s.daily[k].length === n && s.daily[k].every(isCount)), [k, s.daily[k]])),
+  );
+  const t = s.totals;
+  must(typeof t?.cachePct === "number" && t.cachePct >= 0 && t.cachePct <= 100);
+  must(t.busiestDeployDay === null || isDay(t.busiestDeployDay));
+  const totals = { ...counts(t, TOTALS), cachePct: t.cachePct, busiestDeployDay: t.busiestDeployDay };
+  const p = s.peak;
+  must(isTime(p?.agentsAt) && isTime(p.sessionsAt));
+  const peak = { agents: counts(p, ["agents"]).agents, agentsAt: p.agentsAt, sessions: counts(p, ["sessions"]).sessions, sessionsAt: p.sessionsAt };
+  must(Array.isArray(s.hours) && s.hours.length === 7);
+  const hours = s.hours.map((row) => (must(Array.isArray(row) && row.length === 24 && row.every(isCount)), row));
+  const actions = list(s.actions, 10, (a) => (must(ACTIONS.has(a?.label) && isCount(a.count)), { label: a.label, count: a.count }));
+  const models = list(s.models, 8, (m) => (must(MODEL.test(m?.label ?? "") && isCount(m.count)), { label: m.label, count: m.count }));
+  const languages = list(s.languages, 10, (l) => (must(LANGUAGES.has(l?.label) && isCount(l.lines)), { label: l.label, lines: l.lines }));
+  const projects = list(s.projects, 80, (r) => (must(r?.name === null || REPO.test(r?.name ?? "")), { name: r.name, ...counts(r, ["commits", "tests", "ciRuns", "ciPassed"]) }));
+  const routines = list(s.routines, 8, (r) => (must(KINDS.has(r?.kind) && isCount(r.runs)), { kind: r.kind, runs: r.runs }));
+  must(isDay(s.calendar?.start) && Array.isArray(s.calendar.counts) && s.calendar.counts.length <= MAX_DAYS && s.calendar.counts.every(isCount));
+  const calendar = { start: s.calendar.start, counts: s.calendar.counts };
+  must(s.allTime && (s.allTime.since === null || isDay(s.allTime.since)));
+  const allTime = { since: s.allTime.since, ...counts(s.allTime, ALL_TIME) };
   const w = s.wrapped;
-  if (!w || !isDay(w.from) || !isDay(w.to) || !isCount(w.deployments) || !isText(w.percentile) || !isDay(w.asOf) || !isText(w.what)) return null;
-  const wrapped = { from: w.from, to: w.to, deployments: w.deployments, percentile: w.percentile, asOf: w.asOf, what: w.what };
+  must(isText(w?.percentile) && isDay(w.from) && isDay(w.to) && /^\d{4}-\d{2}$/.test(w.busiestMonth ?? ""));
+  const c = counts(w, WRAPPED);
+  const wrapped = {
+    deployments: c.deployments,
+    percentile: w.percentile,
+    from: w.from,
+    to: w.to,
+    longestStreakDays: c.longestStreakDays,
+    daysDeployed: c.daysDeployed,
+    busiestMonth: w.busiestMonth,
+    busiestMonthDeploys: c.busiestMonthDeploys,
+    projectsCreated: c.projectsCreated,
+  };
+  const sources = Object.fromEntries(
+    SOURCES.map((k) => {
+      const src = s.sources?.[k];
+      must(src && isText(src.what) && (src.asOf === null || isTime(src.asOf)));
+      return [k, { asOf: src.asOf, what: src.what }];
+    }),
+  );
+  return { v: 2, generatedAt: s.generatedAt, start: s.start, end: s.end, daily, totals, peak, hours, actions, models, languages, projects, routines, calendar, allTime, wrapped, sources };
+}
 
-  return { v: 1, generatedAt: s.generatedAt, start: s.start, end: s.end, series, totals, sources, wrapped };
+export function cleanSnapshot(s) {
+  try {
+    return clean(s);
+  } catch (e) {
+    if (e instanceof Bad || e instanceof TypeError) return null;
+    throw e;
+  }
 }
 
 function authorized(request, secret) {

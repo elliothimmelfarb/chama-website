@@ -1,27 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { cleanSnapshot, handle, STATS_KEY } from "./stats.js";
 
-const good = () => ({
-  v: 1,
-  generatedAt: "2026-12-18T12:00:00.000Z",
-  start: "2026-12-16",
-  end: "2026-12-18",
-  series: { deploys: [1, 2, 3], prs: [0, 1, 0], sessions: [4, 5, 6], subagents: [0, 0, 1], tokens: [10, 20, 30] },
-  totals: {
-    d60: { deploys: 6, production: 2, projects: 1, prs: 1, merged: 1, repos: 1, sessions: 15, cloudSessions: 2, subagents: 1, tokens: 60 },
-    year: { deploys: 3317, prs: 1, merged: 1, repos: 1, sessions: 15, cloudSessions: 2, subagents: 1, tokens: 60 },
-    all: { deploys: 3317, prs: 1, merged: 1, repos: 1, sessions: 15, cloudSessions: 2, subagents: 1, tokens: 60 },
-  },
-  sources: {
-    vercel: { asOf: "2026-12-18T12:00:00.000Z", what: "Deployments Elliot created, from the Vercel API" },
-    github: { asOf: "2026-12-18T12:00:00.000Z", what: "Pull requests Elliot authored, from GitHub search" },
-    claude: { asOf: "2026-12-18T12:00:00.000Z", what: "Claude Code sessions" },
-    cloud: { asOf: null, what: "Routine runs" },
-  },
-  wrapped: { from: "2026-01-01", to: "2026-11-30", deployments: 3311, percentile: "top 1% of Vercel deployers", asOf: "2026-12-17", what: "Vercel Wrapped 2026" },
-});
+const FIXTURE = readFileSync(new URL("../test/fixtures/stats-snapshot.json", import.meta.url), "utf8");
+const good = () => JSON.parse(FIXTURE);
 
 const store = () => {
   const blobs = new Map();
@@ -41,28 +25,44 @@ const post = (body, secret = "s3cret") =>
 
 const env = { STATS_INGEST_SECRET: "s3cret" };
 
-test("a snapshot keeps only counts, dates and the named sources", () => {
-  const dirty = good();
-  dirty.series.repoNames = ["client/secret-repo"];
-  dirty.totals.d60.titles = "a prompt";
-  dirty.sources.extra = { asOf: null, what: "x" };
-  dirty.note = "anything";
-  const clean = cleanSnapshot(dirty);
-  assert.deepEqual(clean, good());
+test("a real snapshot passes through unchanged", () => {
+  assert.deepEqual(cleanSnapshot(good()), good());
 });
 
-test("a snapshot with a wrong shape is refused", () => {
+test("a snapshot keeps only the fields the page shows", () => {
+  const dirty = good();
+  dirty.daily.repoNames = [1];
+  dirty.totals.title = 4;
+  dirty.peak.prompt = 1;
+  dirty.actions[0].detail = "ran rm -rf";
+  dirty.projects[0].path = "/Users/x/client";
+  dirty.sources.extra = { asOf: null, what: "x" };
+  dirty.wrapped.source = "an email to someone@example.com";
+  dirty.note = "anything";
+  assert.deepEqual(cleanSnapshot(dirty), good());
+});
+
+test("a snapshot with a wrong shape or unknown words is refused", () => {
   const cases = [
-    (s) => (s.series.deploys = [1, 2]),
-    (s) => (s.series.tokens[0] = -1),
-    (s) => (s.series.prs[1] = 1.5),
-    (s) => (s.series.sessions[0] = "4"),
+    (s) => (s.v = 1),
+    (s) => s.daily.prs.pop(),
+    (s) => (s.daily.tokens[0] = -1),
+    (s) => (s.daily.commits[1] = 1.5),
+    (s) => (s.daily.deploys[0] = "4"),
+    (s) => delete s.daily.agents,
     (s) => (s.start = "yesterday"),
-    (s) => (s.end = "2026-12-15"),
-    (s) => (s.totals.d60.deploys = "lots"),
-    (s) => (s.sources.vercel.what = "x".repeat(500)),
-    (s) => (s.v = 2),
-    (s) => delete s.series.deploys,
+    (s) => (s.end = "2030-01-01"),
+    (s) => (s.totals.deploys = "lots"),
+    (s) => (s.totals.cachePct = 140),
+    (s) => (s.hours[2] = s.hours[2].slice(1)),
+    (s) => (s.actions[0].label = "Read Elliot's email"),
+    (s) => (s.models[0].label = "gpt-5"),
+    (s) => (s.languages[0].label = "<script>"),
+    (s) => (s.routines[0].kind = "LA Metal feedback"),
+    (s) => (s.projects[0].name = "Client Name With Spaces"),
+    (s) => (s.projects = Array.from({ length: 200 }, () => s.projects[0])),
+    (s) => (s.sources.git.what = "x".repeat(500)),
+    (s) => (s.calendar.start = "soon"),
   ];
   for (const breakIt of cases) {
     const s = good();
@@ -73,20 +73,15 @@ test("a snapshot with a wrong shape is refused", () => {
 
 test("POST without the secret is refused and stores nothing", async () => {
   const s = store();
-  for (const secret of ["wrong", ""]) {
-    const r = await handle(post(good(), secret), { env, ...s });
-    assert.equal(r.status, 401);
-  }
+  for (const secret of ["wrong", ""]) assert.equal((await handle(post(good(), secret), { env, ...s })).status, 401);
   assert.equal((await handle(post(good()), { env: {}, ...s })).status, 401);
   assert.equal(s.blobs.size, 0);
 });
 
 test("POST with the secret stores the cleaned snapshot, and GET serves it with an edge cache", async () => {
   const s = store();
-  const dirty = { ...good(), note: "dropped" };
-  assert.equal((await handle(post(dirty), { env, ...s })).status, 204);
+  assert.equal((await handle(post({ ...good(), note: "dropped" }), { env, ...s })).status, 204);
   assert.deepEqual(JSON.parse(s.blobs.get(STATS_KEY)), good());
-
   const r = await handle(new Request("https://chamainteligente.com/api/stats"), { env, ...s });
   assert.equal(r.status, 200);
   assert.match(r.headers.get("vercel-cdn-cache-control"), /max-age=\d+/);
@@ -102,11 +97,9 @@ test("POST with a bad body is a 400", async () => {
 });
 
 test("GET before any snapshot is a 503 the page can show", async () => {
-  const r = await handle(new Request("https://chamainteligente.com/api/stats"), { env, ...store() });
-  assert.equal(r.status, 503);
+  assert.equal((await handle(new Request("https://chamainteligente.com/api/stats"), { env, ...store() })).status, 503);
 });
 
 test("other methods are a 405", async () => {
-  const r = await handle(new Request("https://chamainteligente.com/api/stats", { method: "DELETE" }), { env, ...store() });
-  assert.equal(r.status, 405);
+  assert.equal((await handle(new Request("https://chamainteligente.com/api/stats", { method: "DELETE" }), { env, ...store() })).status, 405);
 });
