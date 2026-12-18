@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cloudRunsFrom, routineKind, toSnapshot } from "./numbers.js";
+import { cloudRunsFrom, routineKind, startedDirectly, toSnapshot } from "./numbers.js";
 
 test("cloud runs are read from RemoteTrigger list_runs results, with the routine's name from the run title", () => {
   const body = {
@@ -171,4 +171,11 @@ test("each source keeps its own time", () => {
   assert.equal(s.sources.vercel.asOf, "2026-12-18T17:02:46Z");
   assert.equal(s.sources.cloud.asOf, "2026-12-18T16:21:52Z");
   assert.ok(Object.values(s.sources).every((x) => typeof x.what === "string" && x.what.length > 10));
+});
+
+test("the collector knows it was started directly, even from a folder with a space in its name", () => {
+  assert.equal(startedDirectly("file:///Users/x/Library/Application%20Support/chama-stats/bin/collect.mjs", "/Users/x/Library/Application Support/chama-stats/bin/collect.mjs"), true);
+  assert.equal(startedDirectly("file:///Users/x/code/collect.mjs", "/Users/x/code/collect.mjs"), true);
+  assert.equal(startedDirectly("file:///Users/x/code/collect.mjs", "/Users/x/code/other.mjs"), false);
+  assert.equal(startedDirectly("file:///Users/x/code/collect.mjs", undefined), false);
 });

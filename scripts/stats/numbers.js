@@ -1,3 +1,5 @@
+import { pathToFileURL } from "node:url";
+
 const day = (ts) => ts.slice(0, 10);
 
 export function cloudRunsFrom(result) {
@@ -176,4 +178,8 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
       wrapped: { asOf: "2026-12-17T00:00:00.000Z", what: "Vercel Wrapped 2026" },
     },
   };
+}
+
+export function startedDirectly(metaUrl, argv1) {
+  return typeof argv1 === "string" && metaUrl === pathToFileURL(argv1).href;
 }

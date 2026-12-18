@@ -4,7 +4,7 @@ import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { cloudRunsFrom, toSnapshot } from "./numbers.js";
+import { cloudRunsFrom, startedDirectly, toSnapshot } from "./numbers.js";
 
 const HOME = homedir();
 const STATE_DIR = process.env.CHAMA_STATS_DIR ?? join(HOME, "Library/Application Support/chama-stats");
@@ -160,7 +160,7 @@ export async function collect({ dryRun = false, scan = true } = {}) {
   return snapshot;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (startedDirectly(import.meta.url, process.argv[1])) {
   const args = process.argv.slice(2);
   await collect({ dryRun: args.includes("--dry-run"), scan: !args.includes("--no-scan") });
 }
