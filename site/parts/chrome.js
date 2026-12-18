@@ -189,7 +189,6 @@ export function footer() {
     </ul>
     <ul class="foot-more">
       <li><a href="${SITE.hearth}">${c.membersShort}</a></li>
-      <li><a href="/stats">${c.footer.stats}</a></li>
       <li><a href="/brand">${c.footer.brand}</a></li>
       <li><a href="/privacy">${c.footer.privacy}</a></li>
     </ul>

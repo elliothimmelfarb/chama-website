@@ -20,6 +20,7 @@ export const common = {
     "how-we-work": "Tell us what you need. It gets built.",
     coaching: "AI fluency coaching and training",
     about: "The family behind Chama",
+    stats: "What Elliot ships with agents, every hour",
   },
   // Header and footer labels, where they differ from the page's nav name.
   navLabels: {
@@ -27,6 +28,7 @@ export const common = {
     "how-we-work": "How we work",
     coaching: "Coaching",
     about: "About",
+    stats: "Live stats",
   },
   members: "Coaching members: the Hearth",
   // the link from an offer page's closing block to its group on /work
@@ -45,7 +47,6 @@ export const common = {
     where: "Based in Lisbon, working worldwide.",
     legal: "Chama Inteligente, Lda. NIPC 519425235.",
     email: "info@chamainteligente.com",
-    stats: "Live stats",
     brand: "Brand",
     privacy: "Privacy",
   },
