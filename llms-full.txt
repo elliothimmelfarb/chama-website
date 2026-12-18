@@ -783,7 +783,7 @@ Chama Inteligente is Portuguese for intelligent flame. It is said "Shama".
 
 What one engineer ships with a fleet of agents.
 
-Every number here is counted from the work itself and refreshed every hour. Pull requests merged, deploys, commits, lines of code, tests written, agent sessions, the most agents at work at once, when they work, what they do, tests and CI, languages, models and projects, over the last 60 days.
+Every number here is counted from the work itself and refreshed every hour. Pull requests merged, deploys, tool calls per prompt, lines of code, tests written, agent sessions, the most agents at work at once, when they work, what they do, tests and CI, languages, models and projects, over the last 60 days.
 
 ---
 

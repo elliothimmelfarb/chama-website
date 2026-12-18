@@ -22,27 +22,27 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, commits, tests, CI, agent sessions and when they run.">
+  <meta name="description" content="What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, tool calls, tests, CI, agent sessions and when they run.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://chamainteligente.com/stats">
   <link rel="alternate" hreflang="en" href="https://chamainteligente.com/stats">
   <link rel="alternate" hreflang="x-default" href="https://chamainteligente.com/stats">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <meta property="og:title" content="Live shipping stats | Chama Inteligente">
-  <meta property="og:description" content="What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, commits, tests, CI, agent sessions and when they run.">
+  <meta property="og:description" content="What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, tool calls, tests, CI, agent sessions and when they run.">
   <meta property="og:url" content="https://chamainteligente.com/stats">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chama Inteligente">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://chamainteligente.com/og-stats-2026-12-18.png">
+  <meta property="og:image" content="https://chamainteligente.com/og-stats-2026-12-18b.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Live shipping stats: pull requests, deploys, commits, tests and agents at work.">
+  <meta property="og:image:alt" content="Live shipping stats: pull requests, deploys, tool calls, tests and agents at work.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Live shipping stats | Chama Inteligente">
-  <meta name="twitter:description" content="What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, commits, tests, CI, agent sessions and when they run.">
-  <meta name="twitter:image" content="https://chamainteligente.com/og-stats-2026-12-18.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://chamainteligente.com/#organization","name":"Chama Inteligente","alternateName":"Chama","legalName":"Chama Inteligente, Lda.","url":"https://chamainteligente.com/","logo":"https://chamainteligente.com/apple-touch-icon.png","image":"https://chamainteligente.com/og-2026-11-17.png","email":"info@chamainteligente.com","address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"},"areaServed":"Worldwide","founder":{"@type":"Person","name":"Elliot Himmelfarb"}},{"@type":"WebSite","@id":"https://chamainteligente.com/#website","url":"https://chamainteligente.com/","name":"Chama Inteligente","publisher":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://chamainteligente.com/stats#webpage","url":"https://chamainteligente.com/stats","name":"Live shipping stats | Chama Inteligente","description":"What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, commits, tests, CI, agent sessions and when they run.","isPartOf":{"@id":"https://chamainteligente.com/#website"},"about":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"}]}</script>
+  <meta name="twitter:description" content="What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, tool calls, tests, CI, agent sessions and when they run.">
+  <meta name="twitter:image" content="https://chamainteligente.com/og-stats-2026-12-18b.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://chamainteligente.com/#organization","name":"Chama Inteligente","alternateName":"Chama","legalName":"Chama Inteligente, Lda.","url":"https://chamainteligente.com/","logo":"https://chamainteligente.com/apple-touch-icon.png","image":"https://chamainteligente.com/og-2026-11-17.png","email":"info@chamainteligente.com","address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"},"areaServed":"Worldwide","founder":{"@type":"Person","name":"Elliot Himmelfarb"}},{"@type":"WebSite","@id":"https://chamainteligente.com/#website","url":"https://chamainteligente.com/","name":"Chama Inteligente","publisher":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://chamainteligente.com/stats#webpage","url":"https://chamainteligente.com/stats","name":"Live shipping stats | Chama Inteligente","description":"What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, tool calls, tests, CI, agent sessions and when they run.","isPartOf":{"@id":"https://chamainteligente.com/#website"},"about":{"@id":"https://chamainteligente.com/#organization"},"inLanguage":"en"}]}</script>
 </head>
 <body data-page="stats">
 <canvas id="sky" class="layer" aria-hidden="true"></canvas>
@@ -180,6 +180,7 @@
 .cc-kinds b { font-weight: 400; color: var(--fg-2); }
 .cc-map { position: relative; height: 300px; margin-top: var(--s4); }
 .cc-map > div { position: absolute; border-radius: 6px; padding: 6px 8px; overflow: hidden; font-size: var(--t-fine); line-height: 1.2; color: var(--data-ink); background: var(--mc); }
+.cc-map > div:empty { padding: 0; }
 .cc-map > div b { display: block; font-size: var(--t-small); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .cc-cal { margin-top: var(--s4); overflow-x: auto; }
@@ -231,7 +232,7 @@
       </div>
       <section class="cc-today" aria-labelledby="cc-today">
         <h2 id="cc-today"><span>Today so far</span><span data-today-date></span></h2>
-        <ul><li data-today="merged"><b data-value>0</b><span>pull requests merged</span></li><li data-today="deploys"><b data-value>0</b><span>deploys</span></li><li data-today="commits"><b data-value>0</b><span>commits</span></li><li data-today="sessions"><b data-value>0</b><span>agent sessions</span></li></ul>
+        <ul><li data-today="merged"><b data-value>0</b><span>pull requests merged</span></li><li data-today="deploys"><b data-value>0</b><span>deploys</span></li><li data-today="actions"><b data-value>0</b><span>tool calls</span></li><li data-today="sessions"><b data-value>0</b><span>agent sessions</span></li></ul>
       </section>
     </div>
     <noscript><p class="cc-off">These numbers are drawn live, so they need JavaScript.</p></noscript>
@@ -239,7 +240,7 @@
 
     <div class="cc-sec"><h2>Last 60 days</h2><span data-span></span></div>
     <div class="cc-tiles">
-      <article class="cc-tile" data-metric="prsMerged"><h3>Pull requests merged</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="prsMerged" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="deploys"><h3>Deploys</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="deploys" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="commits"><h3>Commits</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="commits" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="codeLines"><h3>Lines of code</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="codeLines" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="testsWritten"><h3>Tests written</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="testsWritten" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="sessions"><h3>Agent sessions</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="sessions" aria-hidden="true" focusable="false"></svg></article>
+      <article class="cc-tile" data-metric="prsMerged"><h3>Pull requests merged</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="prsMerged" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="deploys"><h3>Deploys</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="deploys" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="perPrompt"><h3>Tool calls per prompt</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="perPrompt" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="codeLines"><h3>Lines of code</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="codeLines" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="testsWritten"><h3>Tests written</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="testsWritten" aria-hidden="true" focusable="false"></svg></article><article class="cc-tile" data-metric="sessions"><h3>Agent sessions</h3><div class="cc-big" data-value>0</div><div class="cc-sub" data-extra></div><svg class="cc-spark" data-spark="sessions" aria-hidden="true" focusable="false"></svg></article>
     </div>
 
     <div class="cc-grid">
@@ -247,17 +248,17 @@
         <div class="cc-head"><h2 id="cc-daily">Every day</h2>
           <div class="cc-seg" role="group" aria-label="Days shown"><button type="button" data-range="d14" aria-pressed="false">14 days</button><button type="button" data-range="d30" aria-pressed="false">30 days</button><button type="button" data-range="d60" aria-pressed="true">60 days</button></div>
         </div>
-        <div class="cc-legend"><button type="button" data-series="commits" aria-pressed="true"><i style="--sc: var(--c2)"></i>Commits</button><button type="button" data-series="merged" aria-pressed="true"><i style="--sc: var(--c1)"></i>Pull requests merged</button><button type="button" data-series="deploys" aria-pressed="true"><i style="--sc: var(--c4)"></i>Deploys</button></div>
+        <div class="cc-legend"><button type="button" data-series="sessions" aria-pressed="true"><i style="--sc: var(--c2)"></i>Agent sessions</button><button type="button" data-series="merged" aria-pressed="true"><i style="--sc: var(--c1)"></i>Pull requests merged</button><button type="button" data-series="deploys" aria-pressed="true"><i style="--sc: var(--c4)"></i>Deploys</button></div>
         <div class="cc-plot" data-chart="daily" tabindex="0" aria-label="Point at any chart, or touch it, to read a day."><svg aria-hidden="true" focusable="false"></svg></div>
         <p class="cc-read" data-readout aria-live="polite"></p>
       </section>
       <section class="cc-p s4 cc-gauge" data-panel="gauge" aria-labelledby="cc-gauge"><h2 id="cc-gauge">Most agents at once</h2><svg data-gauge viewBox="0 0 240 140" aria-hidden="true" focusable="false"></svg><div class="cc-big" data-peak>0</div><p class="cc-note" data-peak-note></p><div class="cc-mini"><h3>Most at once, each day</h3><svg data-chart="parallel" aria-hidden="true" focusable="false"></svg></div></section>
-      <section class="cc-p s7" data-panel="hours" aria-labelledby="cc-hours"><h2 id="cc-hours">When the agents work</h2><p class="cc-note">Agent actions by hour, Lisbon time</p><div data-chart="hours"></div></section>
+      <section class="cc-p s7" data-panel="hours" aria-labelledby="cc-hours"><h2 id="cc-hours">When the agents work</h2><p class="cc-note">Agent activity by hour, Lisbon time</p><div data-chart="hours"></div></section>
       <section class="cc-p s5" data-panel="actions" aria-labelledby="cc-actions"><h2 id="cc-actions">What the agents did</h2><ul class="cc-bars" data-list="actions"></ul><p class="cc-foot" data-actions-foot></p></section>
       <section class="cc-p s4" data-panel="tests" aria-labelledby="cc-tests"><h2 id="cc-tests">Tests and CI</h2><div class="cc-row"><svg data-ring viewBox="0 0 120 120" width="112" height="112" aria-hidden="true" focusable="false"></svg><div class="cc-stats" data-ci style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div></div><div class="cc-stats" data-tests></div></section>
       <section class="cc-p s4" data-panel="languages" aria-labelledby="cc-languages"><h2 id="cc-languages">Code by language</h2><div class="cc-row"><svg data-donut viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false"></svg><ul class="cc-key" data-list="languages"></ul></div><div class="cc-ratio" data-lines></div></section>
       <section class="cc-p s4" data-panel="models" aria-labelledby="cc-models"><h2 id="cc-models">Models</h2><div class="cc-split" data-split="models"></div><ul class="cc-key" data-list="models" style="margin-top: var(--s3)"></ul><div class="cc-split" data-split="tokens"></div><p class="cc-foot" data-tokens></p></section>
-      <section class="cc-p s8" data-panel="projects" aria-labelledby="cc-projects"><h2 id="cc-projects">Projects</h2><p class="cc-note">Commits per project in the last 60 days. Client work stays unnamed.</p><ul class="cc-key cc-kinds" data-list="kinds"></ul><div class="cc-map" data-chart="projects"></div></section>
+      <section class="cc-p s8" data-panel="projects" aria-labelledby="cc-projects"><h2 id="cc-projects">Projects</h2><p class="cc-note">Pull requests merged per project in the last 60 days. Client work stays unnamed.</p><ul class="cc-key cc-kinds" data-list="kinds"></ul><div class="cc-map" data-chart="projects"></div></section>
       <section class="cc-p s4" data-panel="routines" aria-labelledby="cc-routines"><h2 id="cc-routines">Agents on a schedule</h2><p class="cc-foot" data-routines-total></p><div class="cc-split" data-split="routines"></div><ul class="cc-key" data-list="routines" style="margin-top: var(--s3)"></ul></section>
       <section class="cc-p s8" data-panel="calendar" aria-labelledby="cc-calendar"><h2 id="cc-calendar">GitHub contributions, every day so far</h2><div class="cc-cal" data-chart="calendar"></div></section>
       <section class="cc-p s4 cc-wrapped" aria-label="Vercel Wrapped 2026">
@@ -278,7 +279,7 @@
       <ul data-sources></ul>
     </section>
     <div class="cc-tip" data-tip role="tooltip"></div>
-    <script type="application/json" id="stats-words">{"tiles":{"prsMerged":"Pull requests merged","deploys":"Deploys","commits":"Commits","codeLines":"Lines of code","testsWritten":"Tests written","sessions":"Agent sessions"},"daily":{"h":"Every day","series":{"commits":"Commits","merged":"Pull requests merged","deploys":"Deploys"},"ranges":{"d14":"14 days","d30":"30 days","d60":"60 days"},"rangeLabel":"Days shown"},"hours":{"h":"When the agents work","sub":"Agent actions by hour, Lisbon time","days":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]},"actions":{"h":"What the agents did","total":"actions in 60 days","per":"actions for every message typed"},"tests":{"h":"Tests and CI","now":"tests in the suites today","written":"tests written","files":"new test files","runs":"test runs by agents","ci":"CI runs passed"},"languages":{"h":"Code by language","added":"added","deleted":"deleted"},"models":{"h":"Models","tokens":"tokens","cache":"from cache","cached":"From cache","fresh":"Fresh"},"projects":{"h":"Projects","sub":"Commits per project in the last 60 days. Client work stays unnamed.","kinds":{"product":"Chama products","client":"Client projects","open":"Open source","prototype":"Game prototypes","internal":"Internal tools","other":"Side projects"}},"routines":{"h":"Agents on a schedule","sub":"cloud runs in 60 days, by job"},"calendar":{"h":"GitHub contributions, every day so far"},"gauge":{"h":"Most agents at once","sub":"agents working in parallel at the busiest moment","perDay":"Most at once, each day"},"allTime":{"h":"All time","since":"since","sessions":"agent sessions","subagents":"subagents","prs":"pull requests","tokens":"tokens","testRuns":"test runs","projects":"projects"},"asOf":"as of","updated":"Updated"}</script>
+    <script type="application/json" id="stats-words">{"tiles":{"prsMerged":"Pull requests merged","deploys":"Deploys","perPrompt":"Tool calls per prompt","codeLines":"Lines of code","testsWritten":"Tests written","sessions":"Agent sessions"},"daily":{"h":"Every day","series":{"sessions":"Agent sessions","merged":"Pull requests merged","deploys":"Deploys"},"ranges":{"d14":"14 days","d30":"30 days","d60":"60 days"},"rangeLabel":"Days shown"},"hours":{"h":"When the agents work","sub":"Agent activity by hour, Lisbon time","days":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]},"actions":{"h":"What the agents did","total":"tool calls in 60 days, about","per":"for every prompt Elliot sends"},"tests":{"h":"Tests and CI","now":"tests in the suites today","written":"tests written","files":"new test files","runs":"test runs by agents","ci":"CI runs passed"},"languages":{"h":"Code by language","added":"added","deleted":"deleted"},"models":{"h":"Models","tokens":"tokens","cache":"from cache","cached":"From cache","fresh":"Fresh"},"projects":{"h":"Projects","sub":"Pull requests merged per project in the last 60 days. Client work stays unnamed.","kinds":{"product":"Chama products","client":"Client projects","open":"Open source","prototype":"Game prototypes","internal":"Internal tools","other":"Side projects"}},"routines":{"h":"Agents on a schedule","sub":"cloud runs in 60 days, by job"},"calendar":{"h":"GitHub contributions, every day so far"},"gauge":{"h":"Most agents at once","sub":"agents working in parallel at the busiest moment","perDay":"Most at once, each day"},"allTime":{"h":"All time","since":"since","sessions":"agent sessions","subagents":"subagents","prs":"pull requests","tokens":"tokens","testRuns":"test runs","projects":"projects"},"asOf":"as of","updated":"Updated"}</script>
   </div>
 </section>
 <section class="world end" data-world="ember" data-pin="off">
@@ -292,7 +293,7 @@
   
 </section>
 </section>
-<script src="/assets/stats.js?v=cc661c5499" defer></script>
+<script src="/assets/stats.js?v=0e3fcb6505" defer></script>
 </main>
 <footer class="foot">
   <div class="foot-who">
