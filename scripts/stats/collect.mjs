@@ -18,6 +18,8 @@ const DAY = 86400000;
 const readJson = async (path, fallback) => (existsSync(path) ? JSON.parse(await readFile(path, "utf8")) : fallback);
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 
+const renewVercelLogin = () => execFileSync("vercel", ["whoami"], { stdio: "pipe", timeout: 60000 });
+
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const p = join(dir, entry.name);
@@ -156,6 +158,7 @@ export async function collect({ dryRun = false, scan = true } = {}) {
   if (scan)
     for (const name of SCANNERS) {
       try {
+        if (name === "vercel-stats") renewVercelLogin();
         runScanner(name);
         log(name, "ok");
       } catch (e) {
