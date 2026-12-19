@@ -24,7 +24,7 @@
 - [Battle of Mogadishu](https://chamainteligente.com/work/battle-of-mogadishu): A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free.
 - [Our first website](https://chamainteligente.com/work/first-website): The first chamainteligente.com, where scrolling moves you from one scene to the next. We kept it online as it was.
 - [About](https://chamainteligente.com/about): Chama Inteligente is Elliot Himmelfarb and Annie, a small, family-owned, AI-native business in Lisbon, working worldwide. Who we are, where the experience comes from, and the partners we work with.
-- [Live shipping stats](https://chamainteligente.com/stats): What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, commits, tests, CI, agent sessions and when they run.
+- [Live shipping stats](https://chamainteligente.com/stats): What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, tool calls, tests, CI, agent sessions and when they run.
 - [Privacy](https://chamainteligente.com/privacy): How Chama Inteligente handles conversations with the chat on its website and the details you send.
 - [Media kit](https://chamainteligente.com/brand): The Chama Inteligente logo, mark, colours and fonts, for anyone linking to or writing about us.
 

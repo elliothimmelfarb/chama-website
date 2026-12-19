@@ -51,24 +51,27 @@ function projectLabel(repo, publicRepos, labels) {
   return { name: "Side project", kind: "other" };
 }
 
-export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
+export function toSnapshot({ stats: s, raw, publicRepos, labels = {}, prompts: p, actions, mergedByRepo }) {
+  const sum = (list) => list.reduce((a, b) => a + b, 0);
   const days = s.days;
   const ci = new Map((raw.ci?.perRepo ?? []).map((r) => [r.repo, r]));
-  const projects = (raw.git?.perRepo ?? [])
-    .map((r) => ({
-      ...projectLabel(r.repo, publicRepos, labels),
-      commits: r.commits,
-      tests: r.testCasesNow ?? 0,
-      ciRuns: ci.get(r.repo)?.runs ?? 0,
-      ciPassed: ci.get(r.repo)?.passed ?? 0,
+  const tests = new Map((raw.git?.perRepo ?? []).map((r) => [r.repo, r.testCasesNow ?? 0]));
+  const projects = Object.entries(mergedByRepo)
+    .filter(([, merged]) => merged > 0)
+    .map(([repo, merged]) => ({
+      ...projectLabel(repo, publicRepos, labels),
+      merged,
+      tests: tests.get(repo) ?? 0,
+      ciRuns: ci.get(repo)?.runs ?? 0,
+      ciPassed: ci.get(repo)?.passed ?? 0,
     }))
     .reduce((out, p) => {
       const same = p.kind === "product" && out.find((o) => o.kind === "product" && o.name === p.name);
       if (!same) return [...out, p];
-      for (const k of ["commits", "tests", "ciRuns", "ciPassed"]) same[k] += p[k];
+      for (const k of ["merged", "tests", "ciRuns", "ciPassed"]) same[k] += p[k];
       return out;
     }, [])
-    .sort((a, b) => b.commits - a.commits);
+    .sort((a, b) => b.merged - a.merged);
 
   const kinds = new Map();
   for (const [name, runs] of Object.entries(raw.cloud?.byTrigger ?? {})) kinds.set(routineKind(name), (kinds.get(routineKind(name)) ?? 0) + runs);
@@ -93,12 +96,12 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
       agents: s.agentsDaily,
       sessions: s.sessionsDaily,
       parallel: s.parallelDaily,
-      commits: s.commitsDaily,
       ciRuns: s.ciRunsDaily,
       ciPassed: s.ciPassedDaily,
       testRuns: s.testRunsDaily,
-      prompts: s.promptsDaily,
-      actions: s.actionsDaily,
+      prompts: p.prompts,
+      promptActions: p.promptCalls,
+      actions: p.calls,
       tokens: s.tokensDaily,
     },
     totals: {
@@ -111,7 +114,6 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
       daysDeployed: raw.vercel?.daysDeployed ?? 0,
       busiestDeployDay: raw.vercel?.busiestDay?.[0] ?? null,
       busiestDeploys: raw.vercel?.busiestDay?.[1] ?? 0,
-      commits: s.commits,
       repos: s.repos,
       reposPushed: raw.ci?.reposPushed ?? 0,
       codeLines: s.codeLines,
@@ -127,8 +129,10 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
       sessions: s.sessions,
       cloudSessions: s.cloudSessions,
       subagents: s.subagents,
-      prompts: s.prompts,
-      actions: s.toolCalls,
+      prompts: sum(p.prompts),
+      promptActions: sum(p.promptCalls),
+      promptMedian: Math.round(p.median),
+      actions: sum(p.calls),
       filesTouched: s.filesTouched,
       projects: s.projects,
       tokens: s.tokens,
@@ -137,7 +141,7 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
     },
     peak: { agents: s.peakAgents.peak, agentsAt: s.peakAgents.at, sessions: s.peakSessions.peak, sessionsAt: s.peakSessions.at },
     hours: s.hours,
-    actions: s.tools.map((t) => ({ label: t.label, count: t.count })),
+    actions: actions.map((t) => ({ label: t.label, count: t.count })),
     models: foldModels(s.models),
     languages: s.languages.map((l) => ({ label: l.label, lines: l.lines })),
     projects,
@@ -148,9 +152,6 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
       sessions: (ca.sessions ?? 0) + cloudAll,
       subagents: ca.subagents ?? 0,
       tokens: ca.totalTokens ?? 0,
-      prompts: ca.prompts ?? 0,
-      actions: ca.toolCalls ?? 0,
-      commits: ca.commits ?? 0,
       testRuns: ca.testRuns ?? 0,
       projects: ca.projects ?? 0,
       prsOpened: raw.github?.allTime?.opened ?? 0,
@@ -169,9 +170,9 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {} }) {
       projectsCreated: w.projectsCreated,
     },
     sources: {
-      claude: { asOf: at(raw.claude), what: "Claude Code transcripts on Elliot's Mac: sessions, subagents, prompts, actions, tokens, models, hours" },
+      claude: { asOf: at(raw.claude), what: "Claude Code transcripts on Elliot's Mac: sessions, subagents, prompts, tool calls, tokens, models, hours" },
       cloud: { asOf: at(raw.cloud), what: "Cloud routine runs, from the routines API" },
-      git: { asOf: at(raw.git), what: "Git history of each repo's default branch: commits, code lines, tests" },
+      git: { asOf: at(raw.git), what: "Git history of each repo's default branch: code lines, tests" },
       github: { asOf: at(raw.github), what: "GitHub: pull requests Elliot authored, contributions" },
       ci: { asOf: at(raw.ci), what: "GitHub Actions runs on Elliot's repos" },
       vercel: { asOf: at(raw.vercel), what: "Vercel deployments Elliot created" },

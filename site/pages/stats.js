@@ -2,8 +2,8 @@ import { html, raw } from "../html.js";
 import { page, talkClose } from "../parts/chrome.js";
 import { stats as t } from "../content/en/stats.js";
 
-const TILES = ["prsMerged", "deploys", "commits", "codeLines", "testsWritten", "sessions"];
-const TODAY = ["merged", "deploys", "commits", "sessions"];
+const TILES = ["prsMerged", "deploys", "perPrompt", "codeLines", "testsWritten", "sessions"];
+const TODAY = ["merged", "deploys", "actions", "sessions"];
 
 const STYLE = raw(`<style>
 .cc { --c1: var(--data-1); --c2: var(--data-2); --c3: var(--data-3); --c4: var(--data-4); --c5: var(--data-5); --c0: var(--line-strong); --panel: var(--surface); --track: color-mix(in srgb, var(--fg) 8%, transparent); padding-top: calc(var(--head, 56px) + var(--s7)); padding-bottom: var(--s9); }
@@ -89,6 +89,7 @@ const STYLE = raw(`<style>
 .cc-kinds b { font-weight: 400; color: var(--fg-2); }
 .cc-map { position: relative; height: 300px; margin-top: var(--s4); }
 .cc-map > div { position: absolute; border-radius: 6px; padding: 6px 8px; overflow: hidden; font-size: var(--t-fine); line-height: 1.2; color: var(--data-ink); background: var(--mc); }
+.cc-map > div:empty { padding: 0; }
 .cc-map > div b { display: block; font-size: var(--t-small); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .cc-cal { margin-top: var(--s4); overflow-x: auto; }
@@ -177,7 +178,7 @@ export function render(p) {
         <div class="cc-head"><h2 id="cc-daily">${t.daily.h}</h2>
           <div class="cc-seg" role="group" aria-label="${t.daily.rangeLabel}">${Object.entries(t.daily.ranges).map(([k, v]) => html`<button type="button" data-range="${k}" aria-pressed="${k === "d60" ? "true" : "false"}">${v}</button>`)}</div>
         </div>
-        <div class="cc-legend">${Object.entries(t.daily.series).map(([k, v]) => html`<button type="button" data-series="${k}" aria-pressed="true"><i style="--sc: var(--${{ commits: "c2", merged: "c1", deploys: "c4" }[k]})"></i>${v}</button>`)}</div>
+        <div class="cc-legend">${Object.entries(t.daily.series).map(([k, v]) => html`<button type="button" data-series="${k}" aria-pressed="true"><i style="--sc: var(--${{ sessions: "c2", merged: "c1", deploys: "c4" }[k]})"></i>${v}</button>`)}</div>
         <div class="cc-plot" data-chart="daily" tabindex="0" aria-label="${t.readHint}"><svg aria-hidden="true" focusable="false"></svg></div>
         <p class="cc-read" data-readout aria-live="polite"></p>
       </section>
@@ -219,5 +220,5 @@ export function render(p) {
 }
 
 export function text() {
-  return `${t.h1.join(" ")}\n\n${t.lede} Pull requests merged, deploys, commits, lines of code, tests written, agent sessions, the most agents at work at once, when they work, what they do, tests and CI, languages, models and projects, over the last 60 days.`;
+  return `${t.h1.join(" ")}\n\n${t.lede} Pull requests merged, deploys, tool calls per prompt, lines of code, tests written, agent sessions, the most agents at work at once, when they work, what they do, tests and CI, languages, models and projects, over the last 60 days.`;
 }

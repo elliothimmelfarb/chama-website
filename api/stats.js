@@ -3,9 +3,9 @@ import { timingSafeEqual } from "node:crypto";
 
 export const STATS_KEY = "stats/snapshot.json";
 
-const DAILY = ["code", "prs", "merged", "deploys", "agents", "sessions", "parallel", "commits", "ciRuns", "ciPassed", "testRuns", "prompts", "actions", "tokens"];
-const TOTALS = ["prsOpened", "prsMerged", "prRepos", "deploys", "prodDeploys", "vercelProjects", "daysDeployed", "busiestDeploys", "commits", "repos", "reposPushed", "codeLines", "codeAdded", "codeDeleted", "testsWritten", "testFilesAdded", "testsNow", "testRuns", "ciRuns", "ciPassed", "ciRepos", "sessions", "cloudSessions", "subagents", "prompts", "actions", "filesTouched", "projects", "tokens", "contributions"];
-const ALL_TIME = ["sessions", "subagents", "tokens", "prompts", "actions", "commits", "testRuns", "projects", "prsOpened", "prsMerged", "prRepos"];
+const DAILY = ["code", "prs", "merged", "deploys", "agents", "sessions", "parallel", "ciRuns", "ciPassed", "testRuns", "prompts", "promptActions", "actions", "tokens"];
+const TOTALS = ["prsOpened", "prsMerged", "prRepos", "deploys", "prodDeploys", "vercelProjects", "daysDeployed", "busiestDeploys", "repos", "reposPushed", "codeLines", "codeAdded", "codeDeleted", "testsWritten", "testFilesAdded", "testsNow", "testRuns", "ciRuns", "ciPassed", "ciRepos", "sessions", "cloudSessions", "subagents", "prompts", "promptActions", "promptMedian", "actions", "filesTouched", "projects", "tokens", "contributions"];
+const ALL_TIME = ["sessions", "subagents", "tokens", "testRuns", "projects", "prsOpened", "prsMerged", "prRepos"];
 const WRAPPED = ["deployments", "longestStreakDays", "daysDeployed", "busiestMonthDeploys", "projectsCreated"];
 const SOURCES = ["claude", "cloud", "git", "github", "ci", "vercel", "wrapped"];
 const ACTIONS = new Set(["Ran commands", "Started subagents", "Wrote and edited code", "Read files", "Drove a browser", "Searched the web"]);
@@ -14,7 +14,7 @@ const KINDS = new Set(["Feedback", "Engineering", "Security review", "Check-ups"
 const MODEL = /^(Opus|Sonnet|Haiku|Fable) \d{1,2}\.\d{1,2}$|^Other$/;
 const LABEL = /^[A-Za-z0-9][A-Za-z0-9 .'-]{0,39}$/;
 const PROJECT_KINDS = new Set(["product", "client", "open", "prototype", "internal", "other"]);
-const SAME = [["commits", "commits"], ["merged", "prsMerged"], ["prs", "prsOpened"], ["deploys", "deploys"], ["sessions", "sessions"], ["code", "codeLines"], ["testRuns", "testRuns"], ["ciRuns", "ciRuns"], ["ciPassed", "ciPassed"]];
+const SAME = [["actions", "actions"], ["prompts", "prompts"], ["promptActions", "promptActions"], ["merged", "prsMerged"], ["prs", "prsOpened"], ["deploys", "deploys"], ["sessions", "sessions"], ["code", "codeLines"], ["testRuns", "testRuns"], ["ciRuns", "ciRuns"], ["ciPassed", "ciPassed"]];
 const MAX_DAYS = 400;
 const DAY_MS = 86400000;
 
@@ -51,7 +51,7 @@ function clean(s) {
   const actions = list(s.actions, 10, (a) => (must(ACTIONS.has(a?.label) && isCount(a.count)), { label: a.label, count: a.count }));
   const models = list(s.models, 8, (m) => (must(MODEL.test(m?.label ?? "") && isCount(m.count)), { label: m.label, count: m.count }));
   const languages = list(s.languages, 10, (l) => (must(LANGUAGES.has(l?.label) && isCount(l.lines)), { label: l.label, lines: l.lines }));
-  const projects = list(s.projects, 80, (r) => (must(LABEL.test(r?.name ?? "") && PROJECT_KINDS.has(r?.kind)), { name: r.name, kind: r.kind, ...counts(r, ["commits", "tests", "ciRuns", "ciPassed"]) }));
+  const projects = list(s.projects, 80, (r) => (must(LABEL.test(r?.name ?? "") && PROJECT_KINDS.has(r?.kind)), { name: r.name, kind: r.kind, ...counts(r, ["merged", "tests", "ciRuns", "ciPassed"]) }));
   const routines = list(s.routines, 8, (r) => (must(KINDS.has(r?.kind) && isCount(r.runs)), { kind: r.kind, runs: r.runs }));
   must(isDay(s.calendar?.start) && Array.isArray(s.calendar.counts) && s.calendar.counts.length <= MAX_DAYS && s.calendar.counts.every(isCount));
   const calendar = { start: s.calendar.start, counts: s.calendar.counts };

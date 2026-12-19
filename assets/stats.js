@@ -136,16 +136,19 @@
   const TILE = {
     prsMerged: { color: "--c1", series: "merged", unit: "merged", fmt: full, sub: (t) => `${full(t.prsOpened)} opened, in ${t.prRepos} repos` },
     deploys: { color: "--c4", series: "deploys", unit: "deploys", fmt: full, sub: (t) => `${full(t.prodDeploys)} to production, ${t.vercelProjects} projects` },
-    commits: { color: "--c2", series: "commits", unit: "commits", fmt: full, sub: (t) => `in ${t.repos} repos` },
+    perPrompt: { color: "--c2", series: "perPrompt", unit: "tool calls per prompt", fmt: full, sub: (t) => `average, with a median of ${full(t.promptMedian)}` },
     codeLines: { color: "--c3", series: "code", unit: "lines of code", fmt: short, sub: (t) => `+${short(t.codeAdded)} added, −${short(t.codeDeleted)} removed` },
     testsWritten: { color: "--c5", series: "testRuns", unit: "test runs", fmt: full, sub: (t) => `${full(t.testFilesAdded)} new test files` },
     sessions: { color: "--accent", series: "sessions", unit: "agent sessions", fmt: full, sub: (t) => `plus ${full(t.subagents)} subagents` },
   };
 
+  const perPrompt = (actions, prompts) => (prompts ? Math.round(actions / prompts) : 0);
+  const seriesOf = (k) => (k === "perPrompt" ? S.daily.prompts.map((n, i) => perPrompt(S.daily.promptActions[i], n)) : S.daily[k]);
+
   function drawSparks(animate) {
     for (const tile of $$("[data-metric]")) {
       const c = TILE[tile.dataset.metric];
-      const line = spark($("[data-spark]", tile), S.daily[c.series], cssVar(c.color), c.unit);
+      const line = spark($("[data-spark]", tile), seriesOf(c.series), cssVar(c.color), c.unit);
       if (animate) draw1(line, 1300);
     }
   }
@@ -156,13 +159,13 @@
       const c = TILE[k];
       tile.style.setProperty("--tc", `var(${c.color})`);
       $("[data-extra]", tile).textContent = c.sub(S.totals);
-      onShow(tile, () => count($("[data-value]", tile), S.totals[k], c.fmt));
+      onShow(tile, () => count($("[data-value]", tile), k === "perPrompt" ? perPrompt(S.totals.promptActions, S.totals.prompts) : S.totals[k], c.fmt));
     }
     drawSparks(false);
     onShow($(".cc-tiles"), (anim) => anim && drawSparks(true));
   }
 
-  const SERIES = { commits: { color: "--c2", kind: "bar" }, merged: { color: "--c1", kind: "line" }, deploys: { color: "--c4", kind: "area" } };
+  const SERIES = { sessions: { color: "--c2", kind: "bar" }, merged: { color: "--c1", kind: "line" }, deploys: { color: "--c4", kind: "area" } };
   const daily = { range: 60, on: new Set(Object.keys(SERIES)), at: null };
 
   function drawDaily(animate) {
@@ -195,10 +198,10 @@
     }
     const color = (k) => `var(${SERIES[k].color})`;
     const bars = [];
-    if (daily.on.has("commits")) {
+    if (daily.on.has("sessions")) {
       const bw = Math.max(2, (iw / n) * 0.62);
-      vals("commits").forEach((v, i) => {
-        const b = svg("rect", { x: x(i) - bw / 2, y: y(v), width: bw, height: Math.max(0, y(0) - y(v)), rx: Math.min(3, bw / 2), fill: color("commits"), "fill-opacity": "0.8", style: `transform-origin: 0 ${y(0)}px` });
+      vals("sessions").forEach((v, i) => {
+        const b = svg("rect", { x: x(i) - bw / 2, y: y(v), width: bw, height: Math.max(0, y(0) - y(v)), rx: Math.min(3, bw / 2), fill: color("sessions"), "fill-opacity": "0.8", style: `transform-origin: 0 ${y(0)}px` });
         bars.push(b);
         kids.push(b);
       });
@@ -247,9 +250,9 @@
         d.setAttribute("opacity", "1");
       }
       line1(dayName(dates[at]), [
-        [S.daily.commits[at], "commits"],
         [S.daily.merged[at], "pull requests merged"],
         [S.daily.deploys[at], "deploys"],
+        [S.daily.actions[at], "tool calls"],
         [S.daily.sessions[at], "agent sessions"],
         [S.daily.code[at], "lines of code"],
       ]);
@@ -260,9 +263,9 @@
       for (const d of dots) d.setAttribute("opacity", "0");
       const sum = (k) => S.daily[k].slice(from).reduce((a, b) => a + b, 0);
       line1(`Last ${n} days`, [
-        [sum("commits"), "commits"],
         [sum("merged"), "pull requests merged"],
         [sum("deploys"), "deploys"],
+        [sum("actions"), "tool calls"],
         [sum("sessions"), "agent sessions"],
       ]);
     };
@@ -378,7 +381,7 @@
       row.forEach((v, hr) => {
         const rr = v ? Math.max(1.5, Math.sqrt(v / max) * Math.min(cell, rh) * 0.5) : 1;
         const c = svg("circle", { cx: lab + hr * cell + cell / 2, cy: d * rh + rh / 2, r: rr.toFixed(2), fill: v ? "var(--accent)" : "var(--c0)", "fill-opacity": v ? (0.3 + 0.7 * (v / max)).toFixed(2) : "0.6" });
-        hoverable(c, () => [`${W.hours.days[d]} ${String(hr).padStart(2, "0")}:00`, `${full(v)} actions`]);
+        hoverable(c, () => [`${W.hours.days[d]} ${String(hr).padStart(2, "0")}:00`, `${full(v)} agent messages`]);
         dots.push(c);
         node.append(c);
       });
@@ -412,7 +415,7 @@
 
   function actions() {
     const fills = bars($('[data-list="actions"]'), S.actions, (a) => a.count, ["--c1"]);
-    $("[data-actions-foot]").replaceChildren(el("b", {}, short(S.totals.actions)), ` ${W.actions.total} · `, el("b", {}, String(Math.round(S.totals.actions / Math.max(1, S.totals.prompts)))), ` ${W.actions.per}`);
+    $("[data-actions-foot]").replaceChildren(el("b", {}, short(S.totals.actions)), ` ${W.actions.total} `, el("b", {}, String(perPrompt(S.totals.promptActions, S.totals.prompts))), ` ${W.actions.per}`);
     onShow($('[data-panel="actions"]'), (anim) => anim && grow(fills, "scaleX", 70));
   }
 
@@ -540,18 +543,18 @@
     const box = $('[data-chart="projects"]');
     const w = width(box);
     const h = box.clientHeight || 300;
-    const items = S.projects.filter((p) => p.commits > 0).map((p) => ({ ...p, v: p.commits }));
+    const items = S.projects.filter((p) => p.merged > 0).map((p) => ({ ...p, v: p.merged }));
     const cells = squarify(items, 0, 0, w, h);
     const tiles = cells.map((c) => {
       const d = el("div", { style: `left:${c.x + 1.5}px;top:${c.y + 1.5}px;width:${Math.max(0, c.w - 3)}px;height:${Math.max(0, c.h - 3)}px;--mc:var(${KIND_COLOR[c.kind] ?? "--c0"})`, "data-kind": c.kind });
-      if (c.w > 70 && c.h > 36) d.append(el("b", {}, c.name), el("span", {}, `${full(c.commits)} commits`));
-      hoverable(d, () => [c.name, `${full(c.commits)} commits`, `${full(c.tests)} tests`, c.ciRuns ? `${c.ciPassed} of ${c.ciRuns} CI runs passed` : "No CI runs"]);
+      if (c.w > 70 && c.h > 36) d.append(el("b", {}, c.name), el("span", {}, `${full(c.merged)} merged`));
+      hoverable(d, () => [c.name, `${full(c.merged)} merged`, `${full(c.tests)} tests`, c.ciRuns ? `${c.ciPassed} of ${c.ciRuns} CI runs passed` : "No CI runs"]);
       return d;
     });
     const kinds = [...new Set(items.map((p) => p.kind))].sort((a, b) => Object.keys(KIND_COLOR).indexOf(a) - Object.keys(KIND_COLOR).indexOf(b));
     $('[data-list="kinds"]').replaceChildren(...kinds.map((k) => {
       const li = el("li", { style: `--kc:var(${KIND_COLOR[k] ?? "--c0"})` });
-      li.append(el("i"), el("span", {}, W.projects.kinds[k] ?? k), el("b", {}, full(items.filter((p) => p.kind === k).reduce((n, p) => n + p.commits, 0))));
+      li.append(el("i"), el("span", {}, W.projects.kinds[k] ?? k), el("b", {}, full(items.filter((p) => p.kind === k).reduce((n, p) => n + p.merged, 0))));
       return li;
     }));
     box.replaceChildren(...tiles);
@@ -631,7 +634,7 @@
   function valid(s) {
     if (s?.v !== 2 || !s.daily || !s.totals || !s.peak || !Array.isArray(s.hours)) return false;
     const n = Math.round((Date.parse(s.end) - Date.parse(s.start)) / DAY) + 1;
-    return n > 0 && ["commits", "merged", "deploys", "agents", "sessions", "code", "parallel", "testRuns"].every((k) => Array.isArray(s.daily[k]) && s.daily[k].length === n);
+    return n > 0 && ["actions", "prompts", "promptActions", "merged", "deploys", "agents", "sessions", "code", "parallel", "testRuns"].every((k) => Array.isArray(s.daily[k]) && s.daily[k].length === n);
   }
 
   function draw() {

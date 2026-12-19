@@ -2,9 +2,10 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { cloudRunsFrom, startedDirectly, toSnapshot } from "./numbers.js";
+import { eventsIn, promptStats } from "./prompts.js";
 
 const HOME = homedir();
 const STATE_DIR = process.env.CHAMA_STATS_DIR ?? join(HOME, "Library/Application Support/chama-stats");
@@ -92,6 +93,27 @@ async function refreshCloudRuns() {
   await writeFile(path, JSON.stringify(out, null, 2));
 }
 
+async function readPrompts(days) {
+  const cachePath = join(STATE_DIR, "prompts-cache.json");
+  const cache = await readJson(cachePath, {});
+  const next = {};
+  for await (const file of walk(PROJECTS)) {
+    const { mtimeMs, size } = await stat(file);
+    const hit = cache[file];
+    const [owner, agent] = file.split("/subagents/");
+    next[file] = hit && hit.mtimeMs === mtimeMs && hit.size === size ? hit : { mtimeMs, size, session: basename(owner, ".jsonl"), ...eventsIn(await readFile(file, "utf8"), agent !== undefined) };
+  }
+  await writeFile(cachePath, JSON.stringify(next));
+  return promptStats(Object.values(next), days);
+}
+
+function mergedPerRepo(github, start, end) {
+  const search = (repo) => JSON.stringify(`author:${github.login} is:pr is:merged repo:${repo} created:${start}..${end}`);
+  const fields = github.window.repoNames.map((repo, i) => `r${i}: search(type: ISSUE, first: 0, query: ${search(repo)}) { issueCount }`);
+  const { data } = JSON.parse(execFileSync("gh", ["api", "graphql", "-f", `query={ ${fields.join(" ")} }`], { stdio: ["ignore", "pipe", "pipe"] }).toString());
+  return Object.fromEntries(github.window.repoNames.map((repo, i) => [basename(repo), data[`r${i}`].issueCount]));
+}
+
 function runScanner(name) {
   execFileSync(process.execPath, [`src/${name}.js`], { cwd: RESUME, stdio: ["ignore", "ignore", "pipe"], timeout: 20 * 60000, maxBuffer: 64 * 1024 * 1024 });
 }
@@ -142,16 +164,18 @@ export async function collect({ dryRun = false, scan = true } = {}) {
     }
 
   process.chdir(RESUME);
-  const { loadStats } = await import(pathToFileURL(join(RESUME, "src/build.js")).href);
+  const { loadStats, toolGroups } = await import(pathToFileURL(join(RESUME, "src/build.js")).href);
   const stats = await loadStats();
   const raw = {};
   for (const k of ["claude", "git", "github", "ci", "vercel", "cloud"]) raw[k] = await readJson(join(RESUME, `data/${k}.json`), null);
-  const repos = new Set([...(raw.git?.perRepo ?? []), ...(raw.ci?.perRepo ?? [])].map((r) => r.repo));
+  const mergedByRepo = mergedPerRepo(raw.github, stats.days[0], stats.days.at(-1));
+  const prompts = await readPrompts(stats.days);
+  const repos = new Set(Object.keys(mergedByRepo));
   const labels = await readJson(join(RESUME, "data/project-labels.json"), {});
   const visible = await publicRepos(repos);
   const unlabelled = [...repos].filter((r) => !(r in labels) && !visible.has(r)).length;
   if (unlabelled) log(`${unlabelled} private repos have no label in project-labels.json; they show as side projects`);
-  const snapshot = toSnapshot({ stats, raw, publicRepos: visible, labels });
+  const snapshot = toSnapshot({ stats, raw, publicRepos: visible, labels, prompts, actions: toolGroups(prompts.tools), mergedByRepo });
   await writeFile(join(STATE_DIR, "snapshot.json"), JSON.stringify(snapshot, null, 2));
   if (!dryRun) {
     await send(snapshot);
