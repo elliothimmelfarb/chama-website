@@ -3,8 +3,8 @@ import { timingSafeEqual } from "node:crypto";
 
 export const STATS_KEY = "stats/snapshot.json";
 
-const DAILY = ["code", "prs", "merged", "deploys", "agents", "sessions", "parallel", "ciRuns", "ciPassed", "testRuns", "prompts", "promptActions", "actions", "tokens"];
-const TOTALS = ["prsOpened", "prsMerged", "prRepos", "deploys", "prodDeploys", "vercelProjects", "daysDeployed", "busiestDeploys", "repos", "reposPushed", "codeLines", "codeAdded", "codeDeleted", "testsWritten", "testFilesAdded", "testsNow", "testRuns", "ciRuns", "ciPassed", "ciRepos", "sessions", "cloudSessions", "subagents", "prompts", "promptActions", "promptMedian", "actions", "filesTouched", "projects", "tokens", "contributions"];
+const DAILY = ["code", "prs", "merged", "deploys", "agents", "sessions", "cloud", "local", "runMinutes", "timed", "parallel", "ciRuns", "ciPassed", "testRuns", "prompts", "promptActions", "actions", "tokens"];
+const TOTALS = ["prsOpened", "prsMerged", "prRepos", "deploys", "previews", "vercelProjects", "daysDeployed", "busiestDeploys", "repos", "reposPushed", "codeLines", "codeAdded", "codeDeleted", "testsWritten", "testFilesAdded", "testsNow", "testRuns", "ciRuns", "ciPassed", "ciRepos", "sessions", "cloudSessions", "localSessions", "subagents", "prompts", "promptActions", "promptMedian", "actions", "filesTouched", "projects", "tokens", "contributions"];
 const ALL_TIME = ["sessions", "subagents", "tokens", "testRuns", "projects", "prsOpened", "prsMerged", "prRepos"];
 const WRAPPED = ["deployments", "longestStreakDays", "daysDeployed", "busiestMonthDeploys", "projectsCreated"];
 const SOURCES = ["claude", "cloud", "git", "github", "ci", "vercel", "wrapped"];
@@ -14,7 +14,7 @@ const KINDS = new Set(["Feedback", "Engineering", "Security review", "Check-ups"
 const MODEL = /^(Opus|Sonnet|Haiku|Fable) \d{1,2}\.\d{1,2}$|^Other$/;
 const LABEL = /^[A-Za-z0-9][A-Za-z0-9 .'-]{0,39}$/;
 const PROJECT_KINDS = new Set(["product", "client", "open", "prototype", "internal", "other"]);
-const SAME = [["actions", "actions"], ["prompts", "prompts"], ["promptActions", "promptActions"], ["merged", "prsMerged"], ["prs", "prsOpened"], ["deploys", "deploys"], ["sessions", "sessions"], ["code", "codeLines"], ["testRuns", "testRuns"], ["ciRuns", "ciRuns"], ["ciPassed", "ciPassed"]];
+const SAME = [["actions", "actions"], ["prompts", "prompts"], ["promptActions", "promptActions"], ["merged", "prsMerged"], ["prs", "prsOpened"], ["deploys", "deploys"], ["sessions", "sessions"], ["cloud", "cloudSessions"], ["local", "localSessions"], ["code", "codeLines"], ["testRuns", "testRuns"], ["ciRuns", "ciRuns"], ["ciPassed", "ciPassed"]];
 const MAX_DAYS = 400;
 const DAY_MS = 86400000;
 
@@ -41,7 +41,11 @@ function clean(s) {
   must(typeof t?.cachePct === "number" && t.cachePct >= 0 && t.cachePct <= 100);
   must(t.busiestDeployDay === null || isDay(t.busiestDeployDay));
   const totals = { ...counts(t, TOTALS), cachePct: t.cachePct, busiestDeployDay: t.busiestDeployDay };
-  for (const [series, total] of SAME) must(daily[series].reduce((n, v) => n + v, 0) === totals[total]);
+  const sumOf = (series) => daily[series].reduce((n, v) => n + v, 0);
+  for (const [series, total] of SAME) must(sumOf(series) === totals[total]);
+  must(daily.sessions.every((v, i) => v === daily.cloud[i] + daily.local[i]));
+  const runs = Object.fromEntries(["cloud", "local"].map((k) => (must(s.runs?.[k] && (s.runs[k].longestOn === null || isDay(s.runs[k].longestOn))), [k, { ...counts(s.runs[k], ["minutes", "timed", "longest"]), longestOn: s.runs[k].longestOn }])));
+  must(sumOf("runMinutes") === runs.cloud.minutes + runs.local.minutes && sumOf("timed") === runs.cloud.timed + runs.local.timed);
   must(totals.codeAdded + totals.codeDeleted === totals.codeLines);
   const p = s.peak;
   must(isTime(p?.agentsAt) && isTime(p.sessionsAt));
@@ -78,7 +82,7 @@ function clean(s) {
       return [k, { asOf: src.asOf, what: src.what }];
     }),
   );
-  return { v: 2, generatedAt: s.generatedAt, start: s.start, end: s.end, daily, totals, peak, hours, actions, models, languages, projects, routines, calendar, allTime, wrapped, sources };
+  return { v: 2, generatedAt: s.generatedAt, start: s.start, end: s.end, daily, totals, runs, peak, hours, actions, models, languages, projects, routines, calendar, allTime, wrapped, sources };
 }
 
 export function cleanSnapshot(s) {

@@ -1,23 +1,56 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cloudRunsFrom, routineKind, startedDirectly, toSnapshot } from "./numbers.js";
+import { cloudRunsFrom, mergeCloudRuns, routineKind, startedDirectly, toSnapshot } from "./numbers.js";
 
 test("cloud runs are read from RemoteTrigger list_runs results, with the routine's name from the run title", () => {
   const body = {
     trigger_id: "trig_1",
     data: [
-      { id: "cse_1", title: "⚡ Hearth engineering", created_at: "2026-12-17T19:15:20Z" },
-      { id: "cse_2", title: "⚡ Hearth engineering", created_at: "2026-12-16T08:00:00Z" },
+      { id: "cse_1", title: "⚡ Hearth engineering", created_at: "2026-12-17T19:15:20Z", last_event_at: "2026-12-17T19:45:20Z", worker_status: "idle" },
+      { id: "cse_2", title: "⚡ Hearth engineering", created_at: "2026-12-16T08:00:00Z", last_event_at: "2026-12-16T08:01:00Z", worker_status: "running" },
     ],
     next_cursor: "x",
   };
   const result = `HTTP 200\n${JSON.stringify(body)}\n\n→ older runs exist: pass cursor="x"`;
   assert.deepEqual(cloudRunsFrom(result), [
-    { id: "cse_1", at: "2026-12-17T19:15:20Z", date: "2026-12-17", routine: "Hearth engineering" },
-    { id: "cse_2", at: "2026-12-16T08:00:00Z", date: "2026-12-16", routine: "Hearth engineering" },
+    { id: "cse_1", at: "2026-12-17T19:15:20Z", routine: "Hearth engineering", quiet: "2026-12-17T19:45:20Z" },
+    { id: "cse_2", at: "2026-12-16T08:00:00Z", routine: "Hearth engineering", quiet: null },
   ]);
   assert.deepEqual(cloudRunsFrom('HTTP 200\n{"data":[{"id":"trig_1"}]}'), []);
   assert.deepEqual(cloudRunsFrom("something else"), []);
+});
+
+const run = (id, at, quiet = null, routine = "Hearth engineering") => ({ id, at, quiet, routine });
+const windowStart = "2026-12-01";
+
+test("a cloud run listed late is still counted, however recent the last listing was", () => {
+  let cloud = mergeCloudRuns(null, [run("a", "2026-12-18T09:00:00Z")], { seenAt: "2026-12-18T12:00:00Z", windowStart });
+  cloud = mergeCloudRuns(cloud, [run("a", "2026-12-18T09:00:00Z"), run("b", "2026-12-18T08:00:00Z")], { seenAt: "2026-12-18T12:05:00Z", windowStart });
+  assert.deepEqual(cloud.daily.map((d) => [d.date, d.count]), [["2026-12-18", 2]]);
+  assert.equal(cloud.total, 2);
+  assert.equal(cloud.generatedAt, "2026-12-18T12:05:00Z");
+});
+
+test("counts from before runs were kept one by one never go down", () => {
+  const before = { generatedAt: "2026-12-17T00:00:00Z", byTrigger: { "Hearth engineering": 5, "Arcade drop": 3 }, daily: [{ date: "2026-11-02", count: 7 }, { date: "2026-12-16", count: 1 }] };
+  const found = [run("a", "2026-12-16T09:00:00Z"), run("b", "2026-12-16T10:00:00Z")];
+  const once = mergeCloudRuns(before, found, { seenAt: "2026-12-18T00:00:00Z", windowStart });
+  const twice = mergeCloudRuns(once, found, { seenAt: "2026-12-18T01:00:00Z", windowStart });
+  assert.deepEqual(twice.daily.map((d) => [d.date, d.count]), [["2026-11-02", 7], ["2026-12-16", 2]]);
+  assert.equal(twice.total, 9);
+  assert.deepEqual(twice.windowByTrigger, { "Hearth engineering": 2 });
+});
+
+test("a cloud run lasts until it first goes quiet; one still running or reopened days later has no run time", () => {
+  let cloud = mergeCloudRuns(null, [run("a", "2026-12-18T09:00:00Z", "2026-12-18T16:34:00Z"), run("b", "2026-12-18T10:00:00Z"), run("c", "2026-12-18T08:00:00Z", "2026-12-28T08:00:00Z")], { seenAt: "2026-12-28T12:00:00Z", windowStart });
+  cloud = mergeCloudRuns(cloud, [run("a", "2026-12-18T09:00:00Z", "2026-12-19T09:00:00Z")], { seenAt: "2026-12-29T12:00:00Z", windowStart });
+  assert.deepEqual(cloud.daily, [{ date: "2026-12-18", count: 3, runMinutes: 454, timed: 1 }]);
+  assert.deepEqual(cloud.longest, { minutes: 454, date: "2026-12-18" });
+});
+
+test("the longest cloud run is one from the days shown", () => {
+  const cloud = mergeCloudRuns(null, [run("old", "2026-11-01T00:00:00Z", "2026-11-01T09:00:00Z"), run("new", "2026-12-02T00:00:00Z", "2026-12-02T01:00:00Z")], { seenAt: "2026-12-18T12:00:00Z", windowStart });
+  assert.deepEqual(cloud.longest, { minutes: 60, date: "2026-12-02" });
 });
 
 test("routines are shown by the kind of job, never by the client they run for", () => {
@@ -37,6 +70,12 @@ const stats = {
   deploysDaily: [6, 7, 8],
   agentsDaily: [9, 10, 11],
   sessionsDaily: [5, 6, 7],
+  cloudDaily: [1, 2, 3],
+  localDaily: [4, 4, 4],
+  cloudMinutesDaily: [10, 0, 454],
+  cloudTimedDaily: [1, 0, 2],
+  localMinutesDaily: [30, 60, 0],
+  localTimedDaily: [4, 4, 0],
   mergedDaily: [0, 0, 4],
   testRunsDaily: [0, 5, 6],
   ciRunsDaily: [0, 3, 0],
@@ -45,9 +84,9 @@ const stats = {
   parallelDaily: [2, 3, 4],
   calendar: [{ date: "2026-12-13", count: 1 }, { date: "2026-12-18", count: 9 }],
   contributions: 9849,
-  prsMerged: 11, prsOpened: 12, prRepos: 3, deploys: 21, prodDeploys: 9, vercelProjects: 2, repos: 4,
+  prsMerged: 11, prsOpened: 12, prRepos: 3, deploys: 21, previews: 9, vercelProjects: 2, repos: 4,
   codeLines: 600, codeAdded: 450, codeDeleted: 150, testsWritten: 40, testFilesAdded: 5, testsNow: 400, testRuns: 50, ciRuns: 10, ciPassed: 9, ciRepos: 2,
-  sessions: 30, cloudSessions: 10, subagents: 7, filesTouched: 70, projects: 6,
+  sessions: 30, cloudSessions: 6, localSessions: 12, longestLocal: { minutes: 60, date: "2026-12-17" }, longestCloud: { minutes: 454, date: "2026-12-18" }, subagents: 7, filesTouched: 70, projects: 6,
   peakAgents: { peak: 44, at: "2026-11-17T09:26:18.502Z" },
   peakSessions: { peak: 14, at: "2026-11-17T09:26:39.112Z" },
   tokens: 1000, cacheHitRate: 0.976,
@@ -88,7 +127,7 @@ const raw = {
   github: { generatedAt: "2026-12-18T16:57:25Z", allTime: { opened: 2146, merged: 2113, repos: 38 }, daily: [{ date: "2026-12-18", opened: 5, merged: 4 }] },
   ci: { generatedAt: "2026-12-18T16:55:53Z", reposPushed: 34, daily: [{ date: "2026-12-17", runs: 3, passed: 3 }], perRepo: [{ repo: "chama-hearth", runs: 18, passed: 18 }, { repo: "la-metal", runs: 4, passed: 3 }] },
   vercel: { generatedAt: "2026-12-18T17:02:46Z", daysDeployed: 47, busiestDay: ["2026-11-26", 166] },
-  cloud: { generatedAt: "2026-12-18T16:21:52Z", byTrigger: { "LA Metal feedback": 769, "VSF feedback": 47, "Hearth engineering": 20, "Arcade drop": 142 } },
+  cloud: { generatedAt: "2026-12-18T16:21:52Z", total: 978, windowByTrigger: { "LA Metal feedback": 769, "VSF feedback": 47, "Hearth engineering": 20, "Arcade drop": 142 } },
 };
 const counted = {
   prompts: { prompts: [0, 2, 3], promptCalls: [0, 30, 50], calls: [0, 40, 60], median: 7.5, tools: [] },
@@ -121,6 +160,13 @@ test("the snapshot carries the resume's numbers, aligned to the same days, endin
   assert.equal(s.totals.codeDeleted, 150);
   assert.equal(s.totals.codeAdded + s.totals.codeDeleted, s.totals.codeLines);
   assert.deepEqual(s.daily.sessions, [5, 6, 7]);
+  assert.deepEqual([s.daily.cloud, s.daily.local], [[1, 2, 3], [4, 4, 4]]);
+  assert.deepEqual([s.totals.cloudSessions, s.totals.localSessions, s.totals.previews], [6, 12, 9]);
+  assert.deepEqual([s.daily.runMinutes, s.daily.timed], [[40, 60, 454], [5, 4, 2]]);
+  assert.deepEqual(s.runs, {
+    cloud: { minutes: 464, timed: 3, longest: 454, longestOn: "2026-12-18" },
+    local: { minutes: 90, timed: 8, longest: 60, longestOn: "2026-12-17" },
+  });
   assert.equal(s.totals.reposPushed, 34);
   assert.deepEqual(s.peak, { agents: 44, agentsAt: "2026-11-17T09:26:18.502Z", sessions: 14, sessionsAt: "2026-11-17T09:26:39.112Z" });
   assert.equal(s.hours.length, 7);

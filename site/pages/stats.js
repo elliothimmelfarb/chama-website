@@ -3,7 +3,7 @@ import { page, talkClose } from "../parts/chrome.js";
 import { stats as t } from "../content/en/stats.js";
 
 const TILES = ["prsMerged", "deploys", "perPrompt", "codeLines", "testsWritten", "sessions"];
-const TODAY = ["merged", "deploys", "actions", "sessions"];
+const TODAY = ["merged", "deploys", "actions", "cloud", "local", "average"];
 
 const STYLE = raw(`<style>
 .cc { --c1: var(--data-1); --c2: var(--data-2); --c3: var(--data-3); --c4: var(--data-4); --c5: var(--data-5); --c0: var(--line-strong); --panel: var(--surface); --track: color-mix(in srgb, var(--fg) 8%, transparent); padding-top: calc(var(--head, 56px) + var(--s7)); padding-bottom: var(--s9); }
@@ -19,7 +19,7 @@ const STYLE = raw(`<style>
 .cc-lede { margin-top: var(--s4); color: var(--fg-2); max-width: 46ch; }
 .cc-today { border: 1px solid var(--line); border-radius: var(--r-surface); background: var(--panel); padding: var(--s4) var(--s5); }
 .cc-today h2 { font-size: var(--t-small); font-weight: 500; color: var(--fg-2); display: flex; justify-content: space-between; gap: var(--s3); }
-.cc-today ul { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+.cc-today ul { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) var(--s3); }
 .cc-today b { display: block; font-family: var(--display); font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .cc-today span { font-size: var(--t-fine); color: var(--fg-2); }
 
@@ -84,6 +84,17 @@ const STYLE = raw(`<style>
 .cc-ratio { display: flex; gap: var(--s4); margin-top: var(--s4); font-size: var(--t-small); color: var(--fg-2); }
 .cc-ratio b { color: var(--fg); font-variant-numeric: tabular-nums; }
 
+.cc-cloud { border-color: color-mix(in srgb, var(--c1) 45%, var(--line)); }
+.cc-duo { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin-top: var(--s4); }
+.cc-duo span { display: flex; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--fg-2); }
+.cc-duo i { width: 10px; height: 10px; border-radius: 3px; background: var(--kc); }
+.cc-stack { margin-top: var(--s4); }
+.cc-jobs { margin-top: var(--s4); }
+.cc-jobs h3 { font-size: var(--t-label); font-weight: 500; color: var(--fg-2); }
+.cc-jobs .cc-split { margin-top: var(--s2); }
+.cc-jobs .cc-key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s3); }
+.cc-jobs .cc-key li { grid-template-columns: 10px auto auto; }
+
 .cc-kinds { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s3); }
 .cc-kinds li { grid-template-columns: 10px auto auto; }
 .cc-kinds b { font-weight: 400; color: var(--fg-2); }
@@ -142,7 +153,8 @@ export function render(p) {
     languages: t.languages,
     models: t.models,
     projects: t.projects,
-    routines: t.routines,
+    cloud: t.cloud,
+    runs: t.runs,
     calendar: t.calendar,
     gauge: t.gauge,
     allTime: t.allTime,
@@ -183,13 +195,14 @@ export function render(p) {
         <p class="cc-read" data-readout aria-live="polite"></p>
       </section>
       ${panel("gauge", "s4 cc-gauge", t.gauge.h, "", html`<svg data-gauge viewBox="0 0 240 140" aria-hidden="true" focusable="false"></svg><div class="cc-big" data-peak>0</div><p class="cc-note" data-peak-note></p><div class="cc-mini"><h3>${t.gauge.perDay}</h3><svg data-chart="parallel" aria-hidden="true" focusable="false"></svg></div>`)}
+      ${panel("cloud", "s8 cc-cloud", t.cloud.h, t.cloud.sub, html`<div class="cc-duo">${["cloud", "local"].map((k) => html`<div data-total="${k}"><b class="cc-big" data-value>0</b><span style="--kc: var(--${k === "cloud" ? "c1" : "c0"})"><i></i>${t.cloud[k === "cloud" ? "total" : "beside"]}</span></div>`)}</div><div class="cc-stack" data-chart="cloud"></div><div class="cc-jobs"><h3>${t.cloud.jobs}</h3><div class="cc-split" data-split="routines"></div><ul class="cc-key" data-list="routines"></ul></div>`)}
+      ${panel("runs", "s4", t.runs.h, "", html`<div class="cc-stats">${["averageCloud", "averageLocal", "longestCloud", "longestLocal"].map((k) => html`<div data-run="${k}"><b data-value>0m</b><span>${t.runs[k]}</span></div>`)}</div><div class="cc-mini"><h3>${t.runs.perDay}</h3><svg data-chart="runs" aria-hidden="true" focusable="false"></svg></div>`)}
       ${panel("hours", "s7", t.hours.h, t.hours.sub, html`<div data-chart="hours"></div>`)}
       ${panel("actions", "s5", t.actions.h, "", html`<ul class="cc-bars" data-list="actions"></ul><p class="cc-foot" data-actions-foot></p>`)}
       ${panel("tests", "s4", t.tests.h, "", html`<div class="cc-row"><svg data-ring viewBox="0 0 120 120" width="112" height="112" aria-hidden="true" focusable="false"></svg><div class="cc-stats" data-ci style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div></div><div class="cc-stats" data-tests></div>`)}
       ${panel("languages", "s4", t.languages.h, "", html`<div class="cc-row"><svg data-donut viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false"></svg><ul class="cc-key" data-list="languages"></ul></div><div class="cc-ratio" data-lines></div>`)}
       ${panel("models", "s4", t.models.h, "", html`<div class="cc-split" data-split="models"></div><ul class="cc-key" data-list="models" style="margin-top: var(--s3)"></ul><div class="cc-split" data-split="tokens"></div><p class="cc-foot" data-tokens></p>`)}
-      ${panel("projects", "s8", t.projects.h, t.projects.sub, html`<ul class="cc-key cc-kinds" data-list="kinds"></ul><div class="cc-map" data-chart="projects"></div>`)}
-      ${panel("routines", "s4", t.routines.h, "", html`<p class="cc-foot" data-routines-total></p><div class="cc-split" data-split="routines"></div><ul class="cc-key" data-list="routines" style="margin-top: var(--s3)"></ul>`)}
+      ${panel("projects", "s12", t.projects.h, t.projects.sub, html`<ul class="cc-key cc-kinds" data-list="kinds"></ul><div class="cc-map" data-chart="projects"></div>`)}
       ${panel("calendar", "s8", t.calendar.h, "", html`<div class="cc-cal" data-chart="calendar"></div>`)}
       <section class="cc-p s4 cc-wrapped" aria-label="${t.wrapped.kicker}">
         <div class="k">${t.wrapped.kicker}</div>
@@ -220,5 +233,5 @@ export function render(p) {
 }
 
 export function text() {
-  return `${t.h1.join(" ")}\n\n${t.lede} Pull requests merged, deploys, tool calls per prompt, lines of code, tests written, agent sessions, the most agents at work at once, when they work, what they do, tests and CI, languages, models and projects, over the last 60 days.`;
+  return `${t.h1.join(" ")}\n\n${t.lede} Pull requests merged, deploys, tool calls per prompt, lines of code, tests written, cloud and local agent sessions and how long they run, the most agents at work at once, when they work, what they do, tests and CI, languages, models and projects, over the last 60 days.`;
 }

@@ -18,6 +18,8 @@
     return full(n);
   };
   const pct = (x) => `${x >= 10 ? Math.round(x) : x.toFixed(1)}%`;
+  const lasted = (m) => (m < 60 ? `${Math.round(m)}m` : m < 600 ? `${Math.floor(m / 60)}h ${Math.round(m % 60)}m` : `${Math.round(m / 60)}h`);
+  const average = (minutes, n) => (n ? Math.round(minutes / n) : 0);
   const dayName = (iso, year = true) =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), timeZone: "UTC" });
   const stamp = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
@@ -95,10 +97,15 @@
   const width = (node) => Math.max(200, Math.round(node.clientWidth));
   const cssVar = (name) => getComputedStyle(root).getPropertyValue(name).trim() || "currentColor";
 
+  const averages = () => S.daily.runMinutes.map((m, i) => average(m, S.daily.timed[i]));
+
   function header() {
     $("[data-updated]").textContent = `· ${W.updated} ${ago(S.generatedAt)}`;
     $("[data-today-date]").textContent = dayName(S.end);
-    for (const li of $$("[data-today]")) count($("[data-value]", li), S.daily[li.dataset.today].at(-1));
+    for (const li of $$("[data-today]")) {
+      const k = li.dataset.today;
+      k === "average" ? count($("[data-value]", li), averages().at(-1), lasted) : count($("[data-value]", li), S.daily[k].at(-1));
+    }
     $("[data-span]").textContent = `${dayName(S.start)} to ${dayName(S.end)}`;
   }
 
@@ -135,11 +142,11 @@
 
   const TILE = {
     prsMerged: { color: "--c1", series: "merged", unit: "merged", fmt: full, sub: (t) => `${full(t.prsOpened)} opened, in ${t.prRepos} repos` },
-    deploys: { color: "--c4", series: "deploys", unit: "deploys", fmt: full, sub: (t) => `${full(t.prodDeploys)} to production, ${t.vercelProjects} projects` },
+    deploys: { color: "--c4", series: "deploys", unit: "deploys", fmt: full, sub: (t) => `in ${t.vercelProjects} projects, plus ${full(t.previews)} test builds` },
     perPrompt: { color: "--c2", series: "perPrompt", unit: "tool calls per prompt", fmt: full, sub: (t) => `average, with a median of ${full(t.promptMedian)}` },
     codeLines: { color: "--c3", series: "code", unit: "lines of code", fmt: short, sub: (t) => `+${short(t.codeAdded)} added, −${short(t.codeDeleted)} removed` },
     testsWritten: { color: "--c5", series: "testRuns", unit: "test runs", fmt: full, sub: (t) => `${full(t.testFilesAdded)} new test files` },
-    sessions: { color: "--accent", series: "sessions", unit: "agent sessions", fmt: full, sub: (t) => `plus ${full(t.subagents)} subagents` },
+    sessions: { color: "--accent", series: "sessions", unit: "agent sessions", fmt: full, sub: (t) => `${full(t.cloudSessions)} cloud, ${full(t.localSessions)} local` },
   };
 
   const perPrompt = (actions, prompts) => (prompts ? Math.round(actions / prompts) : 0);
@@ -310,11 +317,8 @@
     onShow($('[data-panel="daily"]'), (anim) => anim && drawDaily(true));
   }
 
-  function drawParallel(animate) {
-    const mini = $('[data-chart="parallel"]');
-    const vals = S.daily.parallel;
+  function dayBars(mini, vals, say, animate, h = 56) {
     const w = width(mini.parentElement);
-    const h = 56;
     mini.setAttribute("viewBox", `0 0 ${w} ${h}`);
     mini.setAttribute("width", w);
     mini.setAttribute("height", h);
@@ -323,11 +327,61 @@
     const bars = vals.map((v, i) => {
       const bh = Math.max(1, (v / max) * h);
       const b = svg("rect", { x: i * bw + bw * 0.15, width: Math.max(1, bw * 0.7), y: h - bh, height: bh, rx: 1.5, fill: v === max ? "var(--accent)" : "var(--c0)", style: `transform-origin: 0 ${h}px` });
-      hoverable(b, () => [dayName(dates[i]), `${v} agents at once, at most`]);
+      hoverable(b, () => [dayName(dates[i]), say(v)]);
       return b;
     });
     mini.replaceChildren(...bars);
     if (animate) grow(bars, "scaleY", 12);
+  }
+
+  const drawParallel = (animate) => dayBars($('[data-chart="parallel"]'), S.daily.parallel, (v) => `${v} agents at once, at most`, animate);
+  const drawRuns = (animate) => dayBars($('[data-chart="runs"]'), averages(), (v) => `${lasted(v)} on average`, animate, 150);
+
+  function drawCloud(animate) {
+    const box = $('[data-chart="cloud"]');
+    const w = width(box);
+    const h = 170;
+    const foot = 20;
+    const base = h - foot;
+    const node = svg("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, "aria-hidden": "true", focusable: "false" });
+    const max = Math.max(1, ...S.daily.sessions);
+    const step = w / dates.length;
+    const bw = Math.max(2, step * 0.7);
+    const bars = [];
+    dates.forEach((d, i) => {
+      const x = i * step + (step - bw) / 2;
+      const day = svg("g", { style: `transform-origin: 0 ${base}px` });
+      let y = base;
+      for (const [k, fill] of [["cloud", "var(--c1)"], ["local", "var(--c0)"]]) {
+        const bh = (S.daily[k][i] / max) * (base - 4);
+        if (!bh) continue;
+        y -= bh;
+        day.append(svg("rect", { x, y, width: bw, height: bh, fill, "data-k": k }));
+      }
+      const hit = svg("rect", { x: i * step, y: 0, width: step, height: base, fill: "transparent" });
+      hoverable(hit, () => [dayName(d), `${full(S.daily.cloud[i])} ${W.cloud.total}, ${full(S.daily.local[i])} ${W.cloud.beside}`]);
+      bars.push(day);
+      node.append(day, hit);
+    });
+    for (const [i, anchor] of [[0, "start"], [dates.length - 1, "end"]]) {
+      const t = svg("text", { x: i ? w : 0, y: h - 4, "text-anchor": anchor });
+      t.textContent = i ? "Today" : dayName(dates[i], false);
+      node.append(t);
+    }
+    box.replaceChildren(node);
+    if (animate) grow(bars, "scaleY", 10);
+  }
+
+  function runTimes() {
+    const { cloud, local } = S.runs;
+    const v = { averageCloud: average(cloud.minutes, cloud.timed), averageLocal: average(local.minutes, local.timed), longestCloud: cloud.longest, longestLocal: local.longest };
+    const on = { longestCloud: cloud.longestOn, longestLocal: local.longestOn };
+    for (const d of $$("[data-run]")) {
+      const k = d.dataset.run;
+      if (on[k]) $("span", d).textContent = `${W.runs[k]}, ${dayName(on[k], false)}`;
+      onShow(d, () => count($("[data-value]", d), v[k], lasted));
+    }
+    onShow($('[data-panel="runs"]'), drawRuns);
   }
 
   function gauge() {
@@ -561,12 +615,17 @@
     if (animate) tiles.forEach((t, i) => t.animate([{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: i * 22, easing: ease, fill: "backwards" }));
   }
 
-  function routines() {
+  function cloud() {
+    for (const d of $$("[data-total]")) onShow(d, () => count($("[data-value]", d), S.totals[`${d.dataset.total}Sessions`]));
     const total = S.routines.reduce((a, r) => a + r.runs, 0) || 1;
-    $("[data-routines-total]").replaceChildren(el("b", {}, full(S.totals.cloudSessions)), ` ${W.routines.sub}`);
-    const segs = split($('[data-split="routines"]'), S.routines, (r) => r.runs, total, (r) => `${full(r.runs)} runs`);
+    const segs = split($('[data-split="routines"]'), S.routines, (r) => r.runs, total, (r) => `${full(r.runs)} ${W.cloud.total}`);
     key($('[data-list="routines"]'), S.routines, (r) => r.runs, total);
-    onShow($('[data-panel="routines"]'), (anim) => anim && grow(segs, "scaleX", 90));
+    drawCloud(false);
+    onShow($('[data-panel="cloud"]'), (anim) => {
+      if (!anim) return;
+      drawCloud(true);
+      grow(segs, "scaleX", 90);
+    });
   }
 
   function calendar(animate) {
@@ -632,9 +691,9 @@
   }
 
   function valid(s) {
-    if (s?.v !== 2 || !s.daily || !s.totals || !s.peak || !Array.isArray(s.hours)) return false;
+    if (s?.v !== 2 || !s.daily || !s.totals || !s.runs || !s.peak || !Array.isArray(s.hours)) return false;
     const n = Math.round((Date.parse(s.end) - Date.parse(s.start)) / DAY) + 1;
-    return n > 0 && ["actions", "prompts", "promptActions", "merged", "deploys", "agents", "sessions", "code", "parallel", "testRuns"].every((k) => Array.isArray(s.daily[k]) && s.daily[k].length === n);
+    return n > 0 && ["actions", "prompts", "promptActions", "merged", "deploys", "agents", "sessions", "cloud", "local", "runMinutes", "timed", "code", "parallel", "testRuns"].every((k) => Array.isArray(s.daily[k]) && s.daily[k].length === n);
   }
 
   function draw() {
@@ -650,7 +709,8 @@
     models();
     projects(false);
     onShow($('[data-panel="projects"]'), (anim) => anim && projects(true));
-    routines();
+    cloud();
+    runTimes();
     calendar(false);
     onShow($('[data-panel="calendar"]'), (anim) => anim && calendar(true));
     wrapped();
@@ -663,6 +723,8 @@
       drawDaily(false);
       drawSparks(false);
       drawParallel(false);
+      drawRuns(false);
+      drawCloud(false);
       hours(false);
       projects(false);
       calendar(false);

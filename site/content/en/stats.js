@@ -1,6 +1,6 @@
 export const stats = {
   title: "Live shipping stats | Chama Inteligente",
-  description: "What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, tool calls, tests, CI, agent sessions and when they run.",
+  description: "What Elliot Himmelfarb ships with a fleet of AI agents, live: pull requests, deploys, tool calls, tests, CI, cloud and local agent sessions and how long they run.",
   ogAlt: "Live shipping stats: pull requests, deploys, tool calls, tests and agents at work.",
 
   kicker: "Live telemetry · Elliot Himmelfarb, Chama Inteligente",
@@ -16,7 +16,7 @@ export const stats = {
     testsWritten: "Tests written",
     sessions: "Agent sessions",
   },
-  todayLabels: { merged: "pull requests merged", deploys: "deploys", actions: "tool calls", sessions: "agent sessions" },
+  todayLabels: { merged: "pull requests merged", deploys: "deploys", actions: "tool calls", cloud: "cloud sessions", local: "local sessions", average: "average session" },
   daily: { h: "Every day", series: { sessions: "Agent sessions", merged: "Pull requests merged", deploys: "Deploys" }, ranges: { d14: "14 days", d30: "30 days", d60: "60 days" }, rangeLabel: "Days shown" },
   gauge: { h: "Most agents at once", sub: "agents working in parallel at the busiest moment", perDay: "Most at once, each day" },
   hours: { h: "When the agents work", sub: "Agent activity by hour, Lisbon time", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
@@ -25,7 +25,8 @@ export const stats = {
   languages: { h: "Code by language", added: "added", deleted: "deleted" },
   models: { h: "Models", tokens: "tokens", cache: "from cache", cached: "From cache", fresh: "Fresh" },
   projects: { h: "Projects", sub: "Pull requests merged per project in the last 60 days. Client work stays unnamed.", kinds: { product: "Chama products", client: "Client projects", open: "Open source", prototype: "Game prototypes", internal: "Internal tools", other: "Side projects" } },
-  routines: { h: "Agents on a schedule", sub: "cloud runs in 60 days, by job" },
+  cloud: { h: "Cloud sessions", sub: "AI agents that start on their own and do the work on a server, with no one at a keyboard. Local sessions run on Elliot's laptop.", cloud: "Cloud", local: "Local", jobs: "What the cloud agents worked on", total: "cloud sessions", beside: "local sessions" },
+  runs: { h: "How long sessions run", averageCloud: "average in the cloud", averageLocal: "average on the laptop", longestCloud: "longest in the cloud", longestLocal: "longest on the laptop", perDay: "Average, each day" },
   calendar: { h: "GitHub contributions, every day so far" },
   wrapped: { kicker: "Vercel Wrapped 2026", top: "Top 1%", of: "of Vercel deployers", deploys: "deploys this year", streak: "day streak" },
   allTime: { h: "All time", since: "since", sessions: "agent sessions", subagents: "subagents", prs: "pull requests", tokens: "tokens", testRuns: "test runs", projects: "projects" },
