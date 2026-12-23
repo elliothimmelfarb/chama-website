@@ -32,5 +32,6 @@ cat > "$PLIST" <<EOF
 EOF
 
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
+while launchctl print "gui/$(id -u)/$LABEL" >/dev/null 2>&1; do sleep 1; done
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 echo "Installed $LABEL: runs hourly, logs to $STATE/collect.log"
