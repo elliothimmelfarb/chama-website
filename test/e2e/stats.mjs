@@ -91,6 +91,9 @@ await check("the page loads with today's numbers and six 60-day totals", async (
     await settled(page, metric("sessions"), "1,888");
     await settled(page, '[data-today="merged"] [data-value]', "37");
     await settled(page, '[data-today="deploys"] [data-value]', "135");
+    await settled(page, '[data-today="cloud"] [data-value]', "21");
+    await settled(page, '[data-today="local"] [data-value]', "27");
+    await settled(page, '[data-today="average"] [data-value]', "25m");
     assert.match(await page.locator("[data-today-date]").innerText(), /18 Dec 2026/);
   } else {
     await page.waitForFunction(() => /\d/.test(document.querySelector('[data-metric="deploys"] [data-value]')?.textContent ?? ""), null, { timeout: 8000 });
@@ -123,6 +126,25 @@ await check("every panel of the control center draws", async () => {
   await ctx.close();
 });
 
+await check("cloud sessions have their own panel, and run times say the average and the longest", async () => {
+  const { ctx, page, problems } = await open({ motion: "low" });
+  await page.locator('[data-stats][data-state="live"]').waitFor();
+  const num = async (sel) => Number((await page.locator(sel).innerText()).replace(/[^0-9]/g, ""));
+  const cloud = await num('[data-total="cloud"] [data-value]');
+  const local = await num('[data-total="local"] [data-value]');
+  assert.equal(cloud + local, await num(metric("sessions")), "cloud and local add up to all sessions");
+  assert.ok((await page.locator('[data-chart="cloud"] [data-k="cloud"]').count()) > 0);
+  assert.ok((await page.locator('[data-chart="cloud"] [data-k="local"]').count()) > 0);
+  for (const k of ["averageCloud", "averageLocal", "longestCloud", "longestLocal"]) assert.match(await page.locator(`[data-run="${k}"] [data-value]`).innerText(), /^\d+(m|h|h \d+m)$/);
+  if (f) {
+    assert.deepEqual([cloud, local], [846, 1042]);
+    const said = await page.locator('[data-panel="runs"]').innerText();
+    for (const t of ["18m", "30m", "7h 34m", "31h", "18 Dec", "8 Nov"]) assert.ok(said.includes(t), `${t} missing from: ${said}`);
+  }
+  assert.deepEqual(problems, []);
+  await ctx.close();
+});
+
 await check("no series runs past today, and the chart ends on today", async () => {
   const { ctx, page } = await open();
   await stat(page, "deploys").waitFor();
@@ -151,10 +173,12 @@ await check("a number shown twice is the same number: tiles match the chart's to
   await chart.focus();
   await page.keyboard.press("End");
   const today = await page.locator("[data-readout]").innerText();
-  for (const [key, label] of [["actions", "tool calls"], ["merged", "pull requests merged"], ["deploys", "deploys"], ["sessions", "agent sessions"]]) {
+  for (const [key, label] of [["actions", "tool calls"], ["merged", "pull requests merged"], ["deploys", "deploys"]]) {
     const shown = (await page.locator(`[data-today="${key}"] [data-value]`).innerText()).trim();
     assert.match(today, new RegExp(`${shown} ${label}`), `${key}: today says ${shown}`);
   }
+  const todays = async (k) => num(await page.locator(`[data-today="${k}"] [data-value]`).innerText());
+  assert.match(today.replace(/,/g, ""), new RegExp(`\\b${(await todays("cloud")) + (await todays("local"))} agent sessions`));
   const extra = await page.locator('[data-metric="codeLines"] [data-extra]').innerText();
   if (f) assert.equal(f.totals.codeAdded + f.totals.codeDeleted, f.totals.codeLines);
   assert.match(extra, /added/);

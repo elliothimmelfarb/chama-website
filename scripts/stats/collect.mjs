@@ -4,7 +4,7 @@ import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { cloudRunsFrom, startedDirectly, toSnapshot } from "./numbers.js";
+import { cloudRunsFrom, mergeCloudRuns, startedDirectly, toSnapshot } from "./numbers.js";
 import { eventsIn, promptStats } from "./prompts.js";
 
 const HOME = homedir();
@@ -14,6 +14,7 @@ const PROJECTS = join(HOME, ".claude/projects");
 const ENDPOINT = process.env.CHAMA_STATS_ENDPOINT ?? "https://chamainteligente.com/api/stats";
 const SCANNERS = ["claude-stats", "git-stats", "ci-stats", "github-stats", "vercel-stats"];
 const DAY = 86400000;
+const WINDOW_DAYS = 60;
 
 const readJson = async (path, fallback) => (existsSync(path) ? JSON.parse(await readFile(path, "utf8")) : fallback);
 const log = (...a) => console.log(new Date().toISOString(), ...a);
@@ -52,7 +53,7 @@ async function runsIn(text) {
 }
 
 async function refreshCloudRuns() {
-  const cachePath = join(STATE_DIR, "runs-cache.json");
+  const cachePath = join(STATE_DIR, "cloud-runs-cache.json");
   const cache = await readJson(cachePath, {});
   const next = {};
   for await (const file of walk(PROJECTS)) {
@@ -62,37 +63,12 @@ async function refreshCloudRuns() {
   }
   await writeFile(cachePath, JSON.stringify(next));
 
-  const known = new Map();
-  let seenAt = null;
-  for (const e of Object.values(next)) {
-    for (const r of e.runs) known.set(r.id, r);
-    if (e.seenAt && (!seenAt || e.seenAt > seenAt)) seenAt = e.seenAt;
-  }
-  if (!known.size) return;
-
+  const found = Object.values(next);
+  const seenAt = found.map((e) => e.seenAt).filter(Boolean).sort().at(-1) ?? null;
+  const windowStart = new Date(Date.now() - (WINDOW_DAYS - 1) * DAY).toISOString().slice(0, 10);
   const path = join(RESUME, "data/cloud.json");
-  const cloud = await readJson(path, { source: "RemoteTrigger list_runs", generatedAt: null, byTrigger: {}, daily: [] });
-  const since = cloud.generatedAt ?? "";
-  const fresh = [...known.values()].filter((r) => r.at > since);
-  if (!fresh.length && !(seenAt > since)) return;
-  const daily = Object.fromEntries(cloud.daily.map((d) => [d.date, d.count]));
-  const byTrigger = { ...cloud.byTrigger };
-  const names = Object.keys(byTrigger).sort((a, b) => b.length - a.length);
-  for (const r of fresh) {
-    daily[r.date] = (daily[r.date] ?? 0) + 1;
-    const name = names.find((k) => r.routine === k || r.routine.startsWith(k)) ?? (r.routine || "Other");
-    byTrigger[name] = (byTrigger[name] ?? 0) + 1;
-  }
-  const days = Object.entries(daily).sort(([x], [y]) => x.localeCompare(y));
-  const out = {
-    ...cloud,
-    generatedAt: [since, seenAt, ...fresh.map((r) => r.at)].filter(Boolean).sort().at(-1),
-    total: days.reduce((n, [, c]) => n + c, 0),
-    earliest: days[0]?.[0] ?? null,
-    byTrigger,
-    daily: days.map(([date, count]) => ({ date, count })),
-  };
-  await writeFile(path, JSON.stringify(out, null, 2));
+  const cloud = mergeCloudRuns(await readJson(path, null), found.flatMap((e) => e.runs), { seenAt, windowStart });
+  await writeFile(path, JSON.stringify(cloud, null, 2));
 }
 
 async function readPrompts(days) {

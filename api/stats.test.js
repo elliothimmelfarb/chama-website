@@ -38,6 +38,7 @@ test("a snapshot keeps only the fields the page shows", () => {
   dirty.projects[0].path = "/Users/x/client";
   dirty.sources.extra = { asOf: null, what: "x" };
   dirty.wrapped.source = "an email to someone@example.com";
+  dirty.runs.cloud.title = "client work";
   dirty.note = "anything";
   assert.deepEqual(cleanSnapshot(dirty), good());
 });
@@ -65,6 +66,11 @@ test("a snapshot with a wrong shape or unknown words is refused", () => {
     (s) => (s.totals.codeAdded = s.totals.codeLines),
     (s) => (s.totals.actions += 1),
     (s) => (s.daily.sessions[0] += 1),
+    (s) => ((s.daily.cloud[0] += 1), (s.totals.cloudSessions += 1)),
+    (s) => (s.daily.runMinutes[0] += 1),
+    (s) => (s.runs.cloud.timed += 1),
+    (s) => (s.runs.cloud.longestOn = "a while ago"),
+    (s) => delete s.runs.local,
     (s) => (s.projects = Array.from({ length: 200 }, () => s.projects[0])),
     (s) => (s.sources.git.what = "x".repeat(500)),
     (s) => (s.calendar.start = "soon"),
