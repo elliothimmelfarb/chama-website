@@ -24,7 +24,7 @@ Read the section you need, then the file it points to:
 | `site/machine.js` | `sitemap.xml`, `llms.txt` and `llms-full.txt`, built from the same copy as the pages. |
 | `*.html` at the root | The generated pages. Never edit them by hand. |
 | `assets/` | Styles, scripts, fonts, logos and images. Colours are defined only in `tokens.css`. `worlds.*` and `sky.js` are the scroll engine. `talk.*` is the chat. |
-| `api/`, `lib/` | The serverless functions: the chat, contact requests, the watchdog and the admin area. |
+| `api/`, `lib/` | The serverless functions: the chat, contact requests, the watchdog, the admin area and Chama's payment notices. |
 | `evals/` | The chat's evals (`npm run evals`, `npm run evals:conversations`). They spend API credit, so they aren't part of `npm run check`. |
 | `original/` | The old site at `/original`, frozen on 2026-11-16. Its chat still calls the live `/api/chat`, so it depends on the [chat event contract](docs/chat.md#chat-event-contract). |
 | `brand/` | Logo sources, sharing cards and the media kit. See `brand/mark/README.md`. |
@@ -66,6 +66,10 @@ The words are in `site/content/en/`, written in the brand language in the privat
 Merging to `main` deploys through Vercel's GitHub integration (project `chama-inteligente/chama-inteligente`), and every PR gets a preview URL. Don't run `vercel deploy` by hand. `.vercelignore` keeps `docs/`, `evals/`, `scripts/`, `site/` and `test/` out of every deploy.
 
 Storage and email are Vercel resources: the private Blob store `chama-inteligente-intake` in Paris, and the Resend integration `chama-inteligente-email`. Their keys live only in Vercel. Two crons run: the contact-request cleanup daily at 03:15 UTC, and the chat watchdog at `:05` and `:35` past each hour. The `/stats` numbers live in the same store at `stats/snapshot.json`, sent hourly from Elliot's Mac (see [docs/stats.md](docs/stats.md)).
+
+### Payment notices
+
+Chama has one Stripe account for all its products and clients, and each payment needs a Portuguese certified invoice (fatura). `api/payments.js` is where Stripe tells Chama, as the company, that money arrived. It emails `elliot@chamainteligente.com` from `payments@chamainteligente.com` with what the accountant needs, names the app from the payment's `metadata.app`, and stores nothing. It leaves out the Hearth's and ShopIntake's payments, because those apps ask for their own. A payment with no tag still sends an email, marked "no app tag", so none is missed. `STRIPE_WEBHOOK_SECRET` is set in production only, so a preview answers `503`.
 
 ## Search
 
