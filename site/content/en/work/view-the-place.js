@@ -4,14 +4,14 @@ export default {
   ogDate: "2026-12-24",
   name: "View the Place",
   tags: ["Our own product", "Real estate"],
-  card: "[PLACEHOLDER: walk through a home for sale or for rent in 3D, on a phone, before visiting. Our own product.]",
-  lead: "[PLACEHOLDER: homes for sale and for rent. An owner or agent asks for one, or we offer it. Built from the floor plan and photos. Opens on any phone.]",
+  card: "Walk through a home for sale or rent in 3D, on your phone, before you go and see it. Our own product.",
+  lead: "Owners and agents selling or renting a home send us the floor plan and photos, or we start from their listing. We build a 3D walkthrough anyone can open on a phone.",
   link: { href: "https://viewtheplace.com/p/demo-loft", label: "Walk through the example" },
   facts: [
     { k: "Started as", v: "A friend's idea" },
     { k: "Built from", v: "The listing's floor plan and photos" },
     { k: "Free for", v: "9 days" },
-    { k: "Paid", v: "[PLACEHOLDER: by the day, prices to come]" },
+    { k: "Paid", v: "By the day, once prices are set" },
   ],
   sections: [
     {
@@ -25,13 +25,13 @@ export default {
       h2: "What we built",
       body: [
         "Claude, the AI we build with, finds listings that have a floor plan and enough photos, and builds the models. It puts a camera where each listing photo was taken and compares the two, so the walls, doors and windows match the real home.",
-        "One screen shows every model with the listing it came from and the home's address. Claude drafts the first email to the listing's contact, in Portuguese or English, with the link in it. We read it and send it, and the replies come back to the same screen.",
+        "One screen shows every model, and each one's listing, address and replies are a tap away. Claude drafts the first email to the listing's contact, in Portuguese or English, with the link in it. We read it and send it.",
         "The link opens on a phone with nothing to install. After we send it:",
       ],
       list: [
         "For 2 days it's public, so the agent can share it with anyone.",
-        "[PLACEHOLDER: the next 7 days, still free. Sign in to keep it; only that account opens it.]",
-        "[PLACEHOLDER: after that, public by the day while the home is on the market. Prices are coming soon.]",
+        "For the next 7 days it's private: sign in to keep it, and only your account can open it.",
+        "Then it's taken down, with everything kept, and it comes back the moment days are added.",
         "While it's up, the agent sees how many people walked through, how long they stayed and which rooms they looked at, but not who they were.",
       ],
     },
