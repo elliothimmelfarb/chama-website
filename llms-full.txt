@@ -93,7 +93,7 @@ The tools a team runs on, shaped around how it already works.
 - The Hearth for individuals: People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
 - The Hearth for organizations: What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product. (https://chamainteligente.com/work/the-hearth-for-organizations)
 - Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
-- Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour. (https://chamainteligente.com/work/toraya-lisboa)
+- Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, who change the site by circling what they want different. (https://chamainteligente.com/work/toraya-lisboa)
 - aimade.games: An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it. (https://chamainteligente.com/work/aimade-games)
 - ShopIntake: Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It's our own product. (https://chamainteligente.com/work/shopintake)
 - A metal stamping shop in Toronto: An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets. (https://chamainteligente.com/work/metal-stamping-shop)
@@ -293,8 +293,8 @@ A website for a small business, made by reacting to drafts instead of writing a 
 Visit twodrafts.com: https://twodrafts.com
 
 - Started from: Toraya Lisboa's website
-- Interview: About ten minutes, out loud
-- Changes: Unlimited, usually live within the hour
+- Interview: About ten minutes, said or typed
+- Changes: Unlimited, usually ready in minutes
 - Ownership: The site and its code are yours
 
 ## Where it came from
@@ -309,14 +309,14 @@ This is how a lot of our work goes. We do some work, discover a pattern, and the
 
 Nobody writes a brief. You react to drafts, which is much easier.
 
-- Answer a few questions out loud on your phone, about your business and what you want the site to be. Add your photos, your menu, your logo or your old site.
+- Answer a few questions on your phone, out loud or typed, about your business and what you want the site to be. Add your photos, your menu, your logo or your old site.
 - Two different drafts arrive. Circle what you love on each and scribble on what you don't.
 - We merge them into one site. The drafts and the merged site cost nothing.
 - If you want it live on your own domain, you pay a handoff fee and then a monthly fee, and we host it.
 
 ## After it's live
 
-Changing the site works the same way. You or anyone on your team signs in, uploads any new photos or material, circles the spot that needs to change and says what it should be. You get a before and after to check, then press Go live. Changes are unlimited, and they're usually up within the hour.
+Changing the site works the same way. You or anyone on your team signs in, circles the spot that needs to change and says what it should be. You get a before and after to check, then press Go live. Changes are unlimited, and they're usually ready in a few minutes.
 
 The site is written so Google and AI assistants can read every fact about your business, and a dashboard shows your visitors and what those assistants say about you. The design, the words and the code belong to you, and you can take them with you if you leave.
 
@@ -340,7 +340,7 @@ Visit toraya.pt: https://toraya.pt
 - Deadline: Five days to the soft opening
 - First drafts to final site: About four hours
 - Languages: English and Portuguese
-- Changes: Live within the hour
+- Changes: Circled on the live site by their staff
 
 ## What was in the way
 
@@ -362,11 +362,11 @@ At the soft opening, the site looked like the restaurant. It has their colours, 
 
 The site is a single page in English and Portuguese, with the menu, the hours, the two founders, catering for offices and how to find the shop.
 
-The staff kept the app. When they want something changed, they circle it on the live site and write what they want instead, and the change is live within the hour. The app also lists the links the site is still waiting for, like delivery and booking, so they can paste one in when they have it.
+The staff kept the app. When they want something changed, they circle it on the live site and write what they want instead. The app also lists the links the site is still waiting for, like table booking, so they can paste one in when they have it.
 
 ## What it became
 
-It worked well enough that we turned it into a product, Two Drafts. You send your material, do a short voice interview about what you want, get two drafts, and circle what you like until it's right. That's often how we work: we do something for one client, notice the pattern, and make it something anyone can use.
+It worked well enough that we turned it into a product, Two Drafts. You send your material, answer a short interview out loud or in writing, get two drafts, and circle what you like until it's right. That's often how we work: we do something for one client, notice the pattern, and make it something anyone can use. Start your own two drafts.
 
 ---
 

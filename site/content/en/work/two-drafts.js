@@ -1,6 +1,6 @@
 export default {
   slug: "two-drafts",
-  lastmod: "2026-12-03",
+  lastmod: "2026-12-24",
   ogDate: "2026-12-24",
   name: "Two Drafts",
   tags: ["Our own product", "Websites"],
@@ -9,8 +9,8 @@ export default {
   link: { href: "https://twodrafts.com", label: "Visit twodrafts.com" },
   facts: [
     { k: "Started from", v: "Toraya Lisboa's website" },
-    { k: "Interview", v: "About ten minutes, out loud" },
-    { k: "Changes", v: "Unlimited, usually live within the hour" },
+    { k: "Interview", v: "About ten minutes, said or typed" },
+    { k: "Changes", v: "Unlimited, usually ready in minutes" },
     { k: "Ownership", v: "The site and its code are yours" },
   ],
   shotsAfter: 2,
@@ -31,7 +31,7 @@ export default {
       h2: "How it works",
       body: ["Nobody writes a brief. You react to drafts, which is much easier."],
       list: [
-        "Answer a few questions out loud on your phone, about your business and what you want the site to be. Add your photos, your menu, your logo or your old site.",
+        "Answer a few questions on your phone, out loud or typed, about your business and what you want the site to be. Add your photos, your menu, your logo or your old site.",
         "Two different drafts arrive. Circle what you love on each and scribble on what you don't.",
         "We merge them into one site. The drafts and the merged site cost nothing.",
         "If you want it live on your own domain, you pay a handoff fee and then a monthly fee, and we host it.",
@@ -40,7 +40,7 @@ export default {
     {
       h2: "After it's live",
       body: [
-        "Changing the site works the same way. You or anyone on your team signs in, uploads any new photos or material, circles the spot that needs to change and says what it should be. You get a before and after to check, then press Go live. Changes are unlimited, and they're usually up within the hour.",
+        "Changing the site works the same way. You or anyone on your team signs in, circles the spot that needs to change and says what it should be. You get a before and after to check, then press Go live. Changes are unlimited, and they're usually ready in a few minutes.",
         "The site is written so Google and AI assistants can read every fact about your business, and a dashboard shows your visitors and what those assistants say about you. The design, the words and the code belong to you, and you can take them with you if you leave.",
       ],
     },

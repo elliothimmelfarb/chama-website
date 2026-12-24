@@ -1,17 +1,17 @@
 export default {
   slug: "toraya-lisboa",
-  lastmod: "2026-12-03",
+  lastmod: "2026-12-24",
   ogDate: "2026-12-24",
   name: "Toraya Lisboa",
   tags: ["Website", "Staff app", "Restaurant"],
-  card: "Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, and the changes they ask for go live within the hour.",
+  card: "Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, who change the site by circling what they want different.",
   lead: "A Japanese deli in Rossio station, Lisbon. They asked for a website five days before their soft opening, and four hours after they saw the first drafts they had one they loved.",
   link: { href: "https://toraya.pt", label: "Visit toraya.pt" },
   facts: [
     { k: "Deadline", v: "Five days to the soft opening" },
     { k: "First drafts to final site", v: "About four hours" },
     { k: "Languages", v: "English and Portuguese" },
-    { k: "Changes", v: "Live within the hour" },
+    { k: "Changes", v: "Circled on the live site by their staff" },
   ],
   sections: [
     {
@@ -34,13 +34,13 @@ export default {
       h2: "What they have now",
       body: [
         "The site is a single page in English and Portuguese, with the menu, the hours, the two founders, catering for offices and how to find the shop.",
-        "The staff kept the app. When they want something changed, they circle it on the live site and write what they want instead, and the change is live within the hour. The app also lists the links the site is still waiting for, like delivery and booking, so they can paste one in when they have it.",
+        "The staff kept the app. When they want something changed, they circle it on the live site and write what they want instead. The app also lists the links the site is still waiting for, like table booking, so they can paste one in when they have it.",
       ],
     },
     {
       h2: "What it became",
       body: [
-        "It worked well enough that we turned it into a product, [Two Drafts](/work/two-drafts). You send your material, do a short voice interview about what you want, get two drafts, and circle what you like until it's right. That's often how we work: we do something for one client, notice the pattern, and make it something anyone can use.",
+        "It worked well enough that we turned it into a product, [Two Drafts](/work/two-drafts). You send your material, answer a short interview out loud or in writing, get two drafts, and circle what you like until it's right. That's often how we work: we do something for one client, notice the pattern, and make it something anyone can use. [Start your own two drafts](https://twodrafts.com).",
       ],
     },
   ],
