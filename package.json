@@ -10,6 +10,7 @@
     "stamp": "node scripts/stamp.js",
     "pages": "node scripts/build.js && node scripts/case-pages.js && node scripts/stamp.js",
     "e2e": "node test/e2e/stats.mjs",
+    "preview": "node scripts/preview.js",
     "stats": "node scripts/stats/collect.mjs"
   },
   "dependencies": {

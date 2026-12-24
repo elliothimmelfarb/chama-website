@@ -10,6 +10,8 @@ Read the section you need, then the file it points to:
 | Old addresses, redirects, or links to the Hearth | [docs/redirects.md](docs/redirects.md) |
 | Why scripts carry `?v=`, cache headers, or DNS records | [docs/caching-and-dns.md](docs/caching-and-dns.md) |
 | What the site is for and what Elliot has decided about its design | [docs/DESIGN.md](docs/DESIGN.md) |
+| Who decides what on each page, and how PMs bring work | [docs/pm.md](docs/pm.md) |
+| Working an issue a PM filed | [docs/routine.md](docs/routine.md) |
 | `/stats`, its numbers and the sync on Elliot's Mac | [docs/stats.md](docs/stats.md) |
 
 ## Where things are
@@ -49,7 +51,7 @@ Theme and motion are set on `<html>` before the first paint: `data-theme` is lig
 
 ## Copy and brand
 
-The words are in `site/content/en/`, written in the brand language in the private repo (`strategy/2026-11-16-brand-reframing/brand-language.md`). The private wiki keeps the history of the copy in `wiki/topics/website-content-chamainteligente-com.md`. Elliot decides what the site newly says and shows, including which clients and logos appear. When you change a page's copy, bump its `lastmod` in `site/site.js` in the same change.
+The words are in `site/content/en/`, written in the brand language in the private repo (`strategy/2026-11-16-brand-reframing/brand-language.md`). The private wiki keeps the history of the copy in `wiki/topics/website-content-chamainteligente-com.md`. Each product's PM decides what its own pages say and show ([docs/pm.md](docs/pm.md)). Elliot decides the rest, including which clients and logos appear. When you change a page's copy, bump its `lastmod` in `site/site.js` in the same change.
 
 `test/site.test.js` checks every built page for these:
 
@@ -63,7 +65,7 @@ The words are in `site/content/en/`, written in the brand language in the privat
 
 ## Deploying
 
-Merging to `main` deploys through Vercel's GitHub integration (project `chama-inteligente/chama-inteligente`), and every PR gets a preview URL. Don't run `vercel deploy` by hand. `.vercelignore` keeps `docs/`, `evals/`, `scripts/`, `site/` and `test/` out of every deploy.
+Merging to `main` deploys through Vercel's GitHub integration (project `chama-inteligente/chama-inteligente`), and every PR gets a preview URL. Don't run `vercel deploy` by hand. Previews sit behind Vercel's login: `npm run preview -- share <pr> <issue> [/page]` comments a link on the issue that opens one for 24 hours. The admin area and the crons stay closed there, because their secrets are in production only. `.vercelignore` keeps `docs/`, `evals/`, `scripts/`, `site/` and `test/` out of every deploy.
 
 Storage and email are Vercel resources: the private Blob store `chama-inteligente-intake` in Paris, and the Resend integration `chama-inteligente-email`. Their keys live only in Vercel. Two crons run: the contact-request cleanup daily at 03:15 UTC, and the chat watchdog at `:05` and `:35` past each hour. The `/stats` numbers live in the same store at `stats/snapshot.json`, sent hourly from Elliot's Mac (see [docs/stats.md](docs/stats.md)).
 

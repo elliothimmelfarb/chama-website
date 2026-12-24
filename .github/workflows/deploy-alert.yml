@@ -1,0 +1,50 @@
+name: Alert on a failed production deploy
+
+on:
+  status:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  alert:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        (github.event.state == 'failure' || github.event.state == 'error') &&
+        startsWith(github.event.context, 'Vercel') &&
+        !startsWith(github.event.description, 'Canceled') &&
+        contains(github.event.branches.*.name, 'main')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Deliver to Engineering Watcher's webhook
+        env:
+          DEPLOY_ALERT_WEBHOOK_URL: ${{ secrets.DEPLOY_ALERT_WEBHOOK_URL }}
+          DEPLOY_ALERT_WEBHOOK_SECRET: ${{ secrets.DEPLOY_ALERT_WEBHOOK_SECRET }}
+          IS_TEST: ${{ github.event_name == 'workflow_dispatch' }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.event.sha || github.sha }}
+          CONTEXT: ${{ github.event.context }}
+          DESCRIPTION: ${{ github.event.description }}
+          TARGET_URL: ${{ github.event.target_url }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${DEPLOY_ALERT_WEBHOOK_URL:-}" ] || [ -z "${DEPLOY_ALERT_WEBHOOK_SECRET:-}" ]; then
+            echo "DEPLOY_ALERT_WEBHOOK_URL or DEPLOY_ALERT_WEBHOOK_SECRET is missing."
+            exit 1
+          fi
+
+          PAYLOAD="$(jq -n --argjson test "$IS_TEST" --arg repo "$REPO" --arg commit "$COMMIT" \
+            --arg context "$CONTEXT" --arg description "$DESCRIPTION" --arg target_url "$TARGET_URL" \
+            '{event: "deploy.failed", test: $test, repo: $repo, commit: $commit,
+              commit_url: "https://github.com/\($repo)/commit/\($commit)",
+              context: $context, description: $description, target_url: $target_url}')"
+
+          curl -sS --fail-with-body --max-time 30 -X POST "$DEPLOY_ALERT_WEBHOOK_URL" \
+            -H "Authorization: Bearer ${DEPLOY_ALERT_WEBHOOK_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" > /dev/null
+          echo "Delivered to Engineering Watcher."
