@@ -34,7 +34,7 @@ export default {
       h2: "What they have now",
       body: [
         "The site is a single page in English and Portuguese, with the menu, the hours, the two founders, catering for offices and how to find the shop.",
-        "The staff kept the app. When they want something changed, they circle it on the live site and write what they want instead. The app also lists the links the site is still waiting for, like table booking, so they can paste one in when they have it.",
+        "The staff kept the app. When they want something changed, they circle it on the live site and write what they want instead. The app also lists the links the site is still waiting for, like delivery and booking, so they can paste one in when they have it.",
       ],
     },
     {
