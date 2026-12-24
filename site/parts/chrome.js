@@ -128,7 +128,7 @@ export function header(page) {
     ${navPages().map((p) => html`<a class="nav-link" href="${p.path}"${here(p)}>${c.navLabels[p.id]}</a>`)}
   </nav>
   <div class="top-end">
-    <a class="btn btn-quiet members-link" href="${SITE.hearth}">${c.membersShort}</a>
+    <a class="btn btn-quiet members-link" href="${SITE.hearthMembers}">${c.membersShort}</a>
     <button class="btn btn-quiet display-btn" type="button" popovertarget="display">${DISPLAY_ICON}<span>${c.display}</span></button>
     <a class="btn btn-accent talk-btn" href="/agent" data-talk>${c.talk.button}</a>
     <button class="btn btn-quiet icon-btn menu-btn" type="button" popovertarget="menu" aria-label="${c.menu}">${MENU_ICON}</button>
@@ -149,7 +149,7 @@ export function header(page) {
       )}
     </ul>
     ${settings("menu")}
-    <a class="menu-members" href="${SITE.hearth}">${c.members}</a>
+    <a class="menu-members" href="${SITE.hearthMembers}">${c.members}</a>
   </div>
 </header>`;
 }
@@ -188,7 +188,7 @@ export function footer() {
       ${navPages().map((p) => html`<li><a href="${p.path}">${c.navLabels[p.id]}</a></li>`)}
     </ul>
     <ul class="foot-more">
-      <li><a href="${SITE.hearth}">${c.membersShort}</a></li>
+      <li><a href="${SITE.hearthMembers}">${c.membersShort}</a></li>
       <li><a href="/brand">${c.footer.brand}</a></li>
       <li><a href="/privacy">${c.footer.privacy}</a></li>
     </ul>

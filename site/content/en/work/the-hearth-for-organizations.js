@@ -1,6 +1,6 @@
 export default {
   slug: "the-hearth-for-organizations",
-  lastmod: "2026-12-05",
+  lastmod: "2026-12-24",
   name: "The Hearth for organizations",
   tags: ["Our own product", "AI training"],
   card: "What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product.",
@@ -17,7 +17,7 @@ export default {
     { file: "memory", caption: "The company's memory: a coworker's playbook up front, and what other people just shared." },
     { file: "graph", caption: "The same memory as a map, with every playbook and story linked by what it's about." },
     { file: "team", caption: "The leadership team as a fire, with each person as an ember around it." },
-    { file: "sessions", caption: "Sessions with the coach: who's coming to the next one, and how many sessions the company has left." },
+    { file: "sessions", caption: "Sessions with your coach: who's coming to the next one, and how many sessions the company has left." },
   ],
   sections: [
     {
@@ -38,7 +38,7 @@ export default {
         "With ten spare minutes, anyone can ask their assistant to teach them something a coworker does that they don't do yet.",
         "Whoever leads AI training at the company (the Hearth calls them the AI fluency lead) sees how each person and team is doing and who has gone quiet. Click any number to see what's behind it.",
         "People tell their assistant when they're stuck, and the lead sees which questions keep coming up. When several people are stuck on the same thing, the Hearth suggests a coaching session for just them, ready for the lead to approve.",
-        "The lead can also book a coaching session for one person or a whole team, and each session becomes part of the company's memory.",
+        "The lead can also book a coaching session for one person or a whole team.",
         "Managers see where each of their people stands, with a suggestion when someone needs a hand. Leaders get a monthly report.",
         "Anyone can ask in plain words for a change, like a new chart, and the Hearth makes it for their company or passes the request to us.",
       ],
