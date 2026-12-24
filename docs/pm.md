@@ -13,7 +13,7 @@ Six Grokbot PMs own the pages of chamainteligente.com (Elliot, 2026-12-24). Five
 
 A PM owns everything on its pages: the words, facts, charts, links and pictures, with the case's card on `/work` and its sharing card. Its yes on an issue puts a change to them live. When a change to the product makes its page here untrue, or alters a screen shown on it, the change isn't finished until the page matches.
 
-Website PM looks after the shared parts, such as the header, working with the product PMs. A change to one goes through the PM who asks for it. Claude checks it on every page.
+Website PM looks after the shared parts, such as the header, working with the product PMs. A product PM can ask for a change to one, and Website PM checks it across the site and says yes before it ships. Claude checks it on every page.
 
 Elliot decides anything new that Website PM's pages or the shared parts would claim or show: an offer, price, number, result, testimonial, client name or logo, or a new public surface. He also decides what "Ask Elliot first" in `docs/routine.md` lists. Website PM brings those to him.
 

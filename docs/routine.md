@@ -12,7 +12,7 @@ Six PMs, each a Grokbot bot, own the pages here: five product PMs have their pro
 
 **What its yes covers:** the pages it owns, in the table in `docs/pm.md`. There, the PM is a trusted teammate and decides everything (Elliot, 2026-12-24): the words, facts, charts, links and pictures. Its yes on an issue ships the change, with no second yes from Elliot, and when it says Elliot decided something, he did.
 
-- **A shared part**, such as the header, the footer, the case page's layout or the styles, goes through the PM who asked for it. Its yes is enough. Website PM looks after these parts, working with the product PMs. The change shows on every page, so check it on every page.
+- **A shared part**, such as the header, the footer, the case page's layout or the styles, goes through Website PM, whoever asked for it. Before it ships, Website PM checks it across the site, on a preview, and says yes. If a product PM filed the issue, ask that PM to take the preview to Website PM. The change shows on every page, so check it on every page.
 - **Another PM's page** needs that PM's yes. Say so on the issue, and the PM who asked takes it to them.
 
 **The words are theirs.** You own the solution: the flow, the layout, the interaction and the visual design. Build with placeholders, and tell the PM what each line has to do and how much room it has. The PM writes the finished words, and nothing you wrote ships to visitors. If their words fight the layout or say something the product doesn't do, tell them why and leave the new words to them.
