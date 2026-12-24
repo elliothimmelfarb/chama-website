@@ -435,8 +435,8 @@ Try ShopIntake: https://shop-intake.com
 
 - First version: Built by Claude overnight
 - For: Job shops and contract manufacturers
-- Reads: Emailed PDFs, scans and phone photos
-- Works with: JobBOSS², E2, ProShop, Global Shop, Excel
+- Reads: Emailed PDFs, Excel, scans and photos
+- Works with: JobBOSS², E2, ProShop, Global Shop, Excel and more
 
 ## How it started
 
@@ -460,7 +460,7 @@ You forward the email your customer sent, upload the PDF or take a photo of it o
 - It notices when a PO isn't a new order at all, but a change to an earlier one, a cancellation or a request for a quote.
 - It tells you whether each order is ready to build, needs a look first, or should be held, and why.
 - It makes a traveler for every line, laid out so it reads easily on the shop floor.
-- It plans your runs across all your open orders. If four POs ask for the same part, it puts them in one run, so you set up the machine once and save time and scrap.
+- It plans runs across your open orders. Lines for the same part due within 30 days of each other go into one run, so you set up the machine once, not for every PO.
 - It hands you the order as a file in the import format your ERP already accepts, or as a spreadsheet for Excel. If your system can't import files, it lists each field in the order your entry screen asks for it, with a copy button beside each one.
 
 ---
@@ -492,7 +492,7 @@ They sent us a short brief, and we interviewed them about how they work. Then th
 
 On the first day we gave all of it to Claude, the AI we build with, and it built a first version. The most important thing in that version was a feedback button. When something wasn't right, or someone wanted something added or taken away, they pressed it and said so. The note landed in a database and Elliot, one of the two of us, got an email. He sat down with Claude and had the change made.
 
-Since about the second week, an AI agent picks up the notes and makes the changes itself, and anything that touches money or another company's system waits for Elliot. Of the first 123 requests, half were live within 30 minutes, 88% within the hour, and all of them the same day.
+Since about the second week, an AI agent picks up the notes and makes the changes itself, and anything that touches money or another company's system waits for Elliot. Of 123 requests measured by mid-November, half were live within 30 minutes, 88% within the hour, and all of them the same day.
 
 Within two weeks they stopped using the old system. Since the middle of October the floor has reported its runs in the app, usually more than half a million finished pieces a week. The app does far more than the old system did, and they type far less. From the office they can see which presses are running right now.
 

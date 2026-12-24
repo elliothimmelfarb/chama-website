@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { CASES } from "../site/content/en/work.js";
@@ -13,6 +13,11 @@ test("every case has its laptop and phone pictures", () => {
       assert.ok(existsSync(path.join(ROOT, "assets/work/cases", f)), `assets/work/cases/${f} is missing`);
     }
   }
+});
+
+test("every case has its sharing card, and no replaced card stays in the folder", () => {
+  const cards = readdirSync(path.join(ROOT, "assets/work/cases")).filter((f) => f.includes("-og-")).sort();
+  assert.deepEqual(cards, CASES.map((c) => `${c.slug}-og-${c.ogDate ?? "2026-12-08"}.png`).sort());
 });
 
 test("every case has a unique slug, a lastmod, tags, a card line and at least one section", () => {

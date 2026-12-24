@@ -48,7 +48,7 @@ Merge your own pull request once `npm run check` passes, the screenshot rig (`te
 Unless the issue or the PM says Elliot already decided it, ask on the issue, mentioning `@elliothimmelfarb`, before:
 
 - a page or part no PM owns, which `docs/pm.md` lists, or adding or removing a page
-- a price anywhere on the site, or anything that spends money
+- a price anywhere on the site, or anything that spends money. He has decided pictures show none (2026-12-24): retake any product picture without its price line, and keep the rest as the product shows it
 - naming a client, a company or a person the site doesn't name yet. LA Metal stays unnamed until he flips `SITE.laMetalNamed`
 - changing or deleting what visitors sent us, or anything in `api/payments.js`
 
