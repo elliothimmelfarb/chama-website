@@ -1,5 +1,5 @@
 import { html, raw } from "../html.js";
-import { page, talkField, talkClose, ARROW } from "../parts/chrome.js";
+import { page, talkClose, ARROW } from "../parts/chrome.js";
 import { SITE } from "../site.js";
 import { coaching as t } from "../content/en/coaching.js";
 import { sessionFigure, whoGlyph, ASPECT } from "../figures/coaching.js";
@@ -20,7 +20,9 @@ const STYLE = raw(`<style>
 
 /* the first screen: the words and the session as one group, a screen tall */
 .world.coaching-first > .pin > .frame { min-height: 100svh; padding-top: calc(var(--head) + var(--s7)); padding-bottom: var(--s8); }
-.coaching-first .talk-field { margin-top: var(--s6); }
+.coaching-first .eyebrow { margin: 0 0 var(--s4); font-size: var(--t-small); font-weight: 600; color: var(--accent-text); }
+.coaching-first .start { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+.coaching-first .start-note { margin: var(--s3) 0 var(--s4); max-width: 44ch; font-size: var(--t-small); line-height: 1.5; color: var(--fg-2); text-wrap: pretty; }
 
 /* C1, a session */
 ${sw("cf", 600)}
@@ -61,8 +63,8 @@ ${sw("cf", 600)}
 @media (hover: hover) { .qa summary:hover .wf circle:not(.wf-hot) { fill: var(--fg); } }
 
 /* the record: the words beside the start of a sample record, as the Hearth draws it */
-.coaching-record .ways { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); margin-top: var(--s5); }
-.coaching-record .ways .more { margin-top: 0; }
+:is(.coaching-record, .coaching-company) .ways { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); margin-top: var(--s5); }
+:is(.coaching-record, .coaching-company) .ways .more { margin-top: 0; }
 .members { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); font-weight: 500; color: var(--fg-2); text-decoration: none; }
 .members .arr { width: 16px; height: 16px; transition: translate var(--dur-quick) var(--ease-spring); }
 @media (hover: hover) { .members:hover { color: var(--fg); } .members:hover .arr { translate: 3px 0; } }
@@ -76,7 +78,6 @@ ${sw("cf", 600)}
 /* the Hearth for companies: the claim, then three pictures from its demo */
 .coaching-company .say .lead { margin: 0; }
 .coaching-company .say .line { margin: var(--s4) 0 0; max-width: 44ch; color: var(--fg-2); font-size: var(--t-small); line-height: 1.55; text-wrap: pretty; }
-.coaching-company .say .more { margin-top: var(--s5); }
 .shots { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border-radius: var(--r-surface); aspect-ratio: 3 / 4; object-fit: cover; object-position: top; box-shadow: var(--shadow-float), 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); }
@@ -149,9 +150,15 @@ export function render(p) {
 <section class="world first coaching-first coaching-page" data-world="tides" data-pin="off" data-pad="off" data-fill data-label="Coaching">
   <div class="pin"><div class="frame" data-layout="split">
     <div class="words">
+      <p class="eyebrow">${t.eyebrow}</p>
       <h1><span class="half">${t.h1}</span></h1>
       <p class="lead">${t.lead}</p>
-      ${talkField({ id: "ask-coaching" })}
+      <div class="start">
+        <a class="btn btn-accent" href="${SITE.hearthForYou}">${t.start.you}</a>
+        <a class="btn btn-quiet" href="${SITE.hearthForCompanies}">${t.start.company}</a>
+      </div>
+      <p class="start-note">${t.start.note}</p>
+      <a class="members" href="${SITE.hearthSignIn}">${t.start.member}${ARROW}</a>
     </div>
     <div class="fig" style="--ar:${ASPECT.session.toFixed(3)}">${sessionFigure(t.figure)}</div>
   </div></div>
@@ -181,7 +188,7 @@ export function render(p) {
       <p class="lead">${t.record.lead}</p>
       <div class="ways">
         <a class="more" href="${SITE.hearthSample}">${t.record.sample}${ARROW}</a>
-        <a class="members" href="${SITE.hearth}">${t.record.members}${ARROW}</a>
+        <a class="members" href="${SITE.hearthSignIn}">${t.record.members}${ARROW}</a>
       </div>
     </div>
     <figure class="fig shot">
@@ -201,7 +208,10 @@ export function render(p) {
     <div class="say">
       <p class="lead">${t.company.lead}</p>
       <p class="line">${t.company.line}</p>
-      <a class="more" href="${SITE.hearthDemo}">${t.company.demo}${ARROW}</a>
+      <div class="ways">
+        <a class="more" href="${SITE.hearthForCompanies}">${t.company.about}${ARROW}</a>
+        <a class="more" href="${SITE.hearthDemo}">${t.company.demo}${ARROW}</a>
+      </div>
     </div>
     <ul class="shots" role="list" aria-label="${t.company.pictures}" tabindex="0">
       ${t.company.shots.map(
@@ -227,6 +237,8 @@ export function text() {
   return [
     `# ${t.h1}`,
     t.lead,
+    [`${t.start.you}: ${SITE.hearthForYou}`, `${t.start.company}: ${SITE.hearthForCompanies}`, `${t.start.member}: ${SITE.hearthSignIn}`].join("\n"),
+    t.start.note,
     `## ${t.figure.h2}`,
     t.figure.lead,
     `## ${t.forms.h2}`,
@@ -239,6 +251,7 @@ export function text() {
     t.company.line,
     t.company.shots.map((shot) => `- ${shot.caption}`).join("\n"),
     t.company.note,
+    `${t.company.about}: ${SITE.hearthForCompanies}`,
     `${t.company.demo}: ${SITE.hearthDemo}`,
   ].join("\n\n");
 }

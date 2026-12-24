@@ -3,15 +3,22 @@
 export const coaching = {
   title: "AI fluency coaching and training | Chama Inteligente",
   description:
-    "AI fluency coaching for individuals, executive teams and whole companies, and agentic engineering training for engineering teams, on site or remote. Time with someone who knows AI deeply and makes it simple. Elliot Himmelfarb, Lisbon.",
-  ogAlt: "AI fluency coaching and training. When AI can do something new, so can you. Chama Inteligente.",
+    "AI fluency coaching in the Hearth, for one person or a whole company, and agentic engineering training for engineering teams, on site or remote. Your first half hour with your coach is free.",
+  ogAlt: "AI fluency coaching in the Hearth. Work with your coach on real work, and learn to hand more of it to your AI. Chama Inteligente.",
 
-  h1: "AI fluency coaching and training.",
-  lead: "When AI can do something new, so can you.",
+  eyebrow: "The Hearth",
+  h1: "AI fluency coaching and training: join the Hearth.",
+  lead: "The Hearth is where coaching at Chama happens, for one person or a whole company. You work with your coach on something you already need to do, and learn to hand more of it to your AI.",
+  start: {
+    you: "See open times",
+    company: "It's for my company",
+    member: "Already a member? Sign in",
+    note: "Your first half hour with your coach is free, and you don't need a card.",
+  },
 
   figure: {
     h2: "Time with someone who knows AI deeply and makes it simple.",
-    lead: "Elliot uses AI every day and keeps up with every new capability. He has mentored software engineers and people new to AI, and he starts from the work in front of you, whatever your role.",
+    lead: "Your coach has taught AI fluency to engineers and non-engineers alike since ChatGPT first came out in 2022. They use AI every day, keep up with each new model, and start from your work, whatever your role is.",
     labels: ["Where you are", "A session", "Where you're going"],
     alt: "A tangled line passes through a session and leaves as a straight line.",
   },
@@ -22,8 +29,8 @@ export const coaching = {
       {
         q: "You, one to one",
         a: [
-          "Regular sessions with Elliot, built on the questions, decisions and ideas in front of you. No technical background needed.",
-          "Each session builds on the last, and every one leaves you a record.",
+          "One-hour online sessions with your coach, on work you already have to do. You bring a question, a decision or something you'd like to build. No technical background needed.",
+          "Afterwards, your coach writes up the session: what to try next, and the prompts to do it. Each session builds on the last.",
         ],
       },
       {
@@ -39,7 +46,7 @@ export const coaching = {
       },
       {
         q: "As a company benefit",
-        a: ["Coaching for your people, as a benefit you offer the whole company. Everyone learns from the work they already do."],
+        a: ["Your people share what works with AI in the Hearth, and your company sees how they're getting on. Private coaching stays private from the employer."],
       },
     ],
   },
@@ -52,17 +59,18 @@ export const coaching = {
   },
 
   record: {
-    h2: "Every session leaves you a record.",
-    lead: "The ideas, what to do next, and the prompts to do it. It's kept in the Hearth, and it's yours.",
-    sample: "Read a sample record",
-    members: "Members: go to the Hearth",
-    alt: "The start of a sample session record in the Hearth: tabs for Short version, Ideas, Do and Next, then the short version of the session, beginning \"You got Claude to write the reminders once you told it what you needed.\"",
+    h2: "Every session leaves you a write-up.",
+    lead: "Your coach writes up every session: the ideas, what to do next, and the prompts to do it with. Only you and your coach can see it, and it's yours to keep. Between sessions, your list keeps what you said you'd try, short cards bring back what you learned, and you can connect the AI assistant you already use.",
+    sample: "Read a sample write-up",
+    members: "Already a member? Sign in",
+    alt: "The start of a sample session write-up in the Hearth: tabs for Short version, Ideas, Do and Next, then the short version of the session.",
   },
 
   company: {
-    h2: "For a whole company, there's the Hearth.",
-    lead: "What your people work out with AI becomes playbooks the company keeps, and you see how everyone is getting on.",
+    h2: "For a whole company, the Hearth becomes a shared memory.",
+    lead: "Most of what people work out with AI stays in their own chats. The Hearth lets your people share what works, and shows you how they're getting on.",
     line: "Company AI policy, structure and enablement, from someone who led AI enablement at Campminder for two and a half years.",
+    about: "About the Hearth for companies",
     demo: "See the demo",
     pictures: "Pictures from the Hearth's demo",
     shots: [
@@ -79,7 +87,7 @@ export const coaching = {
       {
         file: "hearth-score",
         caption: "How the company is doing, and what to do next.",
-        alt: "Larkhaven's company score of 49, up 17 since June, above a group session the Hearth suggests for six people, with buttons to approve and send it, edit it, or leave it for now.",
+        alt: "Larkhaven's company score of 49, up 16 since July, above a group session the Hearth suggests for six people, with buttons to approve and send it, edit it, or dismiss it.",
       },
     ],
     note: "Larkhaven is the made-up company in the Hearth's demo.",

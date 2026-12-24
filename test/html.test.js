@@ -17,6 +17,16 @@ test("inline() turns *emphasis* and [links](/path) into markup and escapes every
   assert.equal(String(inline("Fits *your* process. [See how](/work) <b>")), 'Fits <em>your</em> process. <a href="/work">See how</a> &lt;b&gt;');
 });
 
-test("inline() only links to paths on this site, never to another origin or a script", () => {
+test("inline() links to our own product's site", () => {
+  assert.equal(String(inline("[Start](https://twodrafts.com).")), '<a href="https://twodrafts.com" rel="noopener">Start</a>.');
+});
+
+test("inline() never links to a site that only looks like our product's", () => {
+  for (const url of ["https://twodrafts.com.evil.example", "https://twodrafts.com@evil.example", "http://twodrafts.com"]) {
+    assert.equal(String(inline(`[x](${url})`)), `[x](${url})`);
+  }
+});
+
+test("inline() links nowhere else: not to another origin, not to a script", () => {
   assert.equal(String(inline("[x](https://evil.example) [y](javascript:alert(1))")), "[x](https://evil.example) [y](javascript:alert(1))");
 });

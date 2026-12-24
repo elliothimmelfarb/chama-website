@@ -648,7 +648,7 @@ async function runState(pg, theme, motion, vp) {
 
     // coaching members can reach the Hearth from the header at load, without scrolling
     const members = await page.evaluate(() => {
-      const a = document.querySelector('.top a.members-link[href="https://hearth.chamainteligente.com/"]');
+      const a = document.querySelector('.top a.members-link[href="https://hearth.chamainteligente.com/?from=members"]');
       if (!a) return { found: false };
       const r = a.getBoundingClientRect(), cs = getComputedStyle(a);
       const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
