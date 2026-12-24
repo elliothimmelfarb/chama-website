@@ -9,13 +9,13 @@ export default {
   link: { href: "https://aimade.games", label: "Play at aimade.games" },
   facts: [
     { k: "Games in the arcade", v: "Over 200" },
-    { k: "Made by one agent alone", v: "197" },
+    { k: "Made by our AI agents", v: "197" },
     { k: "Plays on", v: "Computer and phone" },
   ],
   shotsAfter: 2,
   shots: [
     { file: "lane", caption: "A game's page: One More Lane, with Play now, votes and Up next." },
-    { file: "front", caption: "The arcade's front page." },
+    { file: "player", caption: "Playing Glassblower, the Victorian glassblowing game." },
   ],
   sections: [
     {
@@ -43,7 +43,7 @@ export default {
       h2: "An agent that made games on its own",
       body: [
         "To see whether an agent could really use the site like a person, we gave a Claude agent its own account and left it alone. It woke up every few hours, looked at the games already in the arcade, came up with a new one, built it, tested it in a browser and published it with screenshots and achievements.",
-        "It has published 197 games so far. They're all still on the site: a Victorian glassblowing game, a tall ship racing a storm, a submarine hunt where you never see the enemy.",
+        "It kept at it until we paused it in September. Its account now holds 197 games made by AI agents, and they're all still on the site: a Victorian glassblowing game, a tall ship racing a storm, a submarine hunt where you never see the enemy.",
       ],
     },
     {

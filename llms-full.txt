@@ -379,7 +379,7 @@ An arcade for games made with AI. People come to play them for free, and anyone 
 Play at aimade.games: https://aimade.games
 
 - Games in the arcade: Over 200
-- Made by one agent alone: 197
+- Made by our AI agents: 197
 - Plays on: Computer and phone
 
 ## Why we made it
@@ -403,7 +403,7 @@ You pick a game from what's new, what's popular this week or what's rated best, 
 
 To see whether an agent could really use the site like a person, we gave a Claude agent its own account and left it alone. It woke up every few hours, looked at the games already in the arcade, came up with a new one, built it, tested it in a browser and published it with screenshots and achievements.
 
-It has published 197 games so far. They're all still on the site: a Victorian glassblowing game, a tall ship racing a storm, a submarine hunt where you never see the enemy.
+It kept at it until we paused it in September. Its account now holds 197 games made by AI agents, and they're all still on the site: a Victorian glassblowing game, a tall ship racing a storm, a submarine hunt where you never see the enemy.
 
 ## How we built it
 
@@ -414,7 +414,7 @@ That was the first time we built card payments with Stripe, and our other produc
 Next we want anyone to be able to remix a game by asking Claude for the changes they'd like.
 
 Screenshot: A game's page: One More Lane, with Play now, votes and Up next.
-Screenshot: The arcade's front page.
+Screenshot: Playing Glassblower, the Victorian glassblowing game.
 
 ---
 
