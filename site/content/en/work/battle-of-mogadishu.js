@@ -1,7 +1,6 @@
 export default {
   slug: "battle-of-mogadishu",
   lastmod: "2026-12-03",
-  ogDate: "2026-12-08",
   name: "Battle of Mogadishu",
   tags: ["Free to explore", "3D", "History"],
   card: "A full-scale 3D reconstruction of the battle, built from the historical record. Anyone can explore it for free.",

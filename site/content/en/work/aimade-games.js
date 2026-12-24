@@ -1,7 +1,6 @@
 export default {
   slug: "aimade-games",
   lastmod: "2026-12-03",
-  ogDate: "2026-12-08",
   name: "aimade.games",
   tags: ["Free to play", "Games"],
   card: "An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it.",

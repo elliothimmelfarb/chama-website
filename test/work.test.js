@@ -17,7 +17,7 @@ test("every case has its laptop and phone pictures", () => {
 
 test("every case has its sharing card, and no replaced card stays in the folder", () => {
   const cards = readdirSync(path.join(ROOT, "assets/work/cases")).filter((f) => f.includes("-og-")).sort();
-  assert.deepEqual(cards, CASES.map((c) => `${c.slug}-og-${c.ogDate}.png`).sort());
+  assert.deepEqual(cards, CASES.map((c) => `${c.slug}-og-${c.ogDate ?? "2026-12-08"}.png`).sort());
 });
 
 test("every case has a unique slug, a lastmod, tags, a card line and at least one section", () => {

@@ -1,7 +1,6 @@
 export default {
   slug: "two-drafts",
   lastmod: "2026-12-03",
-  ogDate: "2026-12-08",
   name: "Two Drafts",
   tags: ["Our own product", "Websites"],
   card: "A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product.",

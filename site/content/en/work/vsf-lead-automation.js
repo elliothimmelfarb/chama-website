@@ -1,7 +1,6 @@
 export default {
   slug: "vsf-lead-automation",
   lastmod: "2026-12-03",
-  ogDate: "2026-12-08",
   name: "VSF Lead Automation Command Center",
   tags: ["WhatsApp bot", "AI agent", "Education"],
   card: "Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call.",

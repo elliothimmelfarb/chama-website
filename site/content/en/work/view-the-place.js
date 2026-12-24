@@ -1,7 +1,6 @@
 export default {
   slug: "view-the-place",
   lastmod: "2026-12-03",
-  ogDate: "2026-12-08",
   name: "View the Place",
   tags: ["Our own product", "Real estate"],
   card: "You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product.",
