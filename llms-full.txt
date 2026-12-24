@@ -240,7 +240,7 @@ We built the Hearth for our own coaching clients first. In December we rebuilt i
 
 The Hearth's page for individuals shows a sample write-up from a made-up client's session, so you can see what you'd get after yours.
 
-Screenshot: Sessions: the next one, a calendar to book the one after, and the write-up of each one before.
+Screenshot: Sessions: the next one, and a calendar to book the one after.
 Screenshot: The write-up of a session, written after the call.
 Screenshot: The coach's side: who's coming up this week, who's ready to invoice, and notes clients left on their lists.
 

@@ -1,10 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { CASES } from "../../site/content/en/work.js";
 
-const STAMP = process.argv[2];
-if (!STAMP) throw new Error("usage: node brand/og/render-cases.mjs YYYY-MM-DD");
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-for (const c of CASES) {
+const [STAMP, ...slugs] = process.argv.slice(2);
+if (!STAMP) throw new Error("usage: node brand/og/render-cases.mjs YYYY-MM-DD [slug ...]");
+const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+for (const c of CASES.filter((x) => !slugs.length || slugs.includes(x.slug))) {
   const out = `${process.cwd()}/assets/work/cases/${c.slug}-og-${STAMP}.png`;
   const q = new URLSearchParams({ slug: c.slug, name: c.name, tag: c.tags[0] });
   execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",

@@ -1,6 +1,7 @@
 export default {
   slug: "the-hearth",
   lastmod: "2026-12-24",
+  ogDate: "2026-12-24",
   name: "The Hearth for individuals",
   tags: ["Our own product", "AI coaching"],
   card: "People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product.",
@@ -13,7 +14,7 @@ export default {
   ],
   shotsAfter: 1,
   shots: [
-    { file: "sessions", caption: "Sessions: the next one, a calendar to book the one after, and the write-up of each one before." },
+    { file: "sessions", caption: "Sessions: the next one, and a calendar to book the one after." },
     { file: "record", caption: "The write-up of a session, written after the call." },
     { file: "today", caption: "The coach's side: who's coming up this week, who's ready to invoice, and notes clients left on their lists." },
   ],
