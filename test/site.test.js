@@ -250,6 +250,12 @@ test("the privacy page sums up the Hearth's own notice, links to it, and names t
   assert.ok(html.privacy.includes(`href="${HEARTH}/privacy"`), "no link to the Hearth's notice");
 });
 
+test("both places on the privacy page that say how long the Hearth keeps an account also wait for the company seat to end", () => {
+  const retention = [...privacy.hearth.paras, ...privacy.keep.paras].filter((para) => /3 years/.test(para));
+  assert.equal(retention.length, 2);
+  for (const para of retention) assert.match(para, /Once your private coaching has ended and you have no company seat/);
+});
+
 test("the Hearth's own pages speak of your coach and your AI, never a person or a model", () => {
   for (const id of ["coaching", "work/the-hearth", "work/the-hearth-for-organizations"]) {
     const main = visible(/<main\b[\s\S]*<\/main>/.exec(file(`${id}.html`))[0]);
