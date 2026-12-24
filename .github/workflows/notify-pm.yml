@@ -1,0 +1,165 @@
+name: Wake the PM who filed the issue
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: read
+
+concurrency:
+  group: notify-pm-issue-${{ github.event.issue.number }}${{ (contains(github.event.comment.body, '<!-- pm-bot -->') || contains(github.event.comment.body, '<!-- claim -->')) && '-quiet' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.sender.type != 'Bot' &&
+      github.event.issue.user.login == 'elliothimmelfarb' &&
+      github.event.comment.user.login == 'elliothimmelfarb' &&
+      !contains(github.event.comment.body, '<!-- pm-bot -->') &&
+      !contains(github.event.comment.body, '<!-- claim -->') &&
+      !contains(github.event.issue.labels.*.name, 'pause-pm')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find which PM filed the issue
+        id: pm
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          IS_PM_ISSUE: ${{ contains(github.event.issue.labels.*.name, 'pm') }}
+        run: |
+          set -euo pipefail
+
+          FROM="$(grep -oE '^\**From:\** *(ShopIntake|Two Drafts|Hearth|aimade\.games|View the Place) PM' <<< "$ISSUE_BODY" | head -n 1 || true)"
+          case "$FROM" in
+            *"ShopIntake PM") KEY=SHOPINTAKE ;;
+            *"Two Drafts PM") KEY=TWO_DRAFTS ;;
+            *"Hearth PM") KEY=HEARTH ;;
+            *"aimade.games PM") KEY=AIMADE_GAMES ;;
+            *"View the Place PM") KEY=VIEW_THE_PLACE ;;
+            *)
+              if [ "$IS_PM_ISSUE" = true ]; then
+                echo "::error::This pm issue has no line like 'From: ShopIntake PM', so nobody was woken."
+                exit 1
+              fi
+              echo "Not a PM's issue; nobody to wake."
+              exit 0
+              ;;
+          esac
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+
+      - name: Check that PM's webhook is set
+        if: steps.pm.outputs.key != ''
+        env:
+          KEY: ${{ steps.pm.outputs.key }}
+          PM_WEBHOOK_URL: ${{ secrets[format('PM_WEBHOOK_URL_{0}', steps.pm.outputs.key)] }}
+          PM_WEBHOOK_SECRET: ${{ secrets[format('PM_WEBHOOK_SECRET_{0}', steps.pm.outputs.key)] }}
+        run: |
+          if [ -z "${PM_WEBHOOK_URL:-}" ] || [ -z "${PM_WEBHOOK_SECRET:-}" ]; then
+            echo "::error::PM_WEBHOOK_URL_$KEY or PM_WEBHOOK_SECRET_$KEY is missing, so the PM was not woken."
+            exit 1
+          fi
+
+      - name: Deliver PM webhook and watchdog alert
+        if: steps.pm.outputs.key != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PM_WEBHOOK_URL: ${{ secrets[format('PM_WEBHOOK_URL_{0}', steps.pm.outputs.key)] }}
+          PM_WEBHOOK_SECRET: ${{ secrets[format('PM_WEBHOOK_SECRET_{0}', steps.pm.outputs.key)] }}
+          WATCHDOG_WEBHOOK_URL: ${{ secrets.WATCHDOG_WEBHOOK_URL }}
+          WATCHDOG_WEBHOOK_SECRET: ${{ secrets.WATCHDOG_WEBHOOK_SECRET }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT_URL: ${{ github.event.comment.html_url }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${PM_WEBHOOK_URL:-}" ] || [ -z "${PM_WEBHOOK_SECRET:-}" ]; then
+            echo "PM_WEBHOOK_URL or PM_WEBHOOK_SECRET not configured; skipping."
+            exit 0
+          fi
+
+          COMMENTS_JSON="$(gh api --paginate "repos/${REPO}/issues/${ISSUE_NUMBER}/comments?per_page=100" | jq -s 'add // []')"
+
+          NOW_EPOCH="$(date -u +%s)"
+          TEN_MIN_AGO="$((NOW_EPOCH - 600))"
+          HOUR_AGO="$((NOW_EPOCH - 3600))"
+
+          LATEST_NON_PM_ID="$(echo "$COMMENTS_JSON" | jq -r '
+            [ .[] | select((.body // "") | (contains("<!-- pm-bot -->") or contains("<!-- claim -->")) | not) ]
+            | last | .id // empty
+          ')"
+          if [ -n "$LATEST_NON_PM_ID" ] && [ "$LATEST_NON_PM_ID" != "$COMMENT_ID" ]; then
+            echo "Newer non-PM comment (${LATEST_NON_PM_ID}) already exists; skipping stale comment ${COMMENT_ID}."
+            exit 0
+          fi
+
+          COUNT_10M="$(echo "$COMMENTS_JSON" | jq --argjson cutoff "$TEN_MIN_AGO" '
+            [ .[] | select((.created_at | fromdateiso8601) >= $cutoff) ] | length
+          ')"
+          COUNT_1H="$(echo "$COMMENTS_JSON" | jq --argjson cutoff "$HOUR_AGO" '
+            [ .[] | select((.created_at | fromdateiso8601) >= $cutoff) ] | length
+          ')"
+
+          echo "Issue #${ISSUE_NUMBER} activity: ${COUNT_10M} comments in last 10m, ${COUNT_1H} in last 1h."
+
+          PAYLOAD="$(jq -n \
+            --arg event "issue_comment.created" \
+            --arg repo "$REPO" \
+            --argjson issue_number "$ISSUE_NUMBER" \
+            --arg issue_title "$ISSUE_TITLE" \
+            --arg issue_url "$ISSUE_URL" \
+            --argjson comment_id "$COMMENT_ID" \
+            --arg comment_url "$COMMENT_URL" \
+            --arg author "$COMMENT_AUTHOR" \
+            --arg body "${COMMENT_BODY:0:8000}" \
+            --argjson count_10m "$COUNT_10M" \
+            --argjson count_1h "$COUNT_1H" \
+            '{
+              event: $event,
+              repo: $repo,
+              issue_number: $issue_number,
+              issue_title: $issue_title,
+              issue_url: $issue_url,
+              comment_id: $comment_id,
+              comment_url: $comment_url,
+              author: $author,
+              body: $body,
+              count_10m: $count_10m,
+              count_1h: $count_1h
+            }')"
+
+          HTTP_CODE="$(curl -sS -o /tmp/webhook_resp.txt -w "%{http_code}" \
+            -X POST "$PM_WEBHOOK_URL" \
+            -H "Authorization: Bearer ${PM_WEBHOOK_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD")"
+
+          echo "PM webhook HTTP status: ${HTTP_CODE}"
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            cat /tmp/webhook_resp.txt
+            exit 1
+          fi
+
+          TRIGGER_WATCHDOG=false
+          if [ "$COUNT_10M" -ge 8 ] && [ "$((COUNT_10M % 8))" -eq 0 ]; then
+            TRIGGER_WATCHDOG=true
+          elif [ "$COUNT_1H" -ge 20 ] && [ "$((COUNT_1H % 10))" -eq 0 ]; then
+            TRIGGER_WATCHDOG=true
+          fi
+
+          if [ "$TRIGGER_WATCHDOG" = true ] && [ -n "${WATCHDOG_WEBHOOK_URL:-}" ] && [ -n "${WATCHDOG_WEBHOOK_SECRET:-}" ]; then
+            echo "High activity detected; alerting Grok Bot watchdog to inspect #${ISSUE_NUMBER}."
+            WD_CODE="$(curl -sS -o /tmp/watchdog_resp.txt -w "%{http_code}" \
+              -X POST "$WATCHDOG_WEBHOOK_URL" \
+              -H "Authorization: Bearer ${WATCHDOG_WEBHOOK_SECRET}" \
+              -H "Content-Type: application/json" \
+              -d "$PAYLOAD")"
+            echo "Watchdog webhook HTTP status: ${WD_CODE}"
+          fi
