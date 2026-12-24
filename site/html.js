@@ -34,11 +34,14 @@ export const raw = (text) => new Html(String(text));
 
 export const plain = (text) => text.replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
 
-// Copy may carry *emphasis* (rendered as <em>) and [a link](/path). Nothing
-// else is markup; everything is escaped first.
+const PRODUCT_LINK = /\[([^\]]+)\]\((https:\/\/twodrafts\.com(?:\/[^)\s]*)?)\)/g;
+
+// Copy may carry *emphasis* (rendered as <em>), [a link](/path) and a link to
+// twodrafts.com. Nothing else is markup; everything is escaped first.
 export function inline(text) {
   const safe = escape(text)
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\((\/[^)\s]*|#[^)\s]*)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*|#[^)\s]*)\)/g, '<a href="$2">$1</a>')
+    .replace(PRODUCT_LINK, '<a href="$2" rel="noopener">$1</a>');
   return new Html(safe);
 }
