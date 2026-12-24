@@ -10,8 +10,8 @@ export default {
   facts: [
     { k: "First version", v: "Built by Claude overnight" },
     { k: "For", v: "Job shops and contract manufacturers" },
-    { k: "Reads", v: "Emailed PDFs, scans and phone photos" },
-    { k: "Works with", v: "JobBOSS², E2, ProShop, Global Shop, Excel" },
+    { k: "Reads", v: "Emailed PDFs, Excel, scans and photos" },
+    { k: "Works with", v: "JobBOSS², E2, ProShop, Global Shop, Excel and more" },
   ],
   sections: [
     {
@@ -39,7 +39,7 @@ export default {
         "It notices when a PO isn't a new order at all, but a change to an earlier one, a cancellation or a request for a quote.",
         "It tells you whether each order is ready to build, needs a look first, or should be held, and why.",
         "It makes a traveler for every line, laid out so it reads easily on the shop floor.",
-        "[PLACEHOLDER: the run plan across open orders. Lines for the same part due within 30 days of each other run as one job, so there are fewer setups. About 30 words.]",
+        "It plans runs across your open orders. Lines for the same part due within 30 days of each other go into one run, so you set up the machine once, not for every PO.",
         "It hands you the order as a file in the import format your ERP already accepts, or as a spreadsheet for Excel. If your system can't import files, it lists each field in the order your entry screen asks for it, with a copy button beside each one.",
       ],
     },
