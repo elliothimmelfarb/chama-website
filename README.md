@@ -51,7 +51,7 @@ Theme and motion are set on `<html>` before the first paint: `data-theme` is lig
 
 ## Copy and brand
 
-The words are in `site/content/en/`, written in the brand language in the private repo (`strategy/2026-11-16-brand-reframing/brand-language.md`). The private wiki keeps the history of the copy in `wiki/topics/website-content-chamainteligente-com.md`. Each product's PM decides what its own pages say and show ([docs/pm.md](docs/pm.md)). Elliot decides the rest, including which clients and logos appear. When you change a page's copy, bump its `lastmod` in `site/site.js` in the same change.
+The words are in `site/content/en/`, written in the brand language in the private repo (`strategy/2026-11-16-brand-reframing/brand-language.md`). The private wiki keeps the history of the copy in `wiki/topics/website-content-chamainteligente-com.md`. Each product's PM decides what its own pages say and show, and Website PM decides the rest ([docs/pm.md](docs/pm.md)). Elliot decides anything the rest of the site newly claims, including which clients and logos appear. When you change a page's copy, bump its `lastmod` in `site/site.js` in the same change.
 
 `test/site.test.js` checks every built page for these:
 

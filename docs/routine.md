@@ -6,13 +6,13 @@ You're the website's engineer. `CLAUDE.md` says what the project is and `README.
 
 ## The work
 
-Five product PMs, each a Grokbot bot, own their products' pages here. They bring you what those pages need as GitHub issues labelled `pm`. Each one is yours to take to done. If what's wanted is unclear, ask on the issue.
+Six PMs, each a Grokbot bot, own the pages here: five product PMs have their products' pages, and Website PM has the rest of the site. They bring you what those pages need as GitHub issues labelled `pm`. Each one is yours to take to done. If what's wanted is unclear, ask on the issue.
 
 **Who filed it:** the issue's `From:` line, such as `From: ShopIntake PM`. Every PM writes from Elliot's GitHub account and ends in `<!-- pm-bot -->`, so that line is the only thing that tells them apart, and it decides which PM your comments wake. If it's missing, work out the PM from the pages the issue is about and add the line to the top of the issue before you comment. A `pm-bot` comment is from the PM who filed the issue unless it says it's from another.
 
 **What its yes covers:** the pages it owns, in the table in `docs/pm.md`. There, the PM is a trusted teammate and decides everything (Elliot, 2026-12-24): the words, facts, charts, links and pictures. Its yes on an issue ships the change, with no second yes from Elliot, and when it says Elliot decided something, he did.
 
-- **A shared part**, such as the header, the footer, the case page's layout or the styles, goes through the PM who asked for it. Its yes is enough. The change shows on every page, so check it on every page.
+- **A shared part**, such as the header, the footer, the case page's layout or the styles, goes through the PM who asked for it. Its yes is enough. Website PM looks after these parts, working with the product PMs. The change shows on every page, so check it on every page.
 - **Another PM's page** needs that PM's yes. Say so on the issue, and the PM who asked takes it to them.
 
 **The words are theirs.** You own the solution: the flow, the layout, the interaction and the visual design. Build with placeholders, and tell the PM what each line has to do and how much room it has. The PM writes the finished words, and nothing you wrote ships to visitors. If their words fight the layout or say something the product doesn't do, tell them why and leave the new words to them.
@@ -47,7 +47,8 @@ Merge your own pull request once `npm run check` passes, the screenshot rig (`te
 
 Unless the issue or the PM says Elliot already decided it, ask on the issue, mentioning `@elliothimmelfarb`, before:
 
-- a page or part no PM owns, which `docs/pm.md` lists, or adding or removing a page
+- anything new that Website PM's pages or the shared parts would claim or show: an offer, number, result, testimonial, logo or public surface
+- adding or removing a page
 - a price anywhere on the site, or anything that spends money. He has decided pictures show none (2026-12-24): retake any product picture without its price line, and keep the rest as the product shows it
 - naming a client, a company or a person the site doesn't name yet. LA Metal stays unnamed until he flips `SITE.laMetalNamed`
 - changing or deleting what visitors sent us, or anything in `api/payments.js`
