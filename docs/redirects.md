@@ -14,7 +14,7 @@
 
 ## The Hearth
 
-The Hearth is its own product, in the private repo `chama-hearth` (`../chama-hearth`), served by its own Vercel project at https://hearth.chamainteligente.com, which has its own front page. This site holds none of it. The Members links in the header, menu and footer, the Hearth section on `/coaching` and the Hearth's line on `/work` all go straight to https://hearth.chamainteligente.com/.
+The Hearth is its own product, in the private repo `chama-hearth` (`../chama-hearth`), served by its own Vercel project at https://hearth.chamainteligente.com, which has its own front page. This site holds none of it. The Members links in the header, menu and footer go to https://hearth.chamainteligente.com/?from=members, so the Hearth can welcome members who aren't signed in. `/coaching` links to its `/for-you`, `/for-companies` and `/sign-in` pages, and the two Hearth cases on `/work` to `/for-you` and `/for-companies`.
 
 `/hearth` and `/hearth-public`, which used to be this site's public page about the Hearth, redirect to https://hearth.chamainteligente.com/ with a temporary 307, so browsers do not remember it while the Hearth's move (2026-12-01) might still be rolled back. Once it is settled, make both permanent. The page, its sitemap entry and its line in the chat's page list are gone (`lib/site-pages.js` keeps `/hearth` with `live: false`, so the agent never links it).
 

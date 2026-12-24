@@ -66,7 +66,7 @@ for (const p of built) {
     assert.ok(!/(€|\$|\bEUR\b|\bCAD\b|\bUSD\b)\s?\d/.test(text), "a price");
     assert.ok(!/(tel:|wa\.me|whatsapp\.com)/i.test(html[p.id]), "a phone or WhatsApp link");
     const emails = [...html[p.id].matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]).filter((e) => !e.endsWith(".webp") && !e.endsWith(".png"));
-    assert.ok(emails.every((e) => e === "info@chamainteligente.com"), `an email address other than info@: ${emails}`);
+    assert.ok(emails.every((e) => e === "info@chamainteligente.com" || (p.id === "privacy" && e === "support@hearth.chamainteligente.com")), `an email address other than info@: ${emails}`);
     if (p.id !== "about") {
       assert.ok(!/\bShama\b/.test(text), `"Shama" outside About`);
       assert.ok(!/Rozalie/.test(text), "Rozalie named outside About");
@@ -78,7 +78,8 @@ for (const p of built) {
     const top = /<div class="top-end">([\s\S]*?)<\/div>/.exec(html[p.id])?.[1] ?? "";
     const link = /<a class="[^"]*\bmembers-link\b[^"]*" href="([^"]*)"[^>]*>/.exec(top);
     assert.ok(link, "no Members link in the header");
-    assert.equal(link[1], `${HEARTH}/`, "the Members link goes straight to the Hearth's front page");
+    assert.equal(link[1], `${HEARTH}/?from=members`, "the Members link tells the Hearth who is coming");
+    assert.equal(html[p.id].split(`href="${HEARTH}/?from=members"`).length - 1, 3, "the header, the phone menu and the footer each carry the Members link");
   });
 
   test(`${p.path} links to the Hearth itself, never to the old /hearth address`, () => {
@@ -236,11 +237,24 @@ test("the website runs none of the Hearth's code or jobs", () => {
 
 test("the privacy page says where the Hearth runs and who it sends members' words to", () => {
   const said = privacy.hearth.paras.join(" ");
-  assert.match(said, /Vercel in Frankfurt/);
-  assert.match(said, /Neon in Frankfurt/);
+  assert.match(said, /Vercel and Neon[^.]*in Frankfurt/);
   assert.match(said, /TypeSafe/);
   assert.match(said, /Feedback chat[^.]*Anthropic/);
   assert.ok(!/Paris|GitHub|Discord/.test(said), "the Hearth no longer runs in Paris or signs in with GitHub or Discord");
+});
+
+test("the privacy page sums up the Hearth's own notice, links to it, and names the coach as your coach", () => {
+  const said = [...privacy.hearth.paras, privacy.hearth.contact.email, privacy.keep.paras[1]].join(" ");
+  for (const fact of [/transcript/, /13 months/, /24 months/, /3 years/, /private coaching stays private/i, /read only/, /profile/, /do not sell/, /train/, /standard contractual clauses/, /Article 6\(1\)\(b\)/, /Article 6\(1\)\(f\)/, /support@hearth\.chamainteligente\.com/]) assert.match(said, fact);
+  assert.ok(!/Elliot|Claude/.test(said), "a person or a model is named");
+  assert.ok(html.privacy.includes(`href="${HEARTH}/privacy"`), "no link to the Hearth's notice");
+});
+
+test("the Hearth's own pages speak of your coach and your AI, never a person or a model", () => {
+  for (const id of ["coaching", "work/the-hearth", "work/the-hearth-for-organizations"]) {
+    const main = visible(/<main\b[\s\S]*<\/main>/.exec(file(`${id}.html`))[0]);
+    assert.ok(!/Elliot|Claude|Command center/.test(main), `${id} names a person or a model`);
+  }
 });
 
 test("every media kit file linked from /brand and llms.txt exists", () => {

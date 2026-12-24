@@ -147,3 +147,20 @@ test("/about names each partner once: its wordmark is its heading", () => {
     assert.match(main(html.about), new RegExp(`<h3><a [^>]*><span class="logo" role="img" aria-label="${name}"`), `${name}'s wordmark is not its heading`);
   }
 });
+
+test("/coaching opens with the Hearth, a way in for one person and for a company, and Sign in", () => {
+  const first = /<section\b[^>]*\bcoaching-first\b[\s\S]*?<\/section>/.exec(main(html.coaching))[0];
+  const links = [...first.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => [m[2].replace(/&#39;/g, "'"), m[1]]);
+  assert.deepEqual(links, [
+    ["See open times", "https://hearth.chamainteligente.com/for-you"],
+    ["It's for my company", "https://hearth.chamainteligente.com/for-companies"],
+    ["Already a member? Sign in", "https://hearth.chamainteligente.com/sign-in"],
+  ]);
+  assert.match(first, /<p class="eyebrow">The Hearth<\/p>\s*<h1/);
+  assert.ok(first.includes("Your first half hour with your coach is free"));
+});
+
+test("llms-full.txt carries /coaching's ways into the Hearth", () => {
+  const llms = readFileSync(path.join(ROOT, "llms-full.txt"), "utf8");
+  for (const line of ["See open times: https://hearth.chamainteligente.com/for-you", "It's for my company: https://hearth.chamainteligente.com/for-companies", "Your first half hour with your coach is free"]) assert.ok(llms.includes(line), line);
+});

@@ -35,4 +35,4 @@ launchd, hourly ──> collect.mjs ──POST /api/stats (Bearer STATS_INGEST_S
 
 To run it by hand: `node scripts/stats/collect.mjs` (`--dry-run` skips sending, `--no-scan` reuses the scanners' last data).
 
-The end-to-end test is `npm run e2e` (local, against `test/fixtures/stats-snapshot.json`), or `node test/e2e/stats.mjs --base https://chamainteligente.com` against the live site.
+The end-to-end test is `node test/e2e/stats.mjs`, which `npm run e2e` runs too (local, against `test/fixtures/stats-snapshot.json`), or `node test/e2e/stats.mjs --base https://chamainteligente.com` against the live site.
