@@ -4,7 +4,7 @@ export const coaching = {
   title: "AI fluency coaching and training | Chama Inteligente",
   description:
     "AI fluency coaching in the Hearth, for one person or a whole company, and agentic engineering training for engineering teams, on site or remote. Your first half hour with your coach is free.",
-  ogAlt: "AI fluency coaching and training. When AI can do something new, so can you. Chama Inteligente.",
+  ogAlt: "AI fluency coaching in the Hearth. Work with your coach on real work, and learn to hand more of it to your AI. Chama Inteligente.",
 
   eyebrow: "The Hearth",
   h1: "AI fluency coaching and training: join the Hearth.",
@@ -61,7 +61,7 @@ export const coaching = {
   record: {
     h2: "Every session leaves you a write-up.",
     lead: "Your coach writes up every session: the ideas, what to do next, and the prompts to do it with. Only you and your coach can see it, and it's yours to keep. Between sessions, your list keeps what you said you'd try, short cards bring back what you learned, and you can connect the AI assistant you already use.",
-    sample: "Read a sample record",
+    sample: "Read a sample write-up",
     members: "Already a member? Sign in",
     alt: "The start of a sample session write-up in the Hearth: tabs for Short version, Ideas, Do and Next, then the short version of the session.",
   },

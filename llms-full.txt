@@ -90,7 +90,7 @@ Fast, clear, and set up for search from the first day.
 
 The tools a team runs on, shaped around how it already works.
 
-- The Hearth for individuals: People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
+- The Hearth for individuals: People coached one to one on using AI keep everything here: the write-up of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
 - The Hearth for organizations: What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product. (https://chamainteligente.com/work/the-hearth-for-organizations)
 - Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
 - Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, who change the site by circling what they want different. (https://chamainteligente.com/work/toraya-lisboa)
@@ -196,7 +196,7 @@ Your people share what works with AI in the Hearth, and your company sees how th
 
 Your coach writes up every session: the ideas, what to do next, and the prompts to do it with. Only you and your coach can see it, and it's yours to keep. Between sessions, your list keeps what you said you'd try, short cards bring back what you learned, and you can connect the AI assistant you already use.
 
-Read a sample record: https://hearth.chamainteligente.com/for-you#sample
+Read a sample write-up: https://hearth.chamainteligente.com/for-you#sample
 
 ## For a whole company, the Hearth becomes a shared memory.
 
@@ -250,7 +250,7 @@ Screenshot: The coach's side: who's coming up this week, who's ready to invoice,
 
 # The Hearth for organizations
 
-It takes AI at work from singleplayer to multiplayer. What one person works out with their assistant becomes something everyone at the company can use.
+It takes AI at work from single-player to multiplayer. What one person works out with their assistant becomes something everyone at the company can use.
 
 See the Hearth for organizations: https://hearth.chamainteligente.com/for-companies
 
@@ -263,7 +263,7 @@ See the Hearth for organizations: https://hearth.chamainteligente.com/for-compan
 
 Companies have their own version of this problem. Leaders want to know how good their people are getting with AI, and they have no real way to measure it. The people running AI training don't know where each person is or what they should learn next, especially the people outside engineering.
 
-And nobody knows what everyone else is doing. Someone finds a good way to handle a task with AI, and it stays in their chat history. Maybe they mention it to the person next to them. Outside the tech department, using AI at work is a single player game.
+And nobody knows what everyone else is doing. Someone finds a good way to handle a task with AI, and it stays in their chat history. Maybe they mention it to the person next to them. Outside the tech department, using AI at work is a single-player game.
 
 ## What it does for a company
 
@@ -275,7 +275,7 @@ The Hearth for companies makes it multiplayer. It keeps whatever people choose t
 - Whoever leads AI training at the company (the Hearth calls them the AI fluency lead) sees how each person and team is doing and who has gone quiet. Click any number to see what's behind it.
 - People tell their assistant when they're stuck, and the lead sees which questions keep coming up. When several people are stuck on the same thing, the Hearth suggests a coaching session for just them, ready for the lead to approve.
 - The lead can also book a coaching session for one person or a whole team.
-- Managers see where each of their people stands, with a suggestion when someone needs a hand. Leaders get a monthly report.
+- Managers see where each of their people stands, with a suggestion when someone needs a hand.
 - Anyone can ask in plain words for a change, like a new chart, and the Hearth makes it for their company or passes the request to us.
 
 ## How we built it
@@ -851,6 +851,8 @@ The legal basis for private coaching is our agreement with you (Article 6(1)(b))
 Vercel and Neon host the Hearth and its database in Frankfurt, in the European Union. Resend sends its email, Stripe handles invoices and card payments, Google provides sign-in with Google, and Calendar and Meet for coaching sessions, Anthropic provides the AI model, TypeSafe checks what is about to be shared, and your coach's AI assistants have their own providers. Anthropic, Google, Resend, Stripe, TypeSafe and Vercel may process information in the United States, under the EU-US Data Privacy Framework if the company is certified under it, or the European Commission's standard contractual clauses.
 
 We do not sell what's in the Hearth, use it for marketing, or use it to train AI models, and Anthropic's terms for this kind of use do not let it train its models on what we send.
+
+The Hearth keeps your coaching records for 3 years after your coaching ends, notes of which parts you opened for 13 months, and its record of the emails it sent for 24 months, then deletes them. Invoices are kept for as long as tax law requires.
 
 For anything about your information in the Hearth, write to support@hearth.chamainteligente.com with "Privacy request" in the subject.
 

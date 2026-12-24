@@ -5,7 +5,7 @@ export default {
   name: "The Hearth for organizations",
   tags: ["Our own product", "AI training"],
   card: "What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product.",
-  lead: "It takes AI at work from singleplayer to multiplayer. What one person works out with their assistant becomes something everyone at the company can use.",
+  lead: "It takes AI at work from single-player to multiplayer. What one person works out with their assistant becomes something everyone at the company can use.",
   link: { href: "https://hearth.chamainteligente.com/for-companies", label: "See the Hearth for organizations" },
   facts: [
     { k: "For", v: "Companies and their teams" },
@@ -25,7 +25,7 @@ export default {
       h2: "What companies were missing",
       body: [
         "Companies have their own version of this problem. Leaders want to know how good their people are getting with AI, and they have no real way to measure it. The people running AI training don't know where each person is or what they should learn next, especially the people outside engineering.",
-        "And nobody knows what everyone else is doing. Someone finds a good way to handle a task with AI, and it stays in their chat history. Maybe they mention it to the person next to them. Outside the tech department, using AI at work is a single player game.",
+        "And nobody knows what everyone else is doing. Someone finds a good way to handle a task with AI, and it stays in their chat history. Maybe they mention it to the person next to them. Outside the tech department, using AI at work is a single-player game.",
       ],
     },
     {
@@ -40,7 +40,7 @@ export default {
         "Whoever leads AI training at the company (the Hearth calls them the AI fluency lead) sees how each person and team is doing and who has gone quiet. Click any number to see what's behind it.",
         "People tell their assistant when they're stuck, and the lead sees which questions keep coming up. When several people are stuck on the same thing, the Hearth suggests a coaching session for just them, ready for the lead to approve.",
         "The lead can also book a coaching session for one person or a whole team.",
-        "Managers see where each of their people stands, with a suggestion when someone needs a hand. Leaders get a monthly report.",
+        "Managers see where each of their people stands, with a suggestion when someone needs a hand.",
         "Anyone can ask in plain words for a change, like a new chart, and the Hearth makes it for their company or passes the request to us.",
       ],
     },

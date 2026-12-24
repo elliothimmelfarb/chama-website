@@ -4,7 +4,7 @@ export default {
   ogDate: "2026-12-24",
   name: "The Hearth for individuals",
   tags: ["Our own product", "AI coaching"],
-  card: "People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product.",
+  card: "People coached one to one on using AI keep everything here: the write-up of each session, what to try next, and the time of the next one. It's our own product.",
   lead: "People book one-hour online sessions with their coach here, get a write-up of each one, and keep what it taught them between sessions.",
   link: { href: "https://hearth.chamainteligente.com/for-you", label: "See the Hearth for individuals" },
   facts: [
