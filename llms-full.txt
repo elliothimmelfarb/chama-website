@@ -90,7 +90,7 @@ Fast, clear, and set up for search from the first day.
 
 The tools a team runs on, shaped around how it already works.
 
-- The Hearth for individuals: People coached one to one on using AI keep everything here: the record of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
+- The Hearth for individuals: People coached one to one on using AI keep everything here: the write-up of each session, what to try next, and the time of the next one. It's our own product. (https://chamainteligente.com/work/the-hearth)
 - The Hearth for organizations: What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product. (https://chamainteligente.com/work/the-hearth-for-organizations)
 - Two Drafts: A small business talks about itself for ten minutes and gets two different drafts of a website. They circle what they like in each and get one site. It's our own product. (https://chamainteligente.com/work/two-drafts)
 - Toraya Lisboa: Toraya is a Japanese deli in Rossio station. We built their website and an app for their staff, who change the site by circling what they want different. (https://chamainteligente.com/work/toraya-lisboa)
@@ -156,21 +156,27 @@ A person reads every conversation.
 
 ## AI fluency coaching and training (https://chamainteligente.com/coaching)
 
-# AI fluency coaching and training.
+# AI fluency coaching and training: join the Hearth.
 
-When AI can do something new, so can you.
+The Hearth is where coaching at Chama happens, for one person or a whole company. You work with your coach on something you already need to do, and learn to hand more of it to your AI.
+
+See open times: https://hearth.chamainteligente.com/for-you
+It's for my company: https://hearth.chamainteligente.com/for-companies
+Already a member? Sign in: https://hearth.chamainteligente.com/sign-in
+
+Your first half hour with your coach is free, and you don't need a card.
 
 ## Time with someone who knows AI deeply and makes it simple.
 
-Elliot uses AI every day and keeps up with every new capability. He has mentored software engineers and people new to AI, and he starts from the work in front of you, whatever your role.
+Your coach has taught AI fluency to engineers and non-engineers alike since ChatGPT first came out in 2022. They use AI every day, keep up with each new model, and start from your work, whatever your role is.
 
 ## Who it's for
 
 ### You, one to one
 
-Regular sessions with Elliot, built on the questions, decisions and ideas in front of you. No technical background needed.
+One-hour online sessions with your coach, on work you already have to do. You bring a question, a decision or something you'd like to build. No technical background needed.
 
-Each session builds on the last, and every one leaves you a record.
+Afterwards, your coach writes up the session: what to try next, and the prompts to do it. Each session builds on the last.
 
 ### Executive teams
 
@@ -184,17 +190,17 @@ We teach the habits that keep a team current: picking up each new capability ear
 
 ### As a company benefit
 
-Coaching for your people, as a benefit you offer the whole company. Everyone learns from the work they already do.
+Your people share what works with AI in the Hearth, and your company sees how they're getting on. Private coaching stays private from the employer.
 
-## Every session leaves you a record.
+## Every session leaves you a write-up.
 
-The ideas, what to do next, and the prompts to do it. It's kept in the Hearth, and it's yours.
+Your coach writes up every session: the ideas, what to do next, and the prompts to do it with. Only you and your coach can see it, and it's yours to keep. Between sessions, your list keeps what you said you'd try, short cards bring back what you learned, and you can connect the AI assistant you already use.
 
-Read a sample record: https://hearth.chamainteligente.com/for-you#sample
+Read a sample write-up: https://hearth.chamainteligente.com/for-you#sample
 
-## For a whole company, there's the Hearth.
+## For a whole company, the Hearth becomes a shared memory.
 
-What your people work out with AI becomes playbooks the company keeps, and you see how everyone is getting on.
+Most of what people work out with AI stays in their own chats. The Hearth lets your people share what works, and shows you how they're getting on.
 
 Company AI policy, structure and enablement, from someone who led AI enablement at Campminder for two and a half years.
 
@@ -204,6 +210,8 @@ Company AI policy, structure and enablement, from someone who led AI enablement 
 
 Larkhaven is the made-up company in the Hearth's demo.
 
+About the Hearth for companies: https://hearth.chamainteligente.com/for-companies
+
 See the demo: https://demo.hearth.chamainteligente.com/demo
 
 ---
@@ -212,29 +220,28 @@ See the demo: https://demo.hearth.chamainteligente.com/demo
 
 # The Hearth for individuals
 
-Our private coaching clients book their sessions here, get a record of each one, and keep what it taught them between sessions.
+People book one-hour online sessions with their coach here, get a write-up of each one, and keep what it taught them between sessions.
 
 See the Hearth for individuals: https://hearth.chamainteligente.com/for-you
 
 - For: People coached one to one
 - Works with: The AI assistant you already use
 - Coaching clients: Since September 2026
-- Paying: An invoice after your sessions
 
 ## Where it started
 
-Elliot coaches people one to one on using AI in their work. He needed a way for clients to book time on his calendar, get the summary of each session back, and keep track of what they'd agreed to try before the next one. He also wanted them to be able to hand what they talked about to their own AI, so it could help them remember it and act on it.
+Our coach works one to one with people on using AI in their work, and needed a way for clients to book time, get the write-up of each session back, and keep track of what they'd agreed to try before the next one. They also wanted clients to be able to hand what they talked about to their own AI, so it could help them remember it and act on it.
 
-So we built the Hearth for that. Clients book a time that suits them, and after each session they get a record of it: what we covered, what they decided, and a list of things to try, with the prompts ready to copy. Their AI can connect to the Hearth and read it all. Later we added billing, so clients get an invoice by email and pay it by card without leaving the Hearth. Clients have thanked us for it more than once.
+So we built the Hearth for that. Clients pick a time from their coach's open hours, and after each session they get a write-up: what was covered, what they decided, and a list of things to try, with the prompts ready to copy. Between sessions, short cards bring back what they learned, and their AI assistant can connect to the Hearth and read it all. Clients buy sessions by card and they sit on their account. Some are invoiced after each session instead.
 
 ## How we built it
 
 We built the Hearth for our own coaching clients first. In December we rebuilt it alongside the version for companies, and today both run as one product. A person can have private coaching, a seat at their company, or both, on one account, and their company never sees their private sessions.
 
-The Hearth's page for individuals shows a sample record from a made-up client's session, so you can see what you'd get after yours.
+The Hearth's page for individuals shows a sample write-up from a made-up client's session, so you can see what you'd get after yours.
 
-Screenshot: Her sessions: the next one, a calendar to book the one after, and the record of each one before.
-Screenshot: The record of a session, written for her after the call.
+Screenshot: Sessions: the next one, and a calendar to book the one after.
+Screenshot: The write-up of a session, written after the call.
 Screenshot: The coach's side: who's coming up this week, who's ready to invoice, and notes clients left on their lists.
 
 ---
@@ -243,7 +250,7 @@ Screenshot: The coach's side: who's coming up this week, who's ready to invoice,
 
 # The Hearth for organizations
 
-It takes AI at work from singleplayer to multiplayer. What one person works out with their assistant becomes something everyone at the company can use.
+It takes AI at work from single-player to multiplayer. What one person works out with their assistant becomes something everyone at the company can use.
 
 See the Hearth for organizations: https://hearth.chamainteligente.com/for-companies
 
@@ -256,7 +263,7 @@ See the Hearth for organizations: https://hearth.chamainteligente.com/for-compan
 
 Companies have their own version of this problem. Leaders want to know how good their people are getting with AI, and they have no real way to measure it. The people running AI training don't know where each person is or what they should learn next, especially the people outside engineering.
 
-And nobody knows what everyone else is doing. Someone finds a good way to handle a task with AI, and it stays in their chat history. Maybe they mention it to the person next to them. Outside the tech department, using AI at work is a single player game.
+And nobody knows what everyone else is doing. Someone finds a good way to handle a task with AI, and it stays in their chat history. Maybe they mention it to the person next to them. Outside the tech department, using AI at work is a single-player game.
 
 ## What it does for a company
 
@@ -267,8 +274,8 @@ The Hearth for companies makes it multiplayer. It keeps whatever people choose t
 - With ten spare minutes, anyone can ask their assistant to teach them something a coworker does that they don't do yet.
 - Whoever leads AI training at the company (the Hearth calls them the AI fluency lead) sees how each person and team is doing and who has gone quiet. Click any number to see what's behind it.
 - People tell their assistant when they're stuck, and the lead sees which questions keep coming up. When several people are stuck on the same thing, the Hearth suggests a coaching session for just them, ready for the lead to approve.
-- The lead can also book a coaching session for one person or a whole team, and each session becomes part of the company's memory.
-- Managers see where each of their people stands, with a suggestion when someone needs a hand. Leaders get a monthly report.
+- The lead can also book a coaching session for one person or a whole team.
+- Managers see where each of their people stands, with a suggestion when someone needs a hand.
 - Anyone can ask in plain words for a change, like a new chart, and the Hearth makes it for their company or passes the request to us.
 
 ## How we built it
@@ -280,7 +287,7 @@ Before we opened it to companies, an automated test used every screen as each ki
 Screenshot: The company's memory: a coworker's playbook up front, and what other people just shared.
 Screenshot: The same memory as a map, with every playbook and story linked by what it's about.
 Screenshot: The leadership team as a fire, with each person as an ember around it.
-Screenshot: Sessions with the coach: who's coming to the next one, and how many sessions the company has left.
+Screenshot: Sessions with your coach: who's coming to the next one, and how many sessions the company has left.
 
 ---
 
@@ -823,31 +830,37 @@ If you choose a theme (light or dark) or low motion, your browser remembers that
 
 ## The Hearth, the members' room
 
-If you have an account in the Hearth (the members' room at hearth.chamainteligente.com), we keep what an account needs: your email address, your name and title, your role, your timezone, the link to your Google account if you sign in with Google, and a hash of your password if you set one. In a company's Hearth that also includes your team and your manager. While you are signed in on a device, the Hearth keeps when that sign-in started and was last used and the kind of device and browser, so you can see where you are signed in and end any session. It does not store your IP address. To slow down misuse, sign-in attempts are counted against a hashed form of the network address they came from; each count lasts at most an hour and is deleted within a day after that.
+If you have an account in the Hearth, at hearth.chamainteligente.com, this is a summary of what it keeps about you. The Hearth's privacy notice (https://hearth.chamainteligente.com/privacy) says all of it.
 
-Changes to your sign-ins, passwords, keys and connected apps, and to bookings, records, invoices and payments, and ticking off your list, are written to a log saying who made them, or that one of their apps did. Lines in that log from before 2026-12-01, when the Hearth was rebuilt, also note the kind of device and the country the connection came from.
+Your account holds your email address, your name and, if you give them, your title and timezone. In a company's Hearth it also holds your role, your team and your manager. If you sign in with Google, we get your name, your email address and your Google account's ID. If you set a password, we keep only a hash of it. For each device you're signed in on, we keep when the sign-in started and was last used, and the kind of device and browser. We do not store your IP address; sign-in attempts are counted against a hashed form of the network address they came from.
 
-If you work with Elliot, the room holds the record of that work: your sessions, your invoices and payments, the billing details you give for them (a legal name, address and tax ID; an EU VAT number is checked with the EU's VIES register), the transcripts of those sessions and what is derived from them (a summary, key points, decisions, follow-ups), the notes you leave, your follow-up list, and Elliot's own notes about your coaching. Transcripts come from Google Meet when a session is held there, or Elliot attaches them. A transcript is sent to Anthropic (the Claude API) to write its record, and Elliot's own AI assistant, a Claude model, can read and write records for him. You can read every record once Elliot publishes it to you, and ask for any of it, or its deletion, at any time.
+The Hearth keeps a log of changes to sign-ins, passwords, keys and connected apps, and to bookings, records, invoices, payments and your list, with who made each one. It also notes which part of the Hearth you opened, at most once every 30 minutes for each part, and when you copy a prompt, to show your progress and when you were last active.
 
-If your company gives you a seat in its Hearth, your coworkers see some of your progress there. Anyone in your company can open your team's page, which shows your fluency stage, how it changed this month and when you were last active. What you share to the company's memory is shown to everyone in the company under your name, with who used it. Everyone at a session with you sees your stage and what you answered after it. Your manager (and their managers), your company's AI fluency lead and its owner can open your Home as you see it: your score and stage and what they were measured from, what you shared, your list of things to try and questions, and your sessions and what you answered after them. The lead and the owner also see the whole company's scores and activity. Your score is a profile built from your activity in the Hearth, made to help you and your company see progress; no decision about you is made by it automatically.
+If you work with a coach on your own, the Hearth keeps your sessions and what you write before and after them, their transcripts, the write-ups made from them, your notes and your list, your coach's own notes about your coaching, and your invoices, payments and billing details. An EU VAT number is checked with the EU's VIES register. If you give sessions to someone, or someone sent you to us, it keeps the names and email addresses that takes. Transcripts come from Google Meet, or your coach adds them. A transcript is sent to an AI model from Anthropic to draft the write-up, and your coach checks every write-up before you see it. Your coach may also use AI assistants to read and write records.
 
-What you ask for in the Feedback chat is sent to Anthropic (the Claude API) with the conversation so far and your name, and in a company's Hearth also your title, team and role, your company's name and its focus, and what the reply needs from the company's Hearth, such as team names and the titles of entries with who wrote them. In a company's Hearth, your requests, in your words, are seen by your managers, the lead, the owner and Elliot. One that needs someone's approval waits for the lead or the owner, and one that would change the product goes to Elliot.
+If your company gives you a seat, anyone in your company can open your team's page, which shows your fluency stage, how it changed this month and when you were last active, and sees what you share to the company's memory under your name, with who used it. Everyone at a group session with you sees your stage and what you answered after it. Your manager (and their managers), your company's AI fluency lead and its owner can open your Home as you see it: your score and stage and what they were measured from, what you shared, your list and questions, and your sessions and answers. The lead and the owner also see the whole company's scores and activity. Your score is a profile worked out from how you use the Hearth, and no decision about you is made by it automatically.
 
-Elliot, as the coach, sees everything in every Hearth, including his own notes about you. He can also see the Hearth exactly as you see it. While he does, the room is read only, and the log notes when he starts and when he presses stop; it also ends on its own after two hours.
+Private coaching stays private. If you have both, nobody at your company can open your private sessions, write-ups, transcripts, notes, list, invoices or payments, or see what's in them.
 
-The legal basis for an individual client is the agreement with you (Article 6(1)(b)). For a seat your company gives you, it is our legitimate interest, and your company's, in providing the Hearth your company chose for its people (Article 6(1)(f)); you can object by writing to us. For the sign-in records and the log it is our legitimate interest in keeping the room secure (Article 6(1)(f)).
+What you write in the Feedback chat is sent to an AI model from Anthropic with the conversation so far, your name, title, team and role, your company's name and focus, and what the reply needs from your company's Hearth. Your requests, in your words, are seen by your managers, the lead, the owner and your coach. Before you share something to a company's memory, its words are sent to TypeSafe, without your name or your company's, to check for private details. That includes entries the check turns back and ones you decide not to share, which the Hearth itself does not keep.
 
-You can let your own software read your room: an API key you create, or an app you connect through the consent page, sees only what you grant it, acts in your name, and you can revoke it in the room. Nothing an app sends is treated as an instruction to anyone.
+Your coach can see everything in every Hearth they coach in, and can see the Hearth exactly as you see it. While they do, it is read only, the log notes when it starts and when it is stopped, and it ends by itself after two hours. You can let your own AI assistant or software use your Hearth, with a key you create or through the consent page. It sees only what you allow and acts in your name, and you can switch it off at any time.
 
-When you prepare an entry to share to a company's memory, its words are sent to TypeSafe, without your name or your company's, to check them for private details such as a customer's name or a password. That includes entries the check turns back and ones you decide not to share, which the Hearth itself does not keep.
+The legal basis for private coaching is our agreement with you (Article 6(1)(b)). For a seat your company gives you, it is our legitimate interest, and your company's, in providing the Hearth it chose for its people (Article 6(1)(f)), and you can object by writing to us. For the sign-in records and the log, it is our legitimate interest in keeping the Hearth secure (Article 6(1)(f)). Invoices are kept because the law requires it (Article 6(1)(c)).
 
-The Hearth runs with Vercel in Frankfurt, and its database is hosted by Neon in Frankfurt, both in the European Union. Resend delivers the room's email, and the Hearth keeps a copy of each email it sends. Stripe handles invoices and card payments. Google provides Calendar and Meet when Elliot has connected his account, in which case your session is an event on his calendar with you as a guest. Anthropic, Resend, Stripe and Google may process what they receive in the United States, under data processing terms that use the European Commission's standard contractual clauses.
+Vercel and Neon host the Hearth and its database in Frankfurt, in the European Union. Resend sends its email, Stripe handles invoices and card payments, Google provides sign-in with Google, and Calendar and Meet for coaching sessions, Anthropic provides the AI model, TypeSafe checks what is about to be shared, and your coach's AI assistants have their own providers. Anthropic, Google, Resend, Stripe, TypeSafe and Vercel may process information in the United States, under the EU-US Data Privacy Framework if the company is certified under it, or the European Commission's standard contractual clauses.
+
+We do not sell what's in the Hearth, use it for marketing, or use it to train AI models, and Anthropic's terms for this kind of use do not let it train its models on what we send.
+
+The Hearth keeps your coaching records for 3 years after your coaching ends, notes of which parts you opened for 13 months, and its record of the emails it sent for 24 months, then deletes them. Invoices are kept for as long as tax law requires.
+
+For anything about your information in the Hearth, write to support@hearth.chamainteligente.com with "Privacy request" in the subject.
 
 ## How long we keep it
 
 We delete saved conversations and details within 12 months. If we begin working together, information that becomes part of that relationship may be kept longer where the relationship or law requires it.
 
-The Hearth does not yet delete accounts on a schedule. Your account and what it holds, including the log of changes and the copies of emails sent to you, are kept while you are a member and afterwards until you ask us to delete them. If your company removes your seat, what you shared stays in its memory under your name until you or your company ask us to remove it. We delete within a month of a request, except invoices with the name, email and billing details on them, which Portuguese accounting and tax law requires us to keep for ten years. Copies held by others stay with them under their own terms: Stripe's invoice records, Resend's delivery logs and the event on Elliot's calendar. A sign-in on a device ends 30 days after you last use it there, and its record is deleted within a day after that.
+In the Hearth, your account and everything in it stay while you're a member. Once your private coaching has ended and you have no company seat, we keep your account for 3 years in case you come back, then delete it, or sooner if you ask. Notes of which parts of the Hearth you opened and when you copied a prompt are kept for 13 months. The record of each email the Hearth sends (who it went to, the subject and the date, not the message) is kept for 24 months. A sign-in on a device ends 30 days after you last use it there, and its record is deleted within a day after that. What you shared to a company's memory stays there under your name after your seat ends, until you or your company ask us to remove it. When you ask us to delete something, we do it within a month, except invoices with the name, email and billing details on them, which Portuguese accounting and tax law requires us to keep for ten years. Copies held by others stay with them under their own terms: Stripe's invoice records, Resend's delivery logs and the event on your coach's calendar.
 
 ## Your choices and rights
 
@@ -855,7 +868,7 @@ You can ask to access, correct, delete, restrict, or receive your information, a
 
 You can also complain to Portugal's Comissão Nacional de Proteção de Dados (Data Protection Authority).
 
-Effective 2026-12-01.
+Effective 2026-12-24.
 
 ---
 

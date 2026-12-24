@@ -56,7 +56,8 @@ The words are in `site/content/en/`, written in the brand language in the privat
 `test/site.test.js` checks every built page for these:
 
 - No em dash, no price, and no phone or WhatsApp link.
-- The only email address is `info@chamainteligente.com`. It appears in the footer's legal line, on `/privacy`, and in the chat only after even the plain form has failed.
+- The only email address is `info@chamainteligente.com`. It appears in the footer's legal line, on `/privacy`, and in the chat only after even the plain form has failed. `/privacy` also gives the Hearth's own address, `support@hearth.chamainteligente.com`, for requests about the Hearth.
+- `/coaching`, the Hearth's cases and the Hearth section of `/privacy` say "your coach" and "your AI", never a person's or a model's name.
 - These retired lines never come back: "Your process, your words, your rules", "Your business, your rules", "whenever you ask", "intelligent flame is", "shrink-wrapped", "almost any".
 - "Shama" and Rozalie are named only on `/about`.
 - LA Metal isn't named while `SITE.laMetalNamed` is `false`. Only Elliot flips it.

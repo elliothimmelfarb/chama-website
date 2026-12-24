@@ -75,10 +75,14 @@ const STYLE = raw(`<style>
 }
 </style>`);
 
+const hearthNotice = (n) => html`<p>${n.before}<a href="${n.href}">${n.link}</a>${n.after}</p>`;
+const mail = (c) => html`<p>${c.before}<a href="mailto:${c.email}">${c.email}</a>${c.after}</p>`;
+
 const section = (s, extra) => html`<section class="pv-sec" aria-labelledby="pv-${s.id}">
   <h2 id="pv-${s.id}">${s.h2}</h2>
   ${extra || ""}
   ${(s.paras || []).map((x) => html`<p>${x}</p>`)}
+  ${s.contact ? mail(s.contact) : ""}
 </section>`;
 
 export function render(p) {
@@ -97,11 +101,11 @@ export function render(p) {
       { id: "flow", ...f },
       html`<figure class="pv-figure" role="img" aria-label="${f.label}">${wide()}${tall()}<figcaption class="small">${f.note}</figcaption></figure>`,
     )}
-    ${section({ id: "hearth", ...t.hearth })}
+    ${section({ id: "hearth", ...t.hearth }, hearthNotice(t.hearth.notice))}
     ${section({ id: "keep", ...t.keep })}
     <section class="pv-sec" aria-labelledby="pv-rights">
       <h2 id="pv-rights">${t.rights.h2}</h2>
-      <p>${t.rights.before}<a href="mailto:${t.rights.email}">${t.rights.email}</a>${t.rights.after}</p>
+      ${mail(t.rights)}
       <p>${t.rights.complain}</p>
     </section>
     <p class="small pv-eff">${t.effective}</p>
@@ -125,7 +129,9 @@ export function text() {
     f.label,
     ...f.paras,
     `## ${t.hearth.h2}`,
+    `${t.hearth.notice.before}${t.hearth.notice.link} (${t.hearth.notice.href})${t.hearth.notice.after}`,
     ...t.hearth.paras,
+    t.hearth.contact.before + t.hearth.contact.email + t.hearth.contact.after,
     `## ${t.keep.h2}`,
     ...t.keep.paras,
     `## ${t.rights.h2}`,
