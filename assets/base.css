@@ -88,7 +88,7 @@ p { margin: 0; }
   opacity: 0;
   transition: opacity var(--dur-quick) var(--ease-out);
 }
-.top.top-strip::before { opacity: 0.99; }
+.top.top-strip::before { opacity: 0.998; }
 .lockup { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; white-space: nowrap; }
 .lockup .mark { width: 26px; height: 26px; flex: none; }
 .nav { display: none; }
@@ -307,7 +307,7 @@ h1 .half + .half { color: var(--fg-2); margin-top: 0.12em; }
 
 /* Without JavaScript (and on short screens, where nothing is pinned) the
    header can't watch the scroll, so it always has its strip. */
-html:not(.pin):not([data-motion]) .top::before { opacity: 1; }
+html:not(.pin):not([data-motion]) .top::before { opacity: 0.998; }
 .thanks { scroll-margin-top: 88px; }
 
 /* One "Talk to us" button per screen: the header's pill steps aside while

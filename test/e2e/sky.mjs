@@ -9,6 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webp": "image/webp", ".mp4": "video/mp4" };
 const PHONE = [390, 844];
+const SIDEWAYS = [610, 364];
 const WIDER = [[700, 900], [1440, 900]];
 const JOBS = 2;
 const [part, parts] = (process.argv[2] ?? "1/1").split("/").map(Number);
@@ -35,7 +36,7 @@ const unpaintedRows = (page, png) => page.evaluate(async (b64) => {
 
 const failures = [];
 let skyScreens = 0;
-const queue = [...PAGES.map((p) => [p, PHONE]), ...WIDER.map((size) => [PAGES.find((p) => p.id === "coaching"), size])].filter((_, i) => i % parts === part - 1);
+const queue = [...PAGES.flatMap((p) => [[p, PHONE], [p, SIDEWAYS]]), ...WIDER.map((size) => [PAGES.find((p) => p.id === "coaching"), size])].filter((_, i) => i % parts === part - 1);
 
 async function work() {
   for (let job; (job = queue.shift());) {
