@@ -31,13 +31,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          FROM="$(grep -oE '^\**From:\** *(ShopIntake|Two Drafts|Hearth|aimade\.games|View the Place) PM' <<< "$ISSUE_BODY" | head -n 1 || true)"
+          FROM="$(grep -oE '^\**From:\** *(ShopIntake|Two Drafts|Hearth|aimade\.games|View the Place|Website) PM' <<< "$ISSUE_BODY" | head -n 1 || true)"
           case "$FROM" in
             *"ShopIntake PM") KEY=SHOPINTAKE ;;
             *"Two Drafts PM") KEY=TWO_DRAFTS ;;
             *"Hearth PM") KEY=HEARTH ;;
             *"aimade.games PM") KEY=AIMADE_GAMES ;;
             *"View the Place PM") KEY=VIEW_THE_PLACE ;;
+            *"Website PM") KEY=WEBSITE ;;
             *)
               if [ "$IS_PM_ISSUE" = true ]; then
                 echo "::error::This pm issue has no line like 'From: ShopIntake PM', so nobody was woken."
