@@ -74,8 +74,8 @@ export const home = {
     ask: "Who will I be talking to?",
     h2: "Real people you can reach.",
     h2Mark: { under: "Real people" },
-    photoAlt: "Elliot and Annie, smiling, with their baby daughter, in Lisbon.",
-    caption: "Elliot and Annie.",
+    photoAlt: "Our family, smiling, in Lisbon: the two of us and our baby daughter.",
+    caption: "The family behind Chama.",
     cta: { text: "About us", href: "/about" },
   },
 

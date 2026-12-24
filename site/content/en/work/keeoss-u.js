@@ -1,6 +1,6 @@
 export default {
   slug: "keeoss-u",
-  lastmod: "2026-12-03",
+  lastmod: "2026-12-24",
   name: "keeoss-u",
   tags: ["Our own product", "Music"],
   card: "People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product.",
@@ -15,15 +15,15 @@ export default {
     {
       h2: "Where it came from",
       body: [
-        "Elliot had a Kaoss Pad from high school until a couple of years ago. It's a small box DJs use: you record loops on it, stack them, and play effects over the top. Recently a friend asked if they could get together and play with it, and it was gone.",
-        "So he built one on his computer, working the way he wanted it to. That took about a day. Halfway through he saw it could be more than a looper. It could be an instrument you play with your keyboard and mouse. He named it the keeoss, after the way a friend always said Kaoss.",
+        "One of us had a Kaoss Pad from high school until a couple of years ago. It's a small box DJs use: you record loops on it, stack them, and play effects over the top. Recently a friend asked if they could get together and play with it, and it was gone.",
+        "So we built one on a computer, working the way we wanted it to. That took about a day. Halfway through we saw it could be more than a looper. It could be an instrument you play with your keyboard and mouse. We named it the keeoss, after the way a friend always said Kaoss.",
       ],
     },
     {
       h2: "Why we made it",
       body: [
-        "Making music with AI is easy now, and a lot of people are doing it. Elliot likes some AI music. But plenty of people feel there's too much of it and not enough music made by people, and making music yourself hasn't got any easier in years.",
-        "Elliot thinks that when AI causes a problem, the antidote is usually in the poison. So we used AI to make it easier for people to play music themselves.",
+        "Making music with AI is easy now, and a lot of people are doing it. We like some AI music. But plenty of people feel there's too much of it and not enough music made by people, and making music yourself hasn't got any easier in years.",
+        "We think that when AI causes a problem, the antidote is usually in the poison. So we used AI to make it easier for people to play music themselves.",
       ],
     },
     {
@@ -44,8 +44,8 @@ export default {
     {
       h2: "How we built it",
       body: [
-        "Elliot plays by feel and doesn't use studio words, and neither do most people who'll open it. So every word on screen is one a first-time player already knows, and no key changes what it does depending on a mode.",
-        "He played each version on his own laptop and said what he heard. Claude built the changes and checks the sound and timing in a real browser.",
+        "We play by feel and don't use studio words, and neither do most people who'll open it. So every word on screen is one a first-time player already knows, and no key changes what it does depending on a mode.",
+        "We played each version on our own laptop and said what we heard. Claude built the changes and checks the sound and timing in a real browser.",
       ],
     },
   ],

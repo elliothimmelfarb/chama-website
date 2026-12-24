@@ -229,6 +229,7 @@ await check("every source says where its numbers come from and when", async () =
   const sources = await page.locator("[data-source]").allInnerTexts();
   assert.ok(sources.length >= 6, `only ${sources.length} sources`);
   for (const s of sources) assert.match(s, /as of/i, s);
+  assert.doesNotMatch(await page.locator("body").innerText(), /elliot|himmelfarb/i);
   await ctx.close();
 });
 

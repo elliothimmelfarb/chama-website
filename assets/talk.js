@@ -211,7 +211,7 @@
 
   // What an answer from /api/intake means for the fallback form.
   function intakeOutcome(status, data) {
-    // 502: saved, so Elliot will see it; only the email to him failed.
+    // 502: saved, so we will see it; only the email to us failed.
     if ((status >= 200 && status < 300) || status === 502) return { state: "thanks" };
     if (status === 400) return { state: "form", error: data && typeof data.error === "string" ? data.error : STRINGS.generic };
     return { state: "lastResort" };

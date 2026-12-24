@@ -107,7 +107,7 @@ function jsonLd(page, title, description) {
     email: c.footer.email,
     address: { "@type": "PostalAddress", addressLocality: "Lisbon", addressCountry: "PT" },
     areaServed: "Worldwide",
-    founder: { "@type": "Person", name: "Elliot Himmelfarb" },
+    ...(page.id === "about" && { founder: { "@type": "Person", name: "Elliot Himmelfarb" } }),
   };
   return {
     "@context": "https://schema.org",

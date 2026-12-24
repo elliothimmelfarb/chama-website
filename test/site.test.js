@@ -281,3 +281,18 @@ test("the live stats page is one click away: from every page's header, phone men
   const elliot = html.about.match(/<section class="world ab-elliot[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.match(elliot, /<a [^>]*href="\/stats"/, "About's Elliot section has no link to /stats");
 });
+
+const NAMES_ELLIOT = ["about", "work-shopintake", "work-metal-stamping-shop", "work-view-the-place"];
+
+test("the site speaks as Chama: Elliot is named only on About and the cases whose PMs keep him", () => {
+  const shared = (doc) => doc.replace(/<main\b[\s\S]*<\/main>/, "");
+  for (const p of PAGES) {
+    const doc = file(p.file);
+    if (!NAMES_ELLIOT.includes(p.id)) assert.doesNotMatch(doc, /elliot|himmelfarb/i, `${p.path} names Elliot`);
+    else if (p.id !== "about") assert.doesNotMatch(shared(doc), /elliot|himmelfarb/i, `${p.path} names Elliot in a shared part`);
+  }
+});
+
+test("About is the page that tells machines who founded Chama", () => {
+  assert.match(html.about, /"founder":\{"@type":"Person","name":"Elliot Himmelfarb"\}/);
+});

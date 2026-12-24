@@ -107,8 +107,7 @@ const STYLE = `
 }
 .home-doors { margin-top: var(--s5); padding-bottom: var(--s7); }
 .home-also { margin-top: var(--s4); }
-/* ---- after the first view: the questions people ask (Elliot's pick,
-   2026-11-19). One paper ground, nothing pinned, no diagrams. Each section
+/* ---- after the first view: the questions people ask (2026-11-19). One paper ground, nothing pinned, no diagrams. Each section
    is a question and its answer: the question in ember at the left, the
    answer large beside it, a hairline above each pair. */
 .home-q { display: grid; gap: var(--s4) 24px; padding-block: clamp(4.5rem, 12svh, 9rem) 0; }

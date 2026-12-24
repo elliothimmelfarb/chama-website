@@ -158,6 +158,7 @@ export function render(p) {
     calendar: t.calendar,
     gauge: t.gauge,
     allTime: t.allTime,
+    sources: t.sources,
     asOf: t.asOf,
     updated: t.updated,
   };

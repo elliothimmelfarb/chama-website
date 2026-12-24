@@ -163,7 +163,7 @@ test("details reach the agent only as the visitor's own message, and are passed 
   const { chat, chatCalls } = harness([
     reply("We can help with that."),
     reply(PREVIEW),
-    reply("Sent. Elliot will be in touch.", [{ type: "tool", name: "send_note_to_elliot", ok: true }]),
+    reply("Sent. We'll be in touch.", [{ type: "tool", name: "send_note_to_elliot", ok: true }]),
   ]);
   await chat.send("I need an app for my bakery");
   assert.equal(chat.state.confirming, false);

@@ -682,9 +682,9 @@
 
   function sources() {
     $("[data-sources]").replaceChildren(
-      ...Object.values(S.sources).map((s) => {
+      ...Object.entries(S.sources).map(([key, s]) => {
         const li = el("li", { "data-source": "" });
-        li.append(el("span", {}, s.what), el("time", s.asOf ? { datetime: s.asOf } : {}, s.asOf ? `${W.asOf} ${stamp(s.asOf)}` : ""));
+        li.append(el("span", {}, W.sources[key] ?? s.what), el("time", s.asOf ? { datetime: s.asOf } : {}, s.asOf ? `${W.asOf} ${stamp(s.asOf)}` : ""));
         return li;
       }),
     );

@@ -42,13 +42,13 @@ export const MESSAGES = {
   failed: "Something went wrong on our side. Please try again.",
   notSaved: "The details could not be saved, so nothing was sent.",
   savedNotEmailed:
-    "The details were saved, so Elliot will see them, but the email telling him did not go out.",
-  sent: "The details were sent. Elliot will get in touch.",
+    "The details were saved, so we will see them, but the email telling us did not go out.",
+  sent: "The details were sent. We will get in touch.",
   notShown:
     "Not sent. Show the visitor exactly what will be sent (their name, how to reach them, what they need), ask them to confirm, and send only after they say yes.",
   notGiven:
     "Not sent. Every name, email address and number must be one the visitor typed in this conversation. Use only what they gave you.",
-  alreadySent: "Not sent again. This visitor's details already went to Elliot in this reply."
+  alreadySent: "Not sent again. This visitor's details already went to us in this reply."
 };
 
 function clean(value) {

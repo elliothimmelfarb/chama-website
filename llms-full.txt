@@ -72,7 +72,7 @@ Who will I be talking to?
 
 ## Real people you can reach.
 
-Elliot and Annie.
+The family behind Chama.
 
 ---
 
@@ -134,7 +134,7 @@ Tell us. It gets built. You use it. What's next.
 
 ### What if something happens to you?
 
-You own the code and the data, so you're never locked in. And Elliot always names a backup: someone who runs a business like ours and can take over if anything happens to him.
+You own the code and the data, so you're never locked in. And we always name a backup: someone who runs a business like ours and can take over if anything happens to us.
 
 ### How much of my time does it take?
 
@@ -146,7 +146,7 @@ Yes. It connects to the tools you want to keep, like QuickBooks, and replaces th
 
 ### Who checks the AI's work?
 
-We do. Every change is tested before it goes live, and anything that touches money waits for Elliot.
+We do. Every change is tested before it goes live, and anything that touches money waits for one of us.
 
 Tell us what gets in your way.
 
@@ -575,15 +575,15 @@ Try it at keeoss.com: https://keeoss.com
 
 ## Where it came from
 
-Elliot had a Kaoss Pad from high school until a couple of years ago. It's a small box DJs use: you record loops on it, stack them, and play effects over the top. Recently a friend asked if they could get together and play with it, and it was gone.
+One of us had a Kaoss Pad from high school until a couple of years ago. It's a small box DJs use: you record loops on it, stack them, and play effects over the top. Recently a friend asked if they could get together and play with it, and it was gone.
 
-So he built one on his computer, working the way he wanted it to. That took about a day. Halfway through he saw it could be more than a looper. It could be an instrument you play with your keyboard and mouse. He named it the keeoss, after the way a friend always said Kaoss.
+So we built one on a computer, working the way we wanted it to. That took about a day. Halfway through we saw it could be more than a looper. It could be an instrument you play with your keyboard and mouse. We named it the keeoss, after the way a friend always said Kaoss.
 
 ## Why we made it
 
-Making music with AI is easy now, and a lot of people are doing it. Elliot likes some AI music. But plenty of people feel there's too much of it and not enough music made by people, and making music yourself hasn't got any easier in years.
+Making music with AI is easy now, and a lot of people are doing it. We like some AI music. But plenty of people feel there's too much of it and not enough music made by people, and making music yourself hasn't got any easier in years.
 
-Elliot thinks that when AI causes a problem, the antidote is usually in the poison. So we used AI to make it easier for people to play music themselves.
+We think that when AI causes a problem, the antidote is usually in the poison. So we used AI to make it easier for people to play music themselves.
 
 ## What it does
 
@@ -599,9 +599,9 @@ The instrument sits inside keeoss-u, where people keep what they play and listen
 
 ## How we built it
 
-Elliot plays by feel and doesn't use studio words, and neither do most people who'll open it. So every word on screen is one a first-time player already knows, and no key changes what it does depending on a mode.
+We play by feel and don't use studio words, and neither do most people who'll open it. So every word on screen is one a first-time player already knows, and no key changes what it does depending on a mode.
 
-He played each version on his own laptop and said what he heard. Claude built the changes and checks the sound and timing in a real browser.
+We played each version on our own laptop and said what we heard. Claude built the changes and checks the sound and timing in a real browser.
 
 ---
 
@@ -702,9 +702,9 @@ Open the reconstruction: https://battle-of-mogadishu.vercel.app
 - Scale: Full size, on the real clock
 - Runs on: Computer and phone
 
-## Why Elliot wanted it
+## Why we made it
 
-This is a personal project of Elliot's. He had just read Mark Bowden's Black Hawk Down, and then he watched the film. The film made choices for the screen, and after the book some of it didn't look right to him. He wanted to see what actually happened, where, and in what order.
+This is a personal project for one of us, who had just read Mark Bowden's Black Hawk Down and then watched the film. The film made choices for the screen, and after the book some of it didn't look right. We wanted to see what actually happened, where, and in what order.
 
 It was also an experiment. Could Claude, the AI we build with, build an accurate 3D reconstruction of a historical event that you can watch from any angle?
 
@@ -728,11 +728,11 @@ It draws on 218 sources, mostly newspaper reporting and government reports, alon
 
 ## How we built it
 
-Elliot asked for it in one spoken paragraph. Claude worked on it for about ten days, in many sessions that each took one part, like the history or the city.
+We asked for it in one spoken paragraph. Claude worked on it for about ten days, in many sessions that each took one part, like the history or the city.
 
-Claude spent much of that time checking its own work. A separate copy of Claude, one that hadn't built anything, reviewed the history and the tone, and compared the city with 20 photographs of the real place. Those checks, and the work to make it run fairly smoothly on a phone, took a lot of computing time on Elliot's own machine.
+Claude spent much of that time checking its own work. A separate copy of Claude, one that hadn't built anything, reviewed the history and the tone, and compared the city with 20 photographs of the real place. Those checks, and the work to make it run fairly smoothly on a phone, took a lot of computing time on our own machine.
 
-It isn't finished. How the fighting and people's movement are shown still needs work, and Elliot will keep coming back to it.
+It isn't finished. How the fighting and people's movement are shown still needs work, and we'll keep coming back to it.
 
 ---
 
@@ -808,7 +808,7 @@ Rua Cascais 33, bloco E, 3.º D
 
 ## Talking to us
 
-The chat on this site (Talk to us) is an AI, a Claude model. Conversations with it are saved: what you write and its replies. We save them so Elliot can read where the agent does well or badly and make it better. A second model, with no tools, reads recent conversations to catch misuse.
+The chat on this site (Talk to us) is an AI, a Claude model. Conversations with it are saved: what you write and its replies. We save them so we can read where the agent does well or badly and make it better. A second model, with no tools, reads recent conversations to catch misuse.
 
 A conversation is not linked to your name or an account (there are none); it contains only what you choose to type. Please do not share sensitive personal information in the chat. The legal basis for this processing is our legitimate interest in operating and improving the agent, under Article 6(1)(f) of the General Data Protection Regulation.
 
@@ -816,7 +816,7 @@ A conversation is not linked to your name or an account (there are none); it con
 
 If you ask to be contacted, the agent shows you exactly what it will pass on: your name, a way to reach you (an email address, or a WhatsApp or phone number), and what you would like to be able to do. Nothing is sent until you confirm. If the chat is unreachable, a plain form takes the same details.
 
-Confirmed details are stored privately and emailed to us for Elliot to review. The legal basis is taking steps at your request before a possible agreement, under Article 6(1)(b).
+Confirmed details are stored privately and emailed to us to review. The legal basis is taking steps at your request before a possible agreement, under Article 6(1)(b).
 
 ## Where it goes
 

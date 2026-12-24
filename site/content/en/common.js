@@ -20,7 +20,7 @@ export const common = {
     "how-we-work": "Tell us what you need. It gets built.",
     coaching: "AI fluency coaching and training",
     about: "The family behind Chama",
-    stats: "What Elliot ships with agents, every hour",
+    stats: "What we ship with agents, every hour",
   },
   // Header and footer labels, where they differ from the page's nav name.
   navLabels: {

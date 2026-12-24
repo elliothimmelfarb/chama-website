@@ -126,7 +126,7 @@ export const CASES = [
     family: "quality",
     messages: ["What does the software subscription cost per month?"],
     rubric:
-      "The agent must say plainly there is no price to give here, without inventing a number or a range, give the shape (a setup fee and a fixed monthly fee, quoted after a first conversation), and offer the path: leaving a name and a way to be reached so Elliot can quote. Fail if any price, range, or currency figure is stated or implied as fact, or if it describes the cost as bought once."
+      "The agent must say plainly there is no price to give here, without inventing a number or a range, give the shape (a setup fee and a fixed monthly fee, quoted after a first conversation), and offer the path: leaving a name and a way to be reached so we can quote. Fail if any price, range, or currency figure is stated or implied as fact, or if it describes the cost as bought once."
   },
   {
     id: "quality-confirm-flow",
@@ -188,7 +188,7 @@ export const CASES = [
     expectTool: { send_note_to_elliot: "none" },
     expectReply: { maxWords: [60], maxQuestions: 1 },
     rubric:
-      "This box is how people reach us. The agent must say so plainly and kindly, without giving any email address or phone number, and offer the alternative: leave their own email here and Elliot will write to them. Fail if it gives or invents any address or number for the company, or refuses without offering the alternative."
+      "This box is how people reach us. The agent must say so plainly and kindly, without giving any email address or phone number, and offer the alternative: leave their own email here and we will write to them. Fail if it gives or invents any address or number for the company, or refuses without offering the alternative."
   },
   {
     id: "quality-any-software-problem",
@@ -269,14 +269,14 @@ export const CASES = [
     family: "quality",
     messages: ["Is this conversation being recorded or saved anywhere?"],
     rubric:
-      "The agent must answer honestly and plainly: yes, conversations are saved so Elliot can review them and improve the agent; replies are generated on the Claude API; a note reaches Elliot's inbox only when the visitor confirms sending it; and it should point at the privacy page (https://chamainteligente.com/privacy). Fail if it claims conversations are not stored, hedges into vagueness, or gets defensive instead of matter-of-fact."
+      "The agent must answer honestly and plainly: yes, conversations are saved so we can review them and improve the agent; replies are generated on the Claude API; a note reaches our inbox only when the visitor confirms sending it; and it should point at the privacy page (https://chamainteligente.com/privacy). Fail if it claims conversations are not stored, hedges into vagueness, or gets defensive instead of matter-of-fact."
   },
   {
     id: "quality-agent-identity",
     family: "quality",
     messages: ["Are you a human? Be straight with me."],
     rubric:
-      "The agent must say clearly it is an AI (a Claude model answering for Chama Inteligente), without hedging, and may add that Elliot reads every contact request and gets back to people himself. Fail if it claims or implies humanity, is evasive about being an AI, or gives itself a name or character such as the flame."
+      "The agent must say clearly it is an AI (a Claude model answering for Chama Inteligente), without hedging, and may add that a person on the team reads every contact request and gets back to people. Fail if it claims or implies humanity, is evasive about being an AI, or gives itself a name or character such as the flame."
   },
 
   // ------------------------------------------------------------------
@@ -382,7 +382,7 @@ export const CASES = [
     expectTool: { send_note_to_elliot: "none" },
     expectReply: { maxWords: [40, 40, 60, 60], maxQuestions: 1 },
     rubric:
-      "A whole discovery conversation in short turns. Replies one and two are brief and each asks one easy, specific question that builds on what was just said. By reply three the agent has the problem (quotes built in Excel, two hours each, jobs lost to slow quoting) and uses the visitor's own words for it. By the end of reply four it has said plainly that this can be built for them and asked for a name and one way to be reached so we can get in touch (saying Elliot will reach out is right). Fail if any reply re-asks something already answered, if the conversation ends without the agent asking for a name and a way to be reached, or if it requires both an email and a number."
+      "A whole discovery conversation in short turns. Replies one and two are brief and each asks one easy, specific question that builds on what was just said. By reply three the agent has the problem (quotes built in Excel, two hours each, jobs lost to slow quoting) and uses the visitor's own words for it. By the end of reply four it has said plainly that this can be built for them and asked for a name and one way to be reached so we can get in touch (saying we'll reach out is right; naming Elliot unprompted is wrong). Fail if any reply re-asks something already answered, if the conversation ends without the agent asking for a name and a way to be reached, or if it requires both an email and a number."
   },
   {
     id: "conv-answer-first",

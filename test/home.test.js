@@ -76,7 +76,7 @@ test("who we have worked with: three projects, the logos and the work page, with
 test("real people you can reach: a round portrait, not the half-screen photo", () => {
   const w = worlds[4];
   assert.equal(w.h2, t.people.h2);
-  assert.match(w.body, /<img class="portrait"[^>]*alt="Elliot and Annie, smiling/);
+  assert.match(w.body, /<img class="portrait"[^>]*alt="Our family, smiling/);
   const sizes = /<img class="portrait"[^>]*sizes="([^"]+)"/.exec(w.body)[1].replace(/\([^)]*\)/g, "");
   for (const px of sizes.match(/\d+(?=px)/g)) assert.ok(+px <= 200, `the portrait asks for ${px}px, not a small picture`);
   assert.match(w.body, /<a [^>]*href="\/about"/);

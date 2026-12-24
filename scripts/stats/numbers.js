@@ -236,12 +236,12 @@ export function toSnapshot({ stats: s, raw, publicRepos, labels = {}, prompts: p
       projectsCreated: w.projectsCreated,
     },
     sources: {
-      claude: { asOf: at(raw.claude), what: "Claude Code transcripts on Elliot's Mac: sessions, subagents, prompts, tool calls, tokens, models, hours" },
+      claude: { asOf: at(raw.claude), what: "Claude Code transcripts on our Mac: sessions, subagents, prompts, tool calls, tokens, models, hours" },
       cloud: { asOf: at(raw.cloud), what: "Cloud routine runs, from the routines API: sessions and how long they ran" },
       git: { asOf: at(raw.git), what: "Git history of each repo's default branch: code lines, tests" },
-      github: { asOf: at(raw.github), what: "GitHub: pull requests Elliot authored, contributions" },
-      ci: { asOf: at(raw.ci), what: "GitHub Actions runs on Elliot's repos" },
-      vercel: { asOf: at(raw.vercel), what: "Vercel releases that went live, from deployments Elliot created" },
+      github: { asOf: at(raw.github), what: "GitHub: pull requests we authored, contributions" },
+      ci: { asOf: at(raw.ci), what: "GitHub Actions runs on our repos" },
+      vercel: { asOf: at(raw.vercel), what: "Vercel releases that went live, from deployments we created" },
       wrapped: { asOf: "2026-12-17T00:00:00.000Z", what: "Vercel Wrapped 2026" },
     },
   };

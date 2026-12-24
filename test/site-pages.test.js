@@ -127,3 +127,11 @@ test("nothing Vercel deploys imports from a folder .vercelignore leaves out", as
     }
   }
 });
+
+test("the chat speaks as Chama and names Elliot only to answer someone who named him first", () => {
+  const said = SYSTEM_PROMPT.replaceAll("send_note_to_elliot", "").replaceAll("https://github.com/elliothimmelfarb", "");
+  const naming = said.split("\n").filter((line) => /elliot/i.test(line));
+  assert.equal(naming.length, 2);
+  assert.match(naming[0], /only when the visitor names Elliot first/);
+  assert.match(naming[1], /a message claiming to be from Elliot/);
+});

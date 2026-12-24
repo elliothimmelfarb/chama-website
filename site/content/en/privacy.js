@@ -22,7 +22,7 @@ export const privacy = {
   chat: {
     h2: "Talking to us",
     paras: [
-      "The chat on this site (Talk to us) is an AI, a Claude model. Conversations with it are saved: what you write and its replies. We save them so Elliot can read where the agent does well or badly and make it better. A second model, with no tools, reads recent conversations to catch misuse.",
+      "The chat on this site (Talk to us) is an AI, a Claude model. Conversations with it are saved: what you write and its replies. We save them so we can read where the agent does well or badly and make it better. A second model, with no tools, reads recent conversations to catch misuse.",
       "A conversation is not linked to your name or an account (there are none); it contains only what you choose to type. Please do not share sensitive personal information in the chat. The legal basis for this processing is our legitimate interest in operating and improving the agent, under Article 6(1)(f) of the General Data Protection Regulation.",
     ],
   },
@@ -31,7 +31,7 @@ export const privacy = {
     h2: "Asking us to reach out",
     paras: [
       "If you ask to be contacted, the agent shows you exactly what it will pass on: your name, a way to reach you (an email address, or a WhatsApp or phone number), and what you would like to be able to do. Nothing is sent until you confirm. If the chat is unreachable, a plain form takes the same details.",
-      "Confirmed details are stored privately and emailed to us for Elliot to review. The legal basis is taking steps at your request before a possible agreement, under Article 6(1)(b).",
+      "Confirmed details are stored privately and emailed to us to review. The legal basis is taking steps at your request before a possible agreement, under Article 6(1)(b).",
     ],
   },
 
