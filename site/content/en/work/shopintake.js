@@ -1,6 +1,7 @@
 export default {
   slug: "shopintake",
-  lastmod: "2026-12-03",
+  lastmod: "2026-12-24",
+  ogDate: "2026-12-24",
   name: "ShopIntake",
   tags: ["Our own product", "Manufacturing"],
   card: "Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It's our own product.",
@@ -38,7 +39,7 @@ export default {
         "It notices when a PO isn't a new order at all, but a change to an earlier one, a cancellation or a request for a quote.",
         "It tells you whether each order is ready to build, needs a look first, or should be held, and why.",
         "It makes a traveler for every line, laid out so it reads easily on the shop floor.",
-        "It plans your runs across all your open orders. If four POs ask for the same part, it puts them in one run, so you set up the machine once and save time and scrap.",
+        "[PLACEHOLDER: the run plan across open orders. Lines for the same part due within 30 days of each other run as one job, so there are fewer setups. About 30 words.]",
         "It hands you the order as a file in the import format your ERP already accepts, or as a spreadsheet for Excel. If your system can't import files, it lists each field in the order your entry screen asks for it, with a copy button beside each one.",
       ],
     },

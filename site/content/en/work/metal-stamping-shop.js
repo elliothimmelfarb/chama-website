@@ -1,6 +1,7 @@
 export default {
   slug: "metal-stamping-shop",
-  lastmod: "2026-12-03",
+  lastmod: "2026-12-24",
+  ogDate: "2026-12-24",
   name: "A metal stamping shop in Toronto",
   tags: ["Software for one business", "Manufacturing"],
   card: "An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets.",

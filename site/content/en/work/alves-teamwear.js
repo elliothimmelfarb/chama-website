@@ -1,6 +1,7 @@
 export default {
   slug: "alves-teamwear",
   lastmod: "2026-12-03",
+  ogDate: "2026-12-08",
   name: "Alves Teamwear",
   tags: ["Prototype", "Ordering app", "Sportswear"],
   card: "Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place.",

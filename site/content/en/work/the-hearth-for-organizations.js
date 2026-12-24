@@ -1,6 +1,7 @@
 export default {
   slug: "the-hearth-for-organizations",
   lastmod: "2026-12-05",
+  ogDate: "2026-12-08",
   name: "The Hearth for organizations",
   tags: ["Our own product", "AI training"],
   card: "What one person works out with AI becomes a playbook the whole company can use, and whoever leads AI training sees how everyone is doing. It's our own product.",
