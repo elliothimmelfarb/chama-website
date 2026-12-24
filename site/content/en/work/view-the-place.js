@@ -1,16 +1,17 @@
 export default {
   slug: "view-the-place",
-  lastmod: "2026-12-03",
+  lastmod: "2026-12-24",
+  ogDate: "2026-12-24",
   name: "View the Place",
   tags: ["Our own product", "Real estate"],
-  card: "You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product.",
-  lead: "We find homes listed for sale, turn the floor plan and photos into a 3D model, and send it to the agent selling the home. Anyone can walk through it on a phone.",
+  card: "[PLACEHOLDER: walk through a home for sale or for rent in 3D, on a phone, before visiting. Our own product.]",
+  lead: "[PLACEHOLDER: homes for sale and for rent. An owner or agent asks for one, or we offer it. Built from the floor plan and photos. Opens on any phone.]",
   link: { href: "https://viewtheplace.com/p/demo-loft", label: "Walk through the example" },
   facts: [
     { k: "Started as", v: "A friend's idea" },
     { k: "Built from", v: "The listing's floor plan and photos" },
     { k: "Free for", v: "9 days" },
-    { k: "Paid", v: "By the day, through Stripe" },
+    { k: "Paid", v: "[PLACEHOLDER: by the day, prices to come]" },
   ],
   sections: [
     {
@@ -29,8 +30,8 @@ export default {
       ],
       list: [
         "For 2 days it's public, so the agent can share it with anyone.",
-        "For the next 7 days, only the person we sent it to can open it.",
-        "Then it's locked. To keep it up, they pay by the day for as long as the home is on the market.",
+        "[PLACEHOLDER: the next 7 days, still free. Sign in to keep it; only that account opens it.]",
+        "[PLACEHOLDER: after that, public by the day while the home is on the market. Prices are coming soon.]",
         "While it's up, the agent sees how many people walked through, how long they stayed and which rooms they looked at, but not who they were.",
       ],
     },

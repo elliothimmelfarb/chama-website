@@ -97,7 +97,7 @@ The tools a team runs on, shaped around how it already works.
 - aimade.games: An arcade of browser games that are free to play. Your AI agent can build a game here and keep changing it. (https://chamainteligente.com/work/aimade-games)
 - ShopIntake: Customers email purchase orders, and someone types each one into the ERP. ShopIntake reads them and gets each order ready, so nobody types from the PDF. It's our own product. (https://chamainteligente.com/work/shopintake)
 - A metal stamping shop in Toronto: An 88-person shop runs on software we built for it. It replaced their old system, a second app and four spreadsheets. (https://chamainteligente.com/work/metal-stamping-shop)
-- View the Place: You can walk through a home for sale in 3D, on your phone, before you go and see it. It's our own product. (https://chamainteligente.com/work/view-the-place)
+- View the Place: [PLACEHOLDER: walk through a home for sale or for rent in 3D, on a phone, before visiting. Our own product.] (https://chamainteligente.com/work/view-the-place)
 - keeoss-u: People play music on a laptop keyboard, loop it, and keep their jams under their name. It runs in the browser, and it's our own product. (https://chamainteligente.com/work/keeoss-u)
 - VSF Lead Automation Command Center: Alves Limited Group helps students get into universities abroad. When someone fills in the form on their website, a bot messages them on WhatsApp, asks what the team would ask, and books a call. (https://chamainteligente.com/work/vsf-lead-automation)
 - Alves Teamwear: Sports teams design their own kit and order it in the app. Behind it, the operators and the supplier keep track of every order in one place. (https://chamainteligente.com/work/alves-teamwear)
@@ -518,14 +518,14 @@ Finished pieces reported in the app each week: Finished pieces the floor reporte
 
 # View the Place
 
-We find homes listed for sale, turn the floor plan and photos into a 3D model, and send it to the agent selling the home. Anyone can walk through it on a phone.
+[PLACEHOLDER: homes for sale and for rent. An owner or agent asks for one, or we offer it. Built from the floor plan and photos. Opens on any phone.]
 
 Walk through the example: https://viewtheplace.com/p/demo-loft
 
 - Started as: A friend's idea
 - Built from: The listing's floor plan and photos
 - Free for: 9 days
-- Paid: By the day, through Stripe
+- Paid: [PLACEHOLDER: by the day, prices to come]
 
 ## Where it came from
 
@@ -542,8 +542,8 @@ One screen shows every model with the listing it came from and the home's addres
 The link opens on a phone with nothing to install. After we send it:
 
 - For 2 days it's public, so the agent can share it with anyone.
-- For the next 7 days, only the person we sent it to can open it.
-- Then it's locked. To keep it up, they pay by the day for as long as the home is on the market.
+- [PLACEHOLDER: the next 7 days, still free. Sign in to keep it; only that account opens it.]
+- [PLACEHOLDER: after that, public by the day while the home is on the market. Prices are coming soon.]
 - While it's up, the agent sees how many people walked through, how long they stayed and which rooms they looked at, but not who they were.
 
 ## How we built it

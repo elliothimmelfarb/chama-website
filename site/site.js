@@ -31,7 +31,7 @@ const CASE_PAGES = CASES.map((c) => ({ id: `work-${c.slug}`, module: "case", cas
 
 export const PAGES = [
   { id: "home", path: "/", file: "index.html", nav: null, inRouter: true, priority: "1.0", lastmod: "2026-12-05" },
-  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.8", lastmod: "2026-12-08" },
+  { id: "work", path: "/work", file: "work.html", nav: "Work", inRouter: true, priority: "0.8", lastmod: "2026-12-24" },
   { id: "how-we-work", path: "/how-we-work", file: "how-we-work.html", nav: "How we work", inRouter: true, priority: "0.9", lastmod: "2026-12-08" },
   { id: "coaching", path: "/coaching", file: "coaching.html", nav: "Coaching", inRouter: true, priority: "0.8", lastmod: "2026-12-08", ogImage: "/og-coaching-2026-12-05b.png" },
   ...CASE_PAGES,
