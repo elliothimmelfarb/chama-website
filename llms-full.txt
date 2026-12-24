@@ -852,7 +852,7 @@ Vercel and Neon host the Hearth and its database in Frankfurt, in the European U
 
 We do not sell what's in the Hearth, use it for marketing, or use it to train AI models, and Anthropic's terms for this kind of use do not let it train its models on what we send.
 
-The Hearth keeps your coaching records for 3 years after your coaching ends, notes of which parts you opened for 13 months, and its record of the emails it sent for 24 months, then deletes them. Invoices are kept for as long as tax law requires.
+Once your private coaching has ended and you have no company seat, the Hearth keeps your account for 3 years in case you come back, then deletes it, or sooner if you ask. Notes of which parts you opened are kept for 13 months, and the record of the emails it sent for 24 months. Invoices are kept for as long as Portuguese tax law requires.
 
 For anything about your information in the Hearth, write to support@hearth.chamainteligente.com with "Privacy request" in the subject.
 
