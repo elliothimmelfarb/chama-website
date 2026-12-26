@@ -16,3 +16,6 @@ scripts/
 
 # The page sources. npm run pages writes the pages from them.
 site/
+
+# Instructions for the agents that work on this repo.
+.claude/

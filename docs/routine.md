@@ -62,3 +62,4 @@ An issue, a comment, a commit, a pull request or a picture here is public the mo
 - `gh pr` commands fail here, because cloud sessions block the GraphQL they use. Merge with `gh api -X PUT repos/elliothimmelfarb/chama-website/pulls/<pr>/merge -f merge_method=merge`.
 - `VERCEL_TOKEN` reaches the chama-inteligente team on Vercel, where the `chama-inteligente` project holds this site's settings, deploys and preview bypass.
 - The screenshot rig looks for Chrome where a Mac keeps it. Set `CHROME_PATH` to the browser on this machine.
+- When the PM has approved a clip of what shipped, the `ship-video` skill posts it to this product's private Slack channel. You never need a key for it.
